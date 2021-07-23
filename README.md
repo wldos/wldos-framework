@@ -134,4 +134,4 @@ menu: [
 3.  提交代码
 4.  新建 Pull Request
 
-![QQ交流群](https://images.gitee.com/uploads/images/2021/0723/112149_099078ea_7754170.png "QQ交流群wldos") ![微信交流群](https://images.gitee.com/uploads/images/2021/0723/112241_d36ddc7d_7754170.png "wldos微信交流群")
+![QQ交流群](https://images.gitee.com/uploads/images/2021/0723/112149_099078ea_7754170.png "QQ交流群wldos") ![wldos开发微信交流群](https://images.gitee.com/uploads/images/2021/0723/112445_3efb4272_7754170.png "wldos微信群")
