@@ -17,20 +17,20 @@ export default {
       },
   },
   test: {
-    '/api/': {
+    '/wldos/': {
       target: 'http://localhost:8000',
       changeOrigin: true,
       pathRewrite: {
-        '^': '',
+        '^/wldos/': '',
       },
     },
   },
   pre: {
-      '/gateway/wldos': {
+      '/wldos/': {
           target: 'http://localhost:8088/gateway/wldos',
           changeOrigin: true,
           pathRewrite: {
-              '^/gateway/wldos': '',
+              '^/wldos/': '',
           },
       },
   },
