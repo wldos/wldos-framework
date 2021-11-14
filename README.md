@@ -143,4 +143,4 @@ menu: [
 4.  新建 Pull Request
 
 ![WLDOS QQ交流群](https://images.gitee.com/uploads/images/2021/0723/112149_099078ea_7754170.png "QQ交流群wldos") 
-![WLDOS官方抖音](https://images.gitee.com/uploads/images/2021/1021/142835_732935fe_5481439.jpeg "WLDOS抖音.jpg")  
+![WLDOS粉丝抖音](https://images.gitee.com/uploads/images/2021/1114/164859_2c4f09a5_7754170.png "wldos代码创客.png")
