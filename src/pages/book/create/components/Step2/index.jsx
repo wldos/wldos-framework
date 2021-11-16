@@ -177,7 +177,7 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
       // multiple: true,
       accept: '.jpg,.png,.gif,.jpeg,.bmp',
       headers: {
-        'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
+        'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
         'domain-wldos': getDomain(),
       },
       params: {width, height},
