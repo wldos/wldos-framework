@@ -9,7 +9,7 @@ import NoticeIconView from './NoticeIconView';
 const GlobalHeaderRightAdmin = (props) => {
     const {theme, layout, currentUser = {
         avatar: '',
-        name: '',
+        nickname: '',
     },} = props;
     let className = styles.right;
 
@@ -25,7 +25,7 @@ const GlobalHeaderRightAdmin = (props) => {
                         color: 'inherit',
                     }}
                     target="_blank"
-                    href="#"
+                    href="https://www.xynp.com/help"
                     rel="noopener noreferrer"
                     className={styles.action}
                 >
@@ -33,11 +33,11 @@ const GlobalHeaderRightAdmin = (props) => {
                 </a>
             </Tooltip> }
             {
-                currentUser && currentUser.name ? (<NoticeIconView/>) : ('')
-                // @TODO isManageSide从后端取
+                currentUser && currentUser.nickname ? (<NoticeIconView/>) : ('')
+
             }
             <Avatar menu isManageSide={0}/>
-          {/* <SelectLang className={styles.action}/> */}
+            <SelectLang className={styles.action}/>
         </div>
     )
 }

@@ -1,0 +1,239 @@
+import React from 'react';
+import {Button, Form, Input, Modal, Select} from 'antd';
+
+const FormItem = Form.Item;
+const {Option} = Select;
+
+const formLayout = {
+  labelCol: {
+    span: 7,
+  },
+  wrapperCol: {
+    span: 13,
+  },
+};
+
+const UpdateForm = (props) => {
+  const [form] = Form.useForm();
+  const {
+    onSubmit: handleUpdate,
+    onCancel: handleUpdateModalVisible,
+    updateModalVisible,
+    values,
+    platDomain
+  } = props;
+
+  const handleNext = async () => {
+    const fieldsValue = await form.validateFields();
+    const value = {...values, ...fieldsValue};
+    handleUpdate(value);
+  };
+
+  const renderContent = () => {
+    return (
+      <>
+        <FormItem
+          name="siteName"
+          label="网站名称"
+          rules={[
+            {
+              required: true,
+              message: '网站名称为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多50个字',
+            },
+          ]}
+        >
+          <Input placeholder="请输入，不能为空，最多50个字！"/>
+        </FormItem>
+        <FormItem
+          name="siteDomain"
+          label="网站域名"
+          rules={[
+            {
+              required: true,
+              message: '域名为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多50位',
+            },
+          ]}
+        >
+          <Input placeholder="请输入域名，不能为空，最多50位！"/>
+        </FormItem>
+        <Form.Item label="个性域名">
+          <Input.Group compact>
+            <span>
+            <Form.Item
+              noStyle
+              name="secondDomain"
+              rules={[
+                {
+                  required: true,
+                  message: '个性域名为必填项',
+                },
+                {
+                  max: 10,
+                  type: 'string',
+                  message: '最多10位',
+                },
+                {
+                  type: 'string',
+                  pattern: '^[a-z]+$',
+                  message: '只能是小写字母'
+                }
+              ]}
+            >
+              <Input
+                style={{
+                  width: 'calc(100% - 100px)',
+                }}
+                placeholder="请输入个性域名，不能为空！"
+              />
+            </Form.Item>
+            .{platDomain}</span>
+          </Input.Group>
+        </Form.Item>
+        <FormItem
+          name="siteUrl"
+          label="主页地址"
+          rules={[
+            {
+              required: true,
+              message: '主页地址为必填项',
+            },
+            {
+              max: 200,
+              type: 'string',
+              message: '最多200位',
+            },
+          ]}
+        >
+          <Input placeholder="请输入主页地址！"/>
+        </FormItem>
+        <FormItem
+          name="siteTitle"
+          label="网站标题"
+          rules={[
+            {
+              required: true,
+              message: '网站标题为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多50个字',
+            },
+          ]}
+        >
+          <Input placeholder="请输入网站标题！"/>
+        </FormItem>
+        <FormItem
+          name="siteKeyword"
+          label="关键词"
+          rules={[
+            {
+              required: true,
+              message: '关键词为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多125个字',
+            },
+          ]}
+        >
+          <Input placeholder="请输入关键词！"/>
+        </FormItem>
+        <FormItem
+          name="siteDescription"
+          label="网站描述"
+          rules={[
+            {
+              required: true,
+              message: '网站描述为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多125个字',
+            },
+          ]}
+        >
+          <Input placeholder="请输入网站描述！"/>
+        </FormItem>
+        <FormItem
+          name="displayOrder"
+          label="展示顺序"
+          rules={[
+            {
+              required: true,
+              message: '展示顺序1~100！',
+              pattern: '^([1-9]|[1-9]\\d|100)$',
+              max: 3,
+            },
+          ]}
+        >
+          <Input placeholder="请输入数字"/>
+        </FormItem>
+        <FormItem name="isValid" label="状态">
+          <Select
+            style={{
+              width: '100%',
+            }}
+          >
+            <Option value="1">有效</Option>
+            <Option value="0">无效</Option>
+          </Select>
+        </FormItem>
+      </>
+    );
+  };
+
+  const renderFooter = () =>
+    (
+      <>
+        <Button onClick={() => handleUpdateModalVisible(false, values)}>取消</Button>
+        <Button type="primary" onClick={() => handleNext()}>提交</Button>
+      </>
+    );
+
+  return (
+    <Modal
+      width={640}
+      bodyStyle={{
+        padding: '32px 40px 48px',
+      }}
+      destroyOnClose
+      title="域名配置"
+      visible={updateModalVisible}
+      footer={renderFooter()}
+      onCancel={() => handleUpdateModalVisible()}
+    >
+      <Form
+        {...formLayout}
+        form={form}
+        initialValues={{
+          siteName: props.values.siteName,
+          siteDomain: props.values.siteDomain,
+          secondDomain: props.values.secondDomain,
+          siteUrl: props.values.siteUrl,
+          siteTitle: props.values.siteTitle,
+          siteKeyword: props.values.siteKeyword,
+          siteDescription: props.values.siteDescription,
+          isValid: props.values.isValid,
+          displayOrder: props.values.displayOrder,
+        }}
+      >
+        {renderContent()}
+      </Form>
+    </Modal>
+  );
+};
+
+export default UpdateForm;

@@ -2,6 +2,7 @@ import { Avatar, List } from 'antd';
 import React from 'react';
 import classNames from 'classnames';
 import styles from './NoticeList.less';
+import notFound from '@/assets/images/sAuJeJzSKbUmHfBQRzmZ.svg';
 
 const NoticeList = ({
   data = [],
@@ -19,7 +20,7 @@ const NoticeList = ({
     return (
       <div className={styles.notFound}>
         <img
-          src="https://gw.alipayobjects.com/zos/rmsportal/sAuJeJzSKbUmHfBQRzmZ.svg"
+          src={notFound}
           alt="not found"
         />
         <div>{emptyText}</div>
@@ -35,8 +36,9 @@ const NoticeList = ({
         renderItem={(item, i) => {
           const itemCls = classNames(styles.item, {
             [styles.read]: item.read,
-          }); // eslint-disable-next-line no-nested-ternary
+          });
 
+          // eslint-disable-next-line no-nested-ternary
           const leftIcon = item.avatar ? (
             typeof item.avatar === 'string' ? (
               <Avatar className={styles.avatar} src={item.avatar} />

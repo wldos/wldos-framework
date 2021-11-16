@@ -1,25 +1,24 @@
-import {PlusOutlined} from '@ant-design/icons';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
 import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
-import { QuestionCircleOutlined } from '@ant-design/icons';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
+  addOrgUser,
   authRole,
   getExistRes,
   getRoleList,
   queryPage,
   removeEntity,
   removeEntitys,
-  updateEntity,
-  addOrgUser
+  updateEntity
 } from './service';
 import AuthRes from "@/pages/sys/org/components/AuthRole";
-import {getComList, getArchList} from "@/pages/sys/arch/service";
+import {getArchList, getComList} from "@/pages/sys/arch/service";
 import AddUserForm from "@/pages/sys/org/components/AddUserForm";
 
 /**
@@ -92,7 +91,7 @@ const handleRemove = async (selectedRows) => {
 };
 /**
  *  删除节点
- * @param selectedRows
+ * @param handleRemoveOne
  */
 const handleRemoveOne = async (fields) => {
   if (!fields) return true;
@@ -149,14 +148,17 @@ const addUser = async (value={ids: [], orgId: '', archId: '', comId: ''}) => {
   const hide = message.loading('正在添加');
 
   try {
-    await addOrgUser({
+    const res = await addOrgUser({
       userIds: value.ids,
       orgId: value.orgId,
       archId: value.archId,
       comId: value.comId
     });
     hide();
-    message.success('添加成功');
+    if (res?.data !== '')
+      message.warn(res.data);
+    else
+      message.success('添加成功');
     return true;
   } catch (error) {
     hide();
@@ -181,7 +183,6 @@ const OrgList = () => {
   const [existRes, setAuthRes] = useState([]);
   const [authRoleValues, setAuthRoleValues] = useState({});
   const [comList, setComList] = useState({});
-  const [coms, setComs] = useState([]);
   const [archList, setArchList] = useState({});
   const [archs, setArchs] = useState([]);
   const [addUserModalVisible, handleAddUserModalVisible] = useState(false);
@@ -192,52 +193,45 @@ const OrgList = () => {
 
     let data = {'0': {text: '平台'},};
     let temp = [{label: '平台', value: '0'}];
-    if (roleData && roleData.data) {
-
-      roleData.data.forEach(item => {
-        data[item.id] = {
-          text: item.orgName,
-        }
-        temp.push({label: item.orgName, value: item.id});
-      });
-
+    let arr = roleData?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.orgName,
+      }
+      temp.push({label: item.orgName, value: item.id});
     }
     setRoleList(data);
     setRoles(temp);
 
     const comData = await getComList();
     data = {'0': {text: '平台'},};
-    temp = [{label: '平台', value: '0'}];
-    if (comData && comData.data) {
-      comData.data.forEach(item => {
-        data[item.id] = {
-          text: item.comName,
-        }
-        temp.push({label: item.comName, value: item.id});
-      });
+    arr = comData?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.comName,
+      }
     }
     setComList(data);
-    setComs(temp);
 
     const archData = await getArchList();
     data = {'0': {text: '平台'},};
     temp = [{label: '平台', value: '0'}];
-    if (archData && archData.data) {
-      archData.data.forEach(item => {
-        data[item.id] = {
-          text: item.archName,
-        }
-        temp.push({label: item.archName, value: item.id});
-      });
+    arr = archData?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.archName,
+      }
+      temp.push({label: item.archName, value: item.id});
     }
     setArchList(data);
     setArchs(temp);
   }, []);
 
   const queryExistRes = async (orgId) => {
-    const res = await getExistRes({orgId});
-
-    return res;
+    return getExistRes({orgId});
   };
 
   const columns = [
@@ -317,6 +311,7 @@ const OrgList = () => {
       dataIndex: 'comId',
       filters: true,
       onFilter: false,
+      hideInForm: true,
       valueEnum: comList,
     },
     {
@@ -521,7 +516,6 @@ const OrgList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           roles={roles}
-          coms={coms}
           archs={archs}
         />
       ) : null}

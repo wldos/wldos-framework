@@ -7,10 +7,10 @@ class NotificationView extends Component {
     const Action = (
       <Switch
         checkedChildren={formatMessage({
-          id: 'accountandsettings.settings.open',
+          id: 'account.settings.open',
         })}
         unCheckedChildren={formatMessage({
-          id: 'accountandsettings.settings.close',
+          id: 'account.settings.close',
         })}
         defaultChecked
       />
@@ -19,13 +19,13 @@ class NotificationView extends Component {
       {
         title: formatMessage(
           {
-            id: 'accountandsettings.notification.password',
+            id: 'account.notification.password',
           },
           {},
         ),
         description: formatMessage(
           {
-            id: 'accountandsettings.notification.password-description',
+            id: 'account.notification.password-description',
           },
           {},
         ),
@@ -34,13 +34,13 @@ class NotificationView extends Component {
       {
         title: formatMessage(
           {
-            id: 'accountandsettings.notification.messages',
+            id: 'account.notification.messages',
           },
           {},
         ),
         description: formatMessage(
           {
-            id: 'accountandsettings.notification.messages-description',
+            id: 'account.notification.messages-description',
           },
           {},
         ),
@@ -49,13 +49,13 @@ class NotificationView extends Component {
       {
         title: formatMessage(
           {
-            id: 'accountandsettings.notification.todo',
+            id: 'account.notification.todo',
           },
           {},
         ),
         description: formatMessage(
           {
-            id: 'accountandsettings.notification.todo-description',
+            id: 'account.notification.todo-description',
           },
           {},
         ),

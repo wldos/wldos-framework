@@ -8,14 +8,33 @@ export async function queryPage(params) {
     params,
   });
 }
+export async function queryDomainPage(params) {
+  return request(`${prefix}/admin/sys/app/domain`, {
+    params,
+  });
+}
+export async function querySelectPage(params) {
+  return request(`${prefix}/admin/sys/app/select`, {
+    params,
+  });
+}
+export async function fetchAppType() {
+  return request(`${prefix}/admin/sys/app/type`);
+}
 export async function removeEntity(params) {
   return request(`${prefix}/admin/sys/app/delete`, {
     method: 'DELETE',
     data: params,
   });
 }
-export async function removeEntitys(params) {
+export async function removeEntities(params) {
   return request(`${prefix}/admin/sys/app/deletes`, {
+    method: 'DELETE',
+    data: params,
+  });
+}
+export async function removeDomainApp(params) {
+  return request(`${prefix}/admin/sys/domain/appDel`, {
     method: 'DELETE',
     data: params,
   });

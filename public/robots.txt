@@ -1,0 +1,15 @@
+User-agent: *
+Disallow: /tiny*
+Disallow: /adm*
+Disallow: /spa*
+Disallow: /use*
+Disallow: /sea*
+Disallow: /info*
+Disallow: /acc*
+Disallow: /404
+Disallow: /*.css$
+Disallow: /*.js$
+# for google
+# Sitemap: http://domain.com/sitemap.xml
+# for baidu
+# Sitemap: http://domain.com/sitemap.html

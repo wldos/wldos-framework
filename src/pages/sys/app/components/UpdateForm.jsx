@@ -21,6 +21,7 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
+    appTypeList
   } = props;
 
   const handleNext = async () => {
@@ -58,6 +59,19 @@ const UpdateForm = (props) => {
           ]}
         >
           <TextArea rows={4} placeholder="请输入描述，最多50个字"/>
+        </FormItem>
+        <FormItem name="appType" label="应用类型">
+          <Select
+            style={{
+              width: '100%',
+            }}
+            filterOption={(input, option) =>
+              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
+
+            options={appTypeList}
+          >
+          </Select>
         </FormItem>
         <FormItem
           name="appCode"
@@ -127,6 +141,7 @@ const UpdateForm = (props) => {
         initialValues={{
           appName: props.values.appName,
           appDesc: props.values.appDesc,
+          appType: props.values.appType,
           appCode: props.values.appCode,
           appSecret: props.values.appSecret,
           isValid: props.values.isValid,

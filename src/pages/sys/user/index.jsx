@@ -1,13 +1,23 @@
-import {PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message} from 'antd';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
+import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
-import {addEntity, queryPage, removeEntity, removeEntitys, updateEntity} from './service';
+import {
+  addEntity,
+  queryPage,
+  queryOrgPage,
+  removeEntity,
+  removeEntities,
+  removeOrgStaff,
+  updateEntity,
+  updatePasswd4admin
+} from './service';
 import AddUserList from "@/pages/sys/user/components/add";
+import Passwd from "@/pages/account/settings/components/Passwd";
 
 /**
  * 添加节点
@@ -17,7 +27,14 @@ const handleAdd = async (fields) => {
   const hide = message.loading('正在添加');
 
   try {
-    await addEntity({...fields});
+    const res = await addEntity({...fields});
+    if (res && res.data) {
+      const {status, news} = res.data;
+      if (status === 'error'){
+        message.error(news);
+        return false;
+      }
+    }
     hide();
     message.success('添加成功');
     return true;
@@ -37,7 +54,7 @@ const handleUpdate = async (fields) => {
 
   try {
     await updateEntity({
-      accountName: fields.accountName,
+      nickname: fields.nickname,
       remark: fields.remark,
       loginName: fields.loginName,
       passwd: fields.passwd,
@@ -62,7 +79,7 @@ const handleRemove = async (selectedRows) => {
   const hide = message.loading('正在删除');
   if (!selectedRows) return true;
   try {
-    await removeEntitys({
+    await removeEntities({
       ids: selectedRows.map((row) => row.id),
     });
     hide();
@@ -74,9 +91,28 @@ const handleRemove = async (selectedRows) => {
     return false;
   }
 };
+
+const cancelOrgStaff = async (selectedRows, orgId) => {
+  const hide = message.loading('正在删除');
+  if (!selectedRows) return true;
+  try {
+    await removeOrgStaff({
+      ids: selectedRows.map((row) => row.id),
+      orgId
+    });
+    hide();
+    message.success('删除成功，即将刷新');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('删除失败，请重试');
+    return false;
+  }
+};
+
 /**
  *  删除节点
- * @param selectedRows
+ * @param handleRemoveOne
  */
 const handleRemoveOne = async (fields) => {
   const hide = message.loading('正在删除');
@@ -96,6 +132,27 @@ const handleRemoveOne = async (fields) => {
   }
 };
 
+const changePasswd = async (values) => {
+  const {nickname, id, password, confirm} = values;
+
+  try {
+    const res = await updatePasswd4admin({id, password, confirm});
+
+    if (res && res.data) {
+      const {status, news} = res.data;
+      if (status === 'error'){
+        message.error(news);
+        return false;
+      }
+    }
+    message.info(`修改用户${nickname}密码成功！`);
+    return true;
+  } catch (error) {
+    message.error('修改失败请重试！');
+    return false;
+  }
+};
+
 const UserList = (props) => {
   const {orgId = '', archId = '', comId = '', addUser} = props;
   const [createModalVisible, handleModalVisible] = useState(false);
@@ -105,11 +162,13 @@ const UserList = (props) => {
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [addModalVisible, handleAddModalVisible] = useState(false);
+  const [formValues, setFormValues] = useState({});
+  const [modalVisible, setModalVisible] = useState(false);
 
   const columns = [
     {
       title: '昵称',
-      dataIndex: 'accountName',
+      dataIndex: 'nickname',
       tip: '用户指注册会员，可以是自然人或者法人，不同身份可以认证',
       formItemProps: {
         rules: [
@@ -131,7 +190,7 @@ const UserList = (props) => {
     {
       title: '账号',
       dataIndex: 'loginName',
-      tip: '登录用户名',
+      tip: '登录用户名，建议使用邮箱',
       formItemProps: {
         rules: [
           {
@@ -149,12 +208,32 @@ const UserList = (props) => {
     {
       title: '密码',
       dataIndex: 'passwd',
+      hideInSearch: true,
+      hideInTable: true,
       formItemProps: {
         rules: [
           {
             required: true,
             message: '密码为必填项,最多120位字符',
             max: 120,
+          },
+        ],
+      },
+    },
+    {
+      title: '邮箱',
+      dataIndex: 'email',
+      tip: '用于找回密码',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: '邮箱为必填项',
+          },
+          {
+            max: 50,
+            type: 'string',
+            message: '最大50个字符',
           },
         ],
       },
@@ -180,6 +259,7 @@ const UserList = (props) => {
     {
       title: '简介',
       dataIndex: 'remark',
+      hideInForm: true,
       valueType: 'textarea',
     },
     {
@@ -188,6 +268,8 @@ const UserList = (props) => {
       sorter: true,
       valueType: 'dateTime',
       hideInForm: true,
+      hideInSearch: orgId !== '',
+      hideInTable: orgId !== '',
     },
     {
       title: '用户ID',
@@ -211,10 +293,22 @@ const UserList = (props) => {
             配置
           </a>
           <Divider type="vertical"/>
-          <a onClick={async () => {
-            await handleRemoveOne(record);
-            actionRef.current?.reloadAndRest?.();
-          }}>删除</a>
+          <a
+            onClick={() => {
+              setModalVisible(true);
+              setFormValues(record);
+            }}
+          >
+            更新密码
+          </a>
+          <Divider type="vertical"/>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemoveOne(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>删除</a>
+          </Popconfirm>
         </>
       ),
     },
@@ -237,10 +331,13 @@ const UserList = (props) => {
           </Button>,
         ]}
         request={async (params, sorter, filter) => {
-          const ps = (orgId && archId && comId) ? {orgId, archId, comId,} : {};
-          const res = await queryPage({
+          const res = (orgId && archId && comId) ? await queryOrgPage({
             ...params,
-            ...ps,
+            orgId, archId, comId,
+            sorter,
+            filter
+          }) : await queryPage({
+            ...params,
             sorter,
             filter
           });
@@ -272,15 +369,17 @@ const UserList = (props) => {
             </div>
           }
         >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        if (orgId === '') {
+                          await handleRemove(selectedRowsState);
+                        } else {
+                          await cancelOrgStaff(selectedRowsState, orgId);
+                        }
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量删除</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
@@ -325,6 +424,29 @@ const UserList = (props) => {
           values={stepFormValues}
         />
       ) : null}
+      {formValues && Object.keys(formValues).length ? (
+        <Passwd
+          onSubmit={async (value) => {
+            const success = await changePasswd(value);
+
+            if (success) {
+              setModalVisible(false);
+              setFormValues({});
+
+              if (actionRef.current) {
+                actionRef.current.reload();
+              }
+            }
+          }}
+          onCancel={() => {
+            setModalVisible(false);
+            setFormValues({});
+          }}
+          modalVisible={modalVisible}
+          values={formValues}
+          hideOld
+        />
+      ) : null}
       {orgId !== '' ? (
         <AddUserList
           onCancel={() => handleAddModalVisible(false)}
@@ -352,15 +474,15 @@ const UserList = (props) => {
         }}
         closable={false}
       >
-        {row?.accountName && (
+        {row?.nickname && (
           <ProDescriptions
             column={2}
-            title={row?.accountName}
+            title={row?.nickname}
             request={async () => ({
               data: row || {},
             })}
             params={{
-              id: row?.accountName,
+              id: row?.nickname,
             }}
             columns={columns}
           />

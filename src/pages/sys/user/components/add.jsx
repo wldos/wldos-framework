@@ -1,8 +1,8 @@
-import {Button, message, Modal} from 'antd';
+import {Button, Modal} from 'antd';
 import React, {useRef, useState} from 'react';
 import {FooterToolbar} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
-import {queryPage} from "@/pages/sys/user/service";
+import {querySelectPage} from "@/pages/sys/user/service";
 
 const AddUserList = (props) => {
   const {
@@ -16,29 +16,18 @@ const AddUserList = (props) => {
   const {orgId = '', archId = '', comId = ''} = values;
 
   const handleAdd = async (selectedRows) => {
-    const hide = message.loading('正在添加');
-
-    try {
-      await addUser({
-        ids: selectedRows.map((row) => row.id),
-        orgId,
-        archId,
-        comId
-      });
-      hide();
-      message.success('添加成功');
-      return true;
-    } catch (error) {
-      hide();
-      message.error('添加失败请重试！');
-      return false;
-    }
+    await addUser({
+      ids: selectedRows.map((row) => row.id),
+      orgId,
+      archId,
+      comId
+    });
   };
 
   const columns = [
     {
       title: '昵称',
-      dataIndex: 'accountName',
+      dataIndex: 'nickname',
       formItemProps: {
         rules: [
           {
@@ -113,7 +102,7 @@ const AddUserList = (props) => {
           labelWidth: 120,
         }}
         request={async (params, sorter, filter) => {
-          const res = await queryPage({
+          const res = await querySelectPage({
             ...params,
             sorter,
             filter

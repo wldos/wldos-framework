@@ -8,26 +8,48 @@ export async function queryPage(params) {
     params,
   });
 }
+export async function queryOrgPage(params) {
+  return request(`${prefix}/admin/sys/user/org`, {
+    params,
+  });
+}
+export async function querySelectPage(params) {
+  return request(`${prefix}/admin/sys/user/select`, {
+    params,
+  });
+}
 export async function removeEntity(params) {
   return request(`${prefix}/admin/sys/user/delete`, {
     method: 'DELETE',
     data: params,
   });
 }
-export async function removeEntitys(params) {
+export async function removeEntities(params) {
   return request(`${prefix}/admin/sys/user/deletes`, {
     method: 'DELETE',
     data: params,
   });
 }
+export async function removeOrgStaff(params) {
+  return request(`${prefix}/admin/sys/org/staffDel`, {
+    method: 'DELETE',
+    data: params,
+  });
+}
 export async function addEntity(params) {
-  return request(`${prefix}/admin/sys/user/add`, {
+  return request(`${prefix}/login/register4admin`, {
     method: 'POST',
     data: params,
   });
 }
 export async function updateEntity(params) {
   return request(`${prefix}/admin/sys/user/update`, {
+    method: 'POST',
+    data: params,
+  });
+}
+export async function updatePasswd4admin(params) {
+  return request(`${prefix}/login/passwd4admin`, {
     method: 'POST',
     data: params,
   });

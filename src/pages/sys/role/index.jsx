@@ -1,5 +1,5 @@
-import {PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message} from 'antd';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
+import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -157,15 +157,13 @@ const RoleList = () => {
 
     const data = {'0': {text: '根角色'},};
     const temp = [{label: '根角色', value: '0'}];
-    if (roleData && roleData.data) {
-
-      roleData.data.forEach(item => {
-        data[item.id] = {
-          text: item.roleName,
-        }
-        temp.push({label: item.roleName, value: item.id});
-      });
-
+    const arr = roleData?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.roleName,
+      }
+      temp.push({label: item.roleName, value: item.id});
     }
     setRoleList(data);
     setRoles(temp);
@@ -316,10 +314,13 @@ const RoleList = () => {
             授权
           </a>
           <Divider type="vertical"/>
-          <a onClick={async () => {
-            await handleRemoveOne(record);
-            actionRef.current?.reloadAndRest?.();
-          }}>删除</a>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemoveOne(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>删除</a>
+          </Popconfirm>
         </>
       ),
     },
@@ -373,15 +374,13 @@ const RoleList = () => {
             </div>
           }
         >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemove(selectedRowsState);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量删除</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}

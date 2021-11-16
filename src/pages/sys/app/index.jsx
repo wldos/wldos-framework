@@ -1,12 +1,14 @@
-import {PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message} from 'antd';
-import React, {useRef, useState} from 'react';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
+import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
+import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
-import {addEntity, queryPage, removeEntity, removeEntitys, updateEntity} from './service';
+import {addEntity, fetchAppType, queryPage, queryDomainPage, removeEntity, removeEntities, removeDomainApp, updateEntity} from './service';
+import AddAppList from "@/pages/sys/app/components/AddApp";
+import {getComList} from "@/pages/sys/arch/service";
 
 /**
  * 添加节点
@@ -38,6 +40,7 @@ const handleUpdate = async (fields) => {
     await updateEntity({
       appName: fields.appName,
       appDesc: fields.appDesc,
+      appType: fields.appType,
       appCode: fields.appCode,
       appSecret: fields.appSecret,
       isValid: fields.isValid,
@@ -61,7 +64,7 @@ const handleRemove = async (selectedRows) => {
   const hide = message.loading('正在删除');
   if (!selectedRows) return true;
   try {
-    await removeEntitys({
+    await removeEntities({
       ids: selectedRows.map((row) => row.id),
     });
     hide();
@@ -73,9 +76,31 @@ const handleRemove = async (selectedRows) => {
     return false;
   }
 };
+
+/**
+ *  取消域应用关联
+ * @param selectedRows
+ */
+const cancelDomainApp = async (selectedRows, domainId) => {
+  const hide = message.loading('正在删除');
+  if (!selectedRows) return true;
+  try {
+    await removeDomainApp({
+      ids: selectedRows.map((row) => row.id),
+      domainId,
+    });
+    hide();
+    message.success('删除成功，即将刷新');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('删除失败，请重试');
+    return false;
+  }
+};
+
 /**
  *  删除节点
- * @param selectedRows
  */
 const handleRemoveOne = async (fields) => {
   const hide = message.loading('正在删除');
@@ -95,18 +120,49 @@ const handleRemoveOne = async (fields) => {
   }
 };
 
-const TableList = () => {
+const AppList = (props) => {
+  const {domainId = '', comId = '', addApp} = props;
   const [createModalVisible, handleModalVisible] = useState(false);
   const [updateModalVisible, handleUpdateModalVisible] = useState(false);
   const [stepFormValues, setStepFormValues] = useState({});
   const actionRef = useRef();
   const [row, setRow] = useState();
+  const [appTypeEnum, setAppType] = useState({});
+  const [appTypeList, setAppTypeList] = useState([]);
+  const [comList, setComList] = useState({});
   const [selectedRowsState, setSelectedRows] = useState([]);
+  const [addModalVisible, handleAddModalVisible] = useState(false);
+
+  useEffect(async () => {
+    const appType = await fetchAppType();
+    const data = {};
+    const appData = appType?.data?? [];
+    for (let i = 0, len = appData.length; i < len; i += 1) { // 经测试优化for比forEach快10倍左右
+      const item = appData[i];
+      data[item.value] = {
+        text: item.label,
+      }
+    }
+    setAppType(data);
+    setAppTypeList(appType.data);
+
+    const comData = await getComList();
+
+    const com = {'0': {text: '平台'},};
+    const resData = comData?.data?? [];
+    for (let i = 0, len = resData.length; i < len; i += 1) {
+      const item = resData[i];
+      com[item.id] = {
+        text: item.comName,
+      }
+    }
+    setComList(com);
+  }, []);
+
   const columns = [
     {
       title: '应用名称',
       dataIndex: 'appName',
-      tip: '应用首先是平台模块，可以理解为一个服务',
       formItemProps: {
         rules: [
           {
@@ -130,9 +186,25 @@ const TableList = () => {
       valueType: 'textarea',
     },
     {
+      title: '应用类型',
+      dataIndex: 'appType',
+      filters: true,
+      onFilter: false,
+      valueEnum: appTypeEnum,
+    },
+    {
+      title: '归属公司',
+      dataIndex: 'comId',
+      filters: true,
+      onFilter: false,
+      valueEnum: comList,
+    },
+    {
       title: '应用编码',
       dataIndex: 'appCode',
       tip: '菜单和路由保持一致：应用编码全局唯一，应用暴露的资源必须以此编码为url前缀：/appCode/resName/subResName',
+      hideInSearch: domainId !== '',
+      hideInTable: domainId !== '',
       formItemProps: {
         rules: [
           {
@@ -150,6 +222,8 @@ const TableList = () => {
     {
       title: '应用密钥',
       dataIndex: 'appSecret',
+      hideInSearch: domainId !== '',
+      hideInTable: domainId !== '',
       formItemProps: {
         rules: [
           {
@@ -182,17 +256,19 @@ const TableList = () => {
       sorter: true,
       valueType: 'dateTime',
       hideInForm: true,
+      hideInTable: domainId !== '',
     },
     {
       title: '应用ID',
       dataIndex: 'id',
-      hideInForm: true,
       valueType: 'string',
+      hideInForm: true,
     },
     {
       title: '操作',
       dataIndex: 'option',
       valueType: 'option',
+      hideInTable: domainId !== '',
       render: (_, record) => (
         <>
           <a
@@ -204,10 +280,13 @@ const TableList = () => {
             配置
           </a>
           <Divider type="vertical"/>
-          <a onClick={async () => {
-            await handleRemoveOne(record);
-            actionRef.current?.reloadAndRest?.();
-          }}>删除</a>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemoveOne(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>删除</a>
+          </Popconfirm>
         </>
       ),
     },
@@ -222,16 +301,22 @@ const TableList = () => {
           labelWidth: 120,
         }}
         toolBarRender={() => [
-          <Button key={0} type="primary" onClick={() => handleModalVisible(true)}>
+          <Button key={1} type="primary" hidden={domainId === ''}  onClick={() => handleAddModalVisible(true)}>
+            <PlusOutlined/> 添加
+          </Button>,
+          <Button key={0} type="primary" hidden={domainId !== ''} onClick={() => handleModalVisible(true)}>
             <PlusOutlined/> 新建
           </Button>,
         ]}
         request={async (params, sorter, filter) => {
-          const res = await queryPage({
+          const res = domainId ? await queryDomainPage({
             ...params,
+            domainId,
             sorter,
             filter
-          });
+          }) : await queryPage({...params,
+            sorter,
+            filter});
           return Promise.resolve({
             total: res.data.total || 0,
             data: res.data.rows || [],
@@ -258,20 +343,18 @@ const TableList = () => {
               </a>{' '}
               项&nbsp;&nbsp;
               <span>
-                应用调用次数总计 {selectedRowsState.reduce((pre, item) => pre + item.callNo, 0)} 万
               </span>
             </div>
           }
         >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        // eslint-disable-next-line no-unused-expressions
+                        domainId === '' ? await handleRemove(selectedRowsState) : await cancelDomainApp(selectedRowsState, domainId);
+                        setSelectedRows([]);
+                      }}>
+            <Button>批量删除</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
@@ -314,8 +397,27 @@ const TableList = () => {
           }}
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
+          appTypeList={appTypeList}
         />
       ) : null}
+      {domainId !== '' ? (
+        <AddAppList
+          onCancel={() => handleAddModalVisible(false)}
+          modalVisible={addModalVisible}
+          onSubmit={async (value) => {
+            const success = await addApp(value);
+
+            if (success) {
+              handleAddModalVisible(false);
+
+              if (actionRef.current) {
+                actionRef.current.reload();
+              }
+            }
+          }}
+          addModalVisible={addModalVisible}
+          values={{domainId, comId}}
+        />) : null}
 
       <Drawer
         width={600}
@@ -343,4 +445,4 @@ const TableList = () => {
   );
 };
 
-export default TableList;
+export default AppList;

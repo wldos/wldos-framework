@@ -1,0 +1,44 @@
+@import '~antd/es/style/themes/default.less';
+
+.categoryList {
+  margin: 40px auto 0;
+  width: 750px;
+  height: 100%;
+}
+
+.itemList {
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.desc {
+  padding: 0 56px;
+  color: @text-color-secondary;
+  h3 {
+    margin: 0 0 12px 0;
+    color: @text-color-secondary;
+    font-size: 16px;
+    line-height: 32px;
+  }
+  h4 {
+    margin: 0 0 4px 0;
+    color: @text-color-secondary;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  p {
+    margin-top: 0;
+    margin-bottom: 12px;
+    line-height: 22px;
+  }
+}
+
+@media screen and (max-width: @screen-md) {
+  .desc {
+    padding: 0;
+  }
+
+  .categoryList {
+    width: 100%;
+  }
+}

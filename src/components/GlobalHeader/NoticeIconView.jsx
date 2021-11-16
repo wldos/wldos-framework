@@ -48,7 +48,11 @@ class GlobalHeaderRight extends Component {
       return {};
     }
 
-    const newNotices = notices.map((notice) => {
+    const newNotices = [];
+
+    for (let i = 0, len = notices.length; i < len ; i += 1) {
+      const notice = notices[i];
+
       const newNotice = { ...notice };
 
       if (newNotice.datetime) {
@@ -78,13 +82,17 @@ class GlobalHeaderRight extends Component {
         );
       }
 
-      return newNotice;
-    });
+      newNotices.push(newNotice);
+    }
+
     return groupBy(newNotices, 'type');
   };
+
   getUnreadData = (noticeData) => {
     const unreadMsg = {};
-    Object.keys(noticeData).forEach((key) => {
+    const keys = Object.keys(noticeData);
+    for (let i = 0, len = keys.length; i < len; i += 1) {
+      const key = keys[i];
       const value = noticeData[key];
 
       if (!unreadMsg[key]) {
@@ -94,7 +102,7 @@ class GlobalHeaderRight extends Component {
       if (Array.isArray(value)) {
         unreadMsg[key] = value.filter((item) => !item.read).length;
       }
-    });
+    }
     return unreadMsg;
   };
 

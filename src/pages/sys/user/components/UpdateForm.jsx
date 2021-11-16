@@ -33,7 +33,7 @@ const UpdateForm = (props) => {
     return (
       <>
         <FormItem
-          name="accountName"
+          name="nickname"
           label="昵称"
           rules={[
             {
@@ -71,19 +71,6 @@ const UpdateForm = (props) => {
           ]}
         >
           <Input placeholder="请输入登录名，最多60位"/>
-        </FormItem>
-        <FormItem
-          name="passwd"
-          label="密码"
-          rules={[
-            {
-              required: true,
-              message: '最多120个半角字符！',
-              max: 120,
-            },
-          ]}
-        >
-          <Input placeholder="请输入密码"/>
         </FormItem>
         <FormItem name="status" label="状态">
           <Select
@@ -126,10 +113,9 @@ const UpdateForm = (props) => {
         {...formLayout}
         form={form}
         initialValues={{
-          accountName: props.values.accountName,
+          nickname: props.values.nickname,
           remark: props.values.remark,
           loginName: props.values.loginName,
-          passwd: props.values.passwd,
           status: props.values.status,
         }}
       >

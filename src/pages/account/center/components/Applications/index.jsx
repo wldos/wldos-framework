@@ -9,6 +9,7 @@ import React from 'react';
 import { connect } from 'umi';
 import numeral from 'numeral';
 import stylesApplications from './index.less';
+// 改造成软件下载页，配套产品页，可下载的作品+不可下载的作品
 export function formatWan(val) {
   const v = val * 1;
   if (!v || Number.isNaN(v)) return '';
@@ -121,6 +122,6 @@ const Applications = (props) => {
   );
 };
 
-export default connect(({ accountAndcenter }) => ({
-  list: accountAndcenter.list,
+export default connect(({ center }) => ({
+  list: center.list,
 }))(Applications);

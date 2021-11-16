@@ -16,7 +16,7 @@ class GeographicView extends Component {
 
     if (dispatch) {
       dispatch({
-        type: 'accountAndsettings/fetchProvince',
+        type: 'account/fetchProvince',
       });
     }
   };
@@ -50,11 +50,16 @@ class GeographicView extends Component {
       );
     }
 
-    return list && list.length > 0 && list.map((item) => (
-      <Option key={item.id} value={item.id}>
-        {item.name}
-      </Option>
-    ));
+    const temp = [];
+    for (let i = 0, len = list.length; i < len; i += 1) {
+      const item = list[i];
+      temp.push((
+        <Option key={item.id} value={item.id}>
+          {item.name}
+        </Option>
+      ));
+    }
+    return temp;
   };
 
   selectProvinceItem = (item) => {
@@ -62,7 +67,7 @@ class GeographicView extends Component {
 
     if (dispatch) {
       dispatch({
-        type: 'accountAndsettings/fetchCity',
+        type: 'account/fetchCity',
         payload: item.key,
       });
     }
@@ -132,12 +137,12 @@ class GeographicView extends Component {
   }
 }
 
-export default connect(({accountAndsettings, loading}) => {
+export default connect(({account, loading}) => {
   // 这是初始化值
-  const {province, city} = accountAndsettings;
+  const {province, city} = account;
   return {
     province,
     city,
-    loading: loading.models.accountAndsettings,
+    loading: loading.models.account,
   };
 })(GeographicView);

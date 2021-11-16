@@ -1,7 +1,7 @@
-import request from 'umi-request';
-export async function queryCurrent() {
-  return request('/api/currentUser');
-}
+import request from '@/utils/request';
+import config from '@/utils/config';
+
+const { prefix } = config;
 export async function queryFakeList(params) {
   return request('/api/fake_list', {
     params,

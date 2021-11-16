@@ -1,5 +1,5 @@
-import {PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message} from 'antd';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
+import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -90,7 +90,7 @@ const handleRemove = async (selectedRows) => {
 };
 /**
  *  删除节点
- * @param selectedRows
+ * @param handleRemoveOne
  */
 const handleRemoveOne = async (fields) => {
   if (!fields) return true;
@@ -130,33 +130,32 @@ const ResourceList = () => {
   useEffect(async () => {
     const res = await getAppList();
 
-    if (res && res.data) {
-      const data = {};
-      const temp = [];
-      res.data.forEach(item => {
-          data[item.id] = {
-            text: item.appName,
-            value: item.id,
-          }
-        temp.push({label: item.appName, value: item.id});
-      });
-      setAppList(data);
-      setApps(temp);
+    let data = {};
+    let temp = [];
+    let arr = res?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.appName,
+        value: item.id,
+      }
+      temp.push({label: item.appName, value: item.id});
     }
+    setAppList(data);
+    setApps(temp);
 
     const resData = await getResList();
 
-    const data = {'0': {text: '根资源'}};
-    const temp = [{label: '根资源', value: '0'}];
-
-    if (resData && resData.data) {
-      resData.data.forEach(item => {
-        data[item.id] = {
-          text: item.resourceName,
-          value: item.id,
-        }
-        temp.push({label: item.resourceName, value: item.id});
-      });
+    data = {'0': {text: '根资源'}};
+    temp = [{label: '根资源', value: '0'}];
+    arr = resData?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.id] = {
+        text: item.resourceName,
+        value: item.id,
+      }
+      temp.push({label: item.resourceName, value: item.id});
     }
     setResList(data);
     setReses(temp);
@@ -269,16 +268,16 @@ const ResourceList = () => {
       title: '打开方式',
       dataIndex: 'target',
       valueEnum: {
-        'self': {
+        '_self': {
           text: '_self',
         },
-        'blank': {
+        '_blank': {
           text: '_blank',
         },
-        'parent': {
+        '_parent': {
           text: '_parent',
         },
-        'top': {
+        '_top': {
           text: '_top',
         },
       },
@@ -355,10 +354,13 @@ const ResourceList = () => {
             配置
           </a>
           <Divider type="vertical"/>
-          <a onClick={async () => {
-            await handleRemoveOne(record);
-            actionRef.current?.reloadAndRest?.();
-          }}>删除</a>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemoveOne(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>删除</a>
+          </Popconfirm>
         </>
       ),
     },
@@ -415,15 +417,13 @@ const ResourceList = () => {
             </div>
           }
         >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemove(selectedRowsState);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量删除</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}

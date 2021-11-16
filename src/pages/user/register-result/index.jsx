@@ -13,13 +13,13 @@ const actions = (location) => {
             <a href={target} target="_blank">
                 <Button size="large" type="primary">
                     <FormattedMessage
-                        id="userandregister-result.register-result.view-mailbox"/>
+                        id="userRegister-result.register-result.view-mailbox"/>
                 </Button>
             </a>
             <Link to="/">
                 <Button size="large">
                     <FormattedMessage
-                        id="userandregister-result.register-result.back-home"/>
+                        id="userRegister-result.register-result.back-home"/>
                 </Button>
             </Link>
         </div>
@@ -35,7 +35,7 @@ const RegisterResult = ({location}) => {
             title={
                 <div className={styles.title}>
                     <FormattedMessage
-                        id="userandregister-result.register-result.msg"
+                        id="userRegister-result.register-result.msg"
                         values={{
                             email: location.state ? location.state.account : 'support@zhiletu.com',
                         }}
@@ -43,7 +43,7 @@ const RegisterResult = ({location}) => {
                 </div>
             }
             subTitle={intl.formatMessage({
-                id: 'userandregister-result.register-result.activation-email',
+                id: 'userRegister-result.register-result.activation-email',
             })}
             extra={actions(location)}
         />

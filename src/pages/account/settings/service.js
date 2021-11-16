@@ -18,3 +18,15 @@ export async function saveBaseInfo(params) {
     data: params,
   });
 }
+export async function updatePasswd(params) {
+  return request(`${prefix}/login/passwd`, {
+    method: 'POST',
+    data: params,
+  });
+}
+export async function updateMobile(params) {
+  return request(`${prefix}/login/mobile`, {
+    method: 'POST',
+    data: params,
+  });
+}

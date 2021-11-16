@@ -7,6 +7,9 @@ const UserModel = {
     currentUser: {},
     menuData: [],
     adminMenu: [],
+    route: {},
+    site: {},
+    tdk: {},
   },
   effects: {
     * fetch(_, {call, put}) {
@@ -20,13 +23,24 @@ const UserModel = {
       });
     },
 
+    * fetchSite(_, {call, put}) {
+        const res = yield call(service.querySiteSeo);
+
+        if (res && res.data) {
+          yield put({
+            type: 'saveSite',
+            payload: res.data,
+          });
+        }
+    },
+
     * fetchCurrent(_, {call, put}) {
       const response = yield call(service.queryCurrent);
       if (response && response.data) {
         yield put({
           type: 'saveCurrentUser',
           payload: response.data,
-        }); // 登录成功，记录用户信息
+        });
       } else {
         yield put({
           type: 'saveCurrentUser',
@@ -45,14 +59,21 @@ const UserModel = {
         payload: menus.data,
       })
     },
+    * getDomainRoute({callback}, { select }) {
+      const res = yield select((state) => state.user);
+      if (callback) {
+       callback(res.route);
+      }
+    },
   },
   reducers: {
     saveCurrentUser(state, {payload}) {
-      if (payload && payload.currentAuthority)
+      if (payload)
         setAuthority(payload);
       return {
         ...state, currentUser: payload.userInfo,
         menuData: payload.menu || [],
+        route: payload.route || {}
       };
     },
 
@@ -60,6 +81,19 @@ const UserModel = {
       return {
         ...state,
         adminMenu: action.payload || []
+      };
+    },
+
+    saveSite(state, action) {
+      return {...state,
+        site: action.payload,
+      };
+    },
+
+    saveTdk(state, action) {
+      return {
+        ...state,
+        tdk: action.payload,
       };
     },
 

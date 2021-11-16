@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { Button, Card, Col, Form, List, Row, Select, Tag } from 'antd';
 import { LoadingOutlined, StarOutlined, LikeOutlined, MessageOutlined } from '@ant-design/icons';
+import { connect } from 'umi';
 import SearchListContent from './components/SearchListContent';
 import StandardFormRow from './components/StandardFormRow';
 import TagSelect from './components/TagSelect';
 import styles from './search.less';
-
 const { Option } = Select;
 const FormItem = Form.Item;
 const pageSize = 5;
@@ -13,6 +13,7 @@ const pageSize = 5;
 const Search = (props) => {
    const {
        dispatch,
+       workBooks: { list },
        loading,
        ...restProps
    } = props;
@@ -41,7 +42,15 @@ const Search = (props) => {
     3.传入一个数组，其中包括变量，只有这些变量变动时，useEffect 才会执行
      */
     useEffect(() => {
-
+        console.log('3加载变化参数==', param.wd);
+        dispatch({
+            type: 'workBooks/fetch',
+            payload: {
+                count: 5,
+                wd: param.wd,
+                type: param.tp,
+            },
+        });
     }, [param.wd, param.tp]);
 
     const setOwner = () => {
@@ -51,7 +60,14 @@ const Search = (props) => {
     };
 
     const fetchMore = () => {
-
+        dispatch({
+            type: 'workBooks/appendFetch',
+            payload: {
+                count: pageSize,
+                wd: param.wd,
+                type: param.tp,
+            },
+        });
     };
 
         const owners = [
@@ -133,7 +149,6 @@ const Search = (props) => {
             },
         },
     };
-    const list = [];
     const loadMore = list.length > 0 && (
         <div
             style={{
@@ -168,7 +183,12 @@ const Search = (props) => {
                         owner: ['wjh', 'zxx'],
                     }}
                     onValuesChange={() => {
-
+                        dispatch({
+                            type: 'workBooks/fetch',
+                            payload: {
+                                count: 8,
+                            },
+                        });
                     }}
                 >
                     <StandardFormRow
@@ -277,7 +297,7 @@ const Search = (props) => {
                                     <span>
                     <Tag>Ant Design</Tag>
                     <Tag>设计语言</Tag>
-                    <Tag>wldos-pro</Tag>
+                    <Tag>蚂蚁金服</Tag>
                   </span>
                                 }
                             />
@@ -290,4 +310,7 @@ const Search = (props) => {
     );
 };
 
-export default Search;
+export default connect(({ workBooks, loading }) => ({
+    workBooks,
+    loading: loading.models.workBooks,
+}))(Search);

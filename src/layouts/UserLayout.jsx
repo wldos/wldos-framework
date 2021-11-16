@@ -1,37 +1,41 @@
-import { getMenuData, getPageTitle } from '@ant-design/pro-layout';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
-import { Link, SelectLang, useIntl, connect } from 'umi';
-import React from 'react';
-import logo from '../assets/logo-wldos.png';
-import wldosFooterDom from '@/layouts/foot';
+import { Link, SelectLang, connect } from 'umi';
+import React, {useEffect, useState,} from 'react';
+import wldosFooterDom from '@/layouts/footAdmin';
 import styles from './UserLayout.less';
+import {querySiteSlogan} from "@/services/user";
 
 const UserLayout = (props) => {
   const {
-    route = {
-      routes: [],
-    },
-  } = props;
-  const { routes = [] } = route;
-  const {
+    dispatch,
     children,
-    location = {
-      pathname: '',
-    },
+    site = {siteTitle: '', siteDescription: '', siteLogo: ''},
   } = props;
-  const { formatMessage } = useIntl();
-  const { breadcrumb } = getMenuData(routes);
-  const title = getPageTitle({
-    pathname: location.pathname,
-    formatMessage,
-    breadcrumb,
-    ...props,
-  });
+  const [slogan, setSlogan] = useState('');
+
+  useEffect(() => {
+    if (dispatch) {
+
+      dispatch({
+        type: 'user/fetchSite',
+      });
+    }
+  }, []);
+
+  useEffect(async () => {
+    const res = await querySiteSlogan();
+
+    if (res && res.data) {
+      const { slogan : slg } = res.data;
+      setSlogan(slg);
+    }
+  }, []);
+
   return (
     <HelmetProvider>
       <Helmet>
-        <title>{title}</title>
-        <meta name="description" content={title} />
+        <title>{`登录-${site.siteTitle || '请登录'}`}</title>
+        <meta name="description" content={site.siteDescription} />
       </Helmet>
 
       <div className={styles.container}>
@@ -42,10 +46,11 @@ const UserLayout = (props) => {
           <div className={styles.top}>
             <div className={styles.header}>
               <Link to="/">
-                <img alt="logo" className={styles.logo} src={logo} />
+                {site.siteLogo && <img alt="logo" className={styles.logo} src={site.siteLogo} />}
+                {/* site.siteName && <span className={styles.title}>{site.siteName}</span> */}
               </Link>
             </div>
-            <div className={styles.desc}>WLDOS 是大学城领先的 SaaS 运营开发平台</div>
+            <div className={styles.desc}>{slogan}</div>
           </div>
           {children}
         </div>
@@ -55,4 +60,7 @@ const UserLayout = (props) => {
   );
 };
 
-export default connect(({ settings }) => ({ ...settings }))(UserLayout);
+export default connect(({ settings, user }) => ({
+  ...settings,
+  site: user.site,
+}))(UserLayout);

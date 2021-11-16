@@ -8,7 +8,7 @@ export default () => (
     style={{
       background: 'none',
     }}
-    subTitle="Sorry, you don't have access to this page."
+    subTitle="You don't have permission to access this resource.."
     extra={
       <Link to="/">
         <Button type="primary">Back to home</Button>

@@ -21,7 +21,6 @@ const UpdateForm = (props) => {
     updateModalVisible,
     values,
     roles,
-    coms,
     archs,
   } = props;
 
@@ -87,19 +86,6 @@ const UpdateForm = (props) => {
           >
           </Select>
         </FormItem>
-        <FormItem name="comId" label="归属公司">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={coms}
-          >
-          </Select>
-        </FormItem>
         <FormItem name="archId" label="归属体系">
           <Select
             style={{
@@ -156,7 +142,7 @@ const UpdateForm = (props) => {
         padding: '32px 40px 48px',
       }}
       destroyOnClose
-      title="公司配置"
+      title="组织配置"
       visible={updateModalVisible}
       footer={renderFooter()}
       onCancel={() => handleUpdateModalVisible()}
@@ -169,7 +155,6 @@ const UpdateForm = (props) => {
           orgCode: props.values.orgCode,
           orgType: props.values.orgType,
           parentId: props.values.parentId,
-          comId: props.values.comId,
           archId: props.values.archId,
           isValid: props.values.isValid,
           displayOrder: props.values.displayOrder,

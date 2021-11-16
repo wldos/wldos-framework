@@ -1,13 +1,13 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 const titles = [
-    '老子系统',
-    '秦始皇系统',
-    '孙子系统',
-    '凡人系统',
+    '老子年谱',
+    '秦始皇年谱',
+    '孙子年谱',
+    '凡人年谱长编',
     '朕的上半生',
-    '幼儿成长系统',
-    '创业系统',
-    '开源云平台',
+    '幼儿成长年谱',
+    '创业年谱简录',
+    '轩辕文化年表',
 ];
 const avatars = [
   'https://gw.alipayobjects.com/zos/rmsportal/WdGqmHpayyMjiEhcKoVE.png', // Alipay

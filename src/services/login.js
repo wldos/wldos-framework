@@ -32,17 +32,7 @@ export async function checkCaptcha(params) {
 }
 
 export async function refreshTokenService() {
-    // const refreshTokenJSON = { 'CU_RefreshToken_WLDOS': wldosStorage.get('refreshToken')};
-    return request(`${prefix}/login/refresh`
-        /* ,{
-        method: 'GET',
-         headers: { // request自带token，无须这个了。
-            'Content-Type': 'application/json',
-            'CU_RefreshToken_WLDOS': wldosStorage.get('accessToken'),
-        },
-        // data: refreshTokenJSON,
-    } */
-    );
+  return request(`${prefix}/login/refresh`);
 }
 
 

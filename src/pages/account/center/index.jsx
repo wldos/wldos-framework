@@ -3,22 +3,20 @@ import { Avatar, Card, Col, Divider, Input, Row, Tag } from 'antd';
 import React, { Component, useState, useRef } from 'react';
 import { GridContent } from '@ant-design/pro-layout';
 import { Link, connect } from 'umi';
-import Projects from './components/Projects';
 import Articles from './components/Articles';
-import Applications from './components/Applications';
 import styles from './Center.less';
+
 const operationTabList = [
   {
     key: 'articles',
     tab: (
       <span>
-        文章{' '}
+        我发布的{' '}
         <span
           style={{
             fontSize: 14,
           }}
         >
-          (8)
         </span>
       </span>
     ),
@@ -27,13 +25,12 @@ const operationTabList = [
     key: 'applications',
     tab: (
       <span>
-        应用{' '}
+        我关注的{' '}
         <span
           style={{
             fontSize: 14,
           }}
         >
-          (8)
         </span>
       </span>
     ),
@@ -42,13 +39,12 @@ const operationTabList = [
     key: 'projects',
     tab: (
       <span>
-        项目{' '}
+        我喜欢的{' '}
         <span
           style={{
             fontSize: 14,
           }}
         >
-          (8)
         </span>
       </span>
     ),
@@ -127,21 +123,6 @@ const TagList = ({ tags }) => {
 };
 
 class Center extends Component {
-  // static getDerivedStateFromProps(
-  //   props: accountAndcenterProps,
-  //   state: accountAndcenterState,
-  // ) {
-  //   const { match, location } = props;
-  //   const { tabKey } = state;
-  //   const path = match && match.path;
-  //   const urlTabKey = location.pathname.replace(`${path}/`, '');
-  //   if (urlTabKey && urlTabKey !== '/' && tabKey !== urlTabKey) {
-  //     return {
-  //       tabKey: urlTabKey,
-  //     };
-  //   }
-  //   return null;
-  // }
   state = {
     tabKey: 'articles',
   };
@@ -151,33 +132,30 @@ class Center extends Component {
   componentDidMount() {
     const { dispatch } = this.props;
     dispatch({
-      type: 'accountAndcenter/fetchCurrent',
+      type: 'account/fetchCurrent',
     });
     dispatch({
-      type: 'accountAndcenter/fetch',
+      type: 'center/fetch',
     });
   }
 
   onTabChange = (key) => {
-    // If you need to sync state to url
-    // const { match } = this.props;
-    // router.push(`${match.url}/${key}`);
     this.setState({
       tabKey: key,
     });
   };
 
-  renderChildrenByTabKey = (tabKey) => {
+  renderChildrenByTabKey = (tabKey, u) => {
     if (tabKey === 'projects') {
-      return <Projects />;
+      return <Articles count={16} url={`/archives-star/${u.id}.html`}/>;
     }
 
     if (tabKey === 'applications') {
-      return <Applications />;
+      return <Articles count={16} url={`/archives-like/${u.id}.html`}/>;
     }
 
     if (tabKey === 'articles') {
-      return <Articles />;
+      return <Articles count={16} id={u.id}/>;
     }
 
     return null;
@@ -232,6 +210,9 @@ class Center extends Component {
   render() {
     const { tabKey } = this.state;
     const { currentUser = {}, currentUserLoading } = this.props;
+    if (!currentUser.id)
+      return '';
+
     const dataLoading = currentUserLoading || !(currentUser && Object.keys(currentUser).length);
     return (
       <GridContent>
@@ -248,7 +229,7 @@ class Center extends Component {
                 <div>
                   <div className={styles.avatarHolder}>
                     <img alt="" src={currentUser.avatar} />
-                    <div className={styles.name}>{currentUser.name}</div>
+                    <div className={styles.name}>{currentUser.nickname}</div>
                     <div>{currentUser.signature}</div>
                   </div>
                   {this.renderUserInfo(currentUser)}
@@ -286,7 +267,7 @@ class Center extends Component {
               activeTabKey={tabKey}
               onTabChange={this.onTabChange}
             >
-              {this.renderChildrenByTabKey(tabKey)}
+              {this.renderChildrenByTabKey(tabKey, currentUser)}
             </Card>
           </Col>
         </Row>
@@ -295,7 +276,7 @@ class Center extends Component {
   }
 }
 
-export default connect(({ loading, accountAndcenter }) => ({
-  currentUser: accountAndcenter.currentUser,
-  currentUserLoading: loading.effects['accountAndcenter/fetchCurrent'],
+export default connect(({ loading, account }) => ({
+  currentUser: account.currentUser,
+  currentUserLoading: loading.effects['account/fetchCurrent'],
 }))(Center);

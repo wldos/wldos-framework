@@ -24,7 +24,7 @@ const avatars = [
 ];
 
 const Model = {
-  namespace: 'accountAndsettings',
+  namespace: 'account',
   state: {
     currentUser: {},
     province: [],
@@ -35,10 +35,10 @@ const Model = {
     *fetchCurrent(_, { call, put }) {
       const response = yield call(queryCurAccount);
       const {province, city, ...other} = response?.data;
-      const cityInfo = yield call(queryRegionInfo, city) || [{}];
+      const cityInfo = !city?.key ? [{}] : yield call(queryRegionInfo, city);
 
-      const provName = cityInfo?.data?.provName || '';
-      const cityName = cityInfo?.data?.name || '';
+      const provName = cityInfo?.data?.provName?? '';
+      const cityName = cityInfo?.data?.name?? '';
 
       yield put({
         type: 'saveCurrentUser',
@@ -134,7 +134,7 @@ const Model = {
     *saveBase({ payload, callback }, { call }) {
 
       const response = yield call(saveBaseInfo, payload);
-      if (response && response.data && response.data === 'ok')
+      if (response?.data && response.data === 'ok')
         message.success("设置成功！");
       else
         message.error("保存信息失败！");

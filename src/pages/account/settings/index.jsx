@@ -17,23 +17,23 @@ class Settings extends Component {
     super(props);
     const menuMap = {
       base: (
-        <FormattedMessage id="accountandsettings.menuMap.basic" defaultMessage="Basic Settings" />
+        <FormattedMessage id="account.menuMap.basic" defaultMessage="Basic Settings" />
       ),
       security: (
         <FormattedMessage
-          id="accountandsettings.menuMap.security"
+          id="account.menuMap.security"
           defaultMessage="Security Settings"
         />
       ),
       binding: (
         <FormattedMessage
-          id="accountandsettings.menuMap.binding"
+          id="account.menuMap.binding"
           defaultMessage="Account Binding"
         />
       ),
       notification: (
         <FormattedMessage
-          id="accountandsettings.menuMap.notification"
+          id="account.menuMap.notification"
           defaultMessage="New Message Notification"
         />
       ),
@@ -48,7 +48,7 @@ class Settings extends Component {
   componentDidMount() {
     const { dispatch } = this.props;
     dispatch({
-      type: 'accountAndsettings/fetchCurrent',
+      type: 'account/fetchCurrent',
     });
     window.addEventListener('resize', this.resize);
     this.resize();
@@ -101,7 +101,7 @@ class Settings extends Component {
     });
   };
 
-  renderChildren = () => {
+  renderChildren = (u) => {
     const { selectKey } = this.state;
 
     switch (selectKey) {
@@ -109,13 +109,13 @@ class Settings extends Component {
         return <BaseView />;
 
       case 'security':
-        return <SecurityView />;
+        return <SecurityView currentUser={u}/>;
 
       case 'binding':
-        return <BindingView />;
+        return <BindingView currentUser={u}/>;
 
       case 'notification':
-        return <NotificationView />;
+        return <NotificationView currentUser={u}/>;
 
       default:
         break;
@@ -149,7 +149,7 @@ class Settings extends Component {
           </div>
           <div className={styles.right}>
             <div className={styles.title}>{this.getRightTitle()}</div>
-            {this.renderChildren()}
+            {this.renderChildren(currentUser)}
           </div>
         </div>
       </GridContent>
@@ -157,6 +157,6 @@ class Settings extends Component {
   }
 }
 
-export default connect(({ accountAndsettings }) => ({
-  currentUser: accountAndsettings.currentUser,
+export default connect(({ account }) => ({
+  currentUser: account.currentUser,
 }))(Settings);

@@ -1,31 +1,25 @@
-import { DefaultFooter } from '@ant-design/pro-layout';
-import { GithubOutlined } from '@ant-design/icons';
 import React from 'react';
+import styles from './foot.less';
+import {connect} from "umi";
 
-const wldosFooterDom = (
-  <DefaultFooter
-    copyright={`${new Date().getFullYear()} WLDOS XICP备2xxxx011号`}
-    links={[
-      {
-        key: '智乐兔科技',
-        title: '智乐兔科技',
-        href: 'https://www.zhiletu.com',
-        blankTarget: true,
-      },
-      {
-        key: 'github',
-        title: <GithubOutlined />,
-        href: 'https://github.com/wldos',
-        blankTarget: true,
-      },
-      {
-        key: 'Udast机器人',
-        title: 'Udast机器人',
-        href: 'https://www.ypgpt.com',
-        blankTarget: true,
-      },
-    ]}
-  />
-);
+const wldosFooterDom = (props) => {
+  const { site: {foot = {}, flink = {}, copy = {}} } = props;
+  return (
+    <>
+      <footer className={styles.footer}>
+        <div className={styles.inner}>
+          <div className={styles.footBar} dangerouslySetInnerHTML={{__html: foot}}/>
+          <div className={styles.friendLink} dangerouslySetInnerHTML={{__html: flink}}/>
+        </div>
+      </footer>
+      <div className={styles.clearfix}/>
+      <div className={styles.copyright}>
+        <div className={styles.inner} dangerouslySetInnerHTML={{__html: copy}}/>
+      </div></>
+  );
+};
 
-export default wldosFooterDom;
+export default connect(({ user, loading }) => ({
+  site: user.site,
+  loading: loading.effects['user/fetchCurrent'],
+}))(wldosFooterDom);

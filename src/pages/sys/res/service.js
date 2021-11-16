@@ -38,3 +38,14 @@ export async function getAppList() {
 export async function getResList() {
   return request(`${prefix}/admin/sys/res/all`);
 }
+export async function removeDomainRes(params) {
+  return request(`${prefix}/admin/sys/domain/resDel`, {
+    method: 'DELETE',
+    data: params,
+  });
+}
+export async function querySelectPage(params) {
+  return request(`${prefix}/admin/sys/res/select`, {
+    params,
+  });
+}

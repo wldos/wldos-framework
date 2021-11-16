@@ -11,7 +11,7 @@ import {Button} from "antd";
 const GlobalHeaderRight = (props) => {
     const {theme, layout, currentUser = {
         avatar: '',
-        name: '',
+        nickname: '',
     },} = props;
     let className = styles.right;
 
@@ -32,17 +32,17 @@ const GlobalHeaderRight = (props) => {
             <HeaderSearch
                 className={`${styles.action} ${styles.search}`}
                 placeholder="站内搜索"
-                defaultValue="个人信息"
+                defaultValue="个人年谱"
                 options={[
                     {
-                        label: <a onClick={() => search('/search', '个人信息', 'book')}
-                                  href="#">个人信息</a>,
-                        value: '个人信息',
+                        label: <a onClick={() => search('/search', '个人年谱', 'book')}
+                                  href="#">个人年谱</a>,
+                        value: '个人年谱',
                     },
                     {
-                        label: <a onClick={() => search('/search', '历史信息', 'book')}
-                                  href="#">历史信息</a>,
-                        value: '历史信息',
+                        label: <a onClick={() => search('/search', '历史年谱', 'book')}
+                                  href="#">历史年谱</a>,
+                        value: '历史年谱',
                     },
                     {
                         label: <a onClick={() => search('/search', '秦始皇', 'book')}
@@ -59,11 +59,32 @@ const GlobalHeaderRight = (props) => {
                     search('/search', value, 'book');
                 }}
             />
+            {/* <Tooltip title="使用文档">
+                <a
+                    style={{
+                        color: 'inherit',
+                    }}
+                    target="_blank"
+                    href="https://www.xynp.com/help"
+                    rel="noopener noreferrer"
+                    className={styles.action}
+                >
+                    <QuestionCircleOutlined/>
+                </a>
+            </Tooltip> */}
             {
-                currentUser && currentUser.name ? (<NoticeIconView/>) : ('')
+                currentUser && currentUser.nickname ? (<NoticeIconView/>) : ('')
             }
             <Avatar menu/>
-          {/* <SelectLang className={styles.action}/> */}
+            <SelectLang className={styles.action} />
+            <span className={styles.action}>
+                <Button
+                    type="primary"
+                    shape="round"
+                    size="small"
+                    href="/info/post/create"
+                >发布信息</Button>
+            </span>
         </div>
     )
 }

@@ -14,15 +14,20 @@ const Model = {
     * login({payload}, {call, put}) {
       const response = yield call(service.accountLogin, payload);
       if (response && response.data && response.data.status === 'ok') {
+        const news = response.data.news || '🎉 🎉 🎉  登录成功！';
         yield put({
           type: 'changeLoginStatus',
-          payload: response.data,
-        }); // Login successfully
-
-        const urlParams = new URL(window.location.href);
-        const params = getPageQuery();
-        message.success('🎉 🎉 🎉  登录成功！').then(
+          payload: {
+            ...response.data,
+            news
+          },
+        });
+        message.success(news).then(
           () => {
+
+            const urlParams = new URL(window.location.href);
+            const params = getPageQuery();
+
             let {redirect} = params;
 
             if (redirect) {
@@ -48,8 +53,9 @@ const Model = {
           type: 'changeLoginStatus',
           payload: {
             status: 'error',
-            type: response.data.type,
+            type: response?.data?.type,
             currentAuthority: 'guest',
+            news: response?.data?.news?? '未知原因登录失败，请重试！'
           },
         });
       }
@@ -58,7 +64,7 @@ const Model = {
     * logout({payload}, {call, put}) {
       const res = yield call(service.logout, payload);
 
-      // 清除本地缓存
+清除本地缓存
       yield call(clearAuthority);
 
       yield put({
@@ -68,13 +74,13 @@ const Model = {
 
       const {isManageSide = false} = payload;
 
-      if (!isManageSide) { // 前端注销回主页
+      if (!isManageSide) {前端注销回主页
         if (window.location.pathname !== getHome()) {
           history.replace({
             pathname: getHome(),
           });
         }
-      } else { // 后端注销回登录页
+      } else {后端注销回登录页
         const {redirect} = getPageQuery();
 
         if (window.location.pathname !== '/user/login' && !redirect) {

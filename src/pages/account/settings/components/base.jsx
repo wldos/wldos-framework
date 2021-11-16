@@ -10,6 +10,7 @@ import wldosStorage from "@/utils/wldostorage";
 import {guest} from "@/utils/request";
 import Cropper from "react-cropper";
 import 'cropperjs/dist/cropper.css';
+import {getDomain} from "@/utils/utils";
 
 const {Option} = Select;
 
@@ -19,7 +20,7 @@ const {prefix} = config;
 const AvatarView = ({avatar, params = {}, beforeUp, onChange}) => (
   <>
     <div className={styles.avatar_title}>
-      <FormattedMessage id="accountandsettings.basic.avatar" defaultMessage="Avatar"/>
+      <FormattedMessage id="account.basic.avatar" defaultMessage="Avatar"/>
     </div>
     <div className={styles.avatar}>
       <img src={avatar} alt="avatar"/>
@@ -35,7 +36,7 @@ const AvatarView = ({avatar, params = {}, beforeUp, onChange}) => (
         <Button>
           <UploadOutlined/>
           <FormattedMessage
-            id="accountandsettings.basic.change-avatar"
+            id="account.basic.change-avatar"
             defaultMessage="Change avatar"
           />
         </Button>
@@ -44,32 +45,33 @@ const AvatarView = ({avatar, params = {}, beforeUp, onChange}) => (
   </>
 );
 
-const validatorGeographic = (_, value, callback) => {
+const validatorGeographic = (_, value) => {
   const {province, city} = value;
 
-  if (!province.key) {
-    callback('请输入所在省!');
-  }
+  if (!province.key)
+    return Promise.resolve(); // 用Promise代替callback
 
   if (!city.key) {
-    callback('请输入所在城市!');
+    return Promise.reject(new Error('请输入所在城市!'));
   }
 
-  callback();
+  return Promise.resolve();
 };
 
-const validatorPhone = (rule, value, callback) => {
+const validatorPhone = (rule, value) => {
+  if (!value)
+    return Promise.resolve();
   const values = value.split('-');
 
   if (!values[0]) {
-    callback('请输入区号!');
+    return Promise.reject(new Error('请输入区号!'));
   }
 
   if (!values[1]) {
-    callback('请输入电话号码!');
+    return Promise.reject(new Error('请输入电话号码!'));
   }
 
-  callback();
+  return Promise.resolve();
 };
 
 let blobFile = null;
@@ -92,7 +94,7 @@ class BaseView extends Component {
     const {currentUser, dispatch} = this.props;
     if (!currentUser)
       dispatch({
-        type: 'accountAndsettings/fetchCurrent',
+        type: 'account/fetchCurrent',
       });
   }
 
@@ -114,6 +116,7 @@ class BaseView extends Component {
       accept: '.jpg,.png,.gif,.jpeg,.bmp',
       headers: {
         'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
+        'domain-wldos': getDomain(),
       },
     };
   };
@@ -121,7 +124,7 @@ class BaseView extends Component {
   updateCurrent = () => {
     const {dispatch} = this.props;
     dispatch({
-      type: 'accountAndsettings/fetchCurrent',
+      type: 'account/fetchCurrent',
     });
   };
 
@@ -188,7 +191,7 @@ class BaseView extends Component {
     if (status === 'done') {
       message.success(`${info.file.name} 文件上传成功！`, 1).then(() => this.updateCurrent());
     } else if (status === 'error') {
-      message.error(`${info.file.name} 文件上传失败！`, 2);
+      message.error(`${info.file.name} 文件上传失败！`, 2).then();
     }
   };
 
@@ -205,7 +208,7 @@ class BaseView extends Component {
     }
     const {dispatch} = this.props;
     dispatch({
-      type: 'accountAndsettings/saveBase',
+      type: 'account/saveBase',
       payload: base,
       callback: (res) => {
         if (res && res.data) {
@@ -225,20 +228,20 @@ class BaseView extends Component {
           <Form
             layout="vertical"
             onFinish={this.handleFinish}
-            initialValues={currentUser}
+            initialValues={{...currentUser, country: 'China'}}
             hideRequiredMark
           >
             <Form.Item
               name="email"
               label={
                 <FormattedMessage
-                  id="accountandsettings.basic.email" defaultMessage="Email"
+                  id="account.basic.email" defaultMessage="Email"
                 />
               }
               rules={[
                 {
-                  required: true,
-                  message: <FormattedMessage id="accountandsettings.basic.email-message"
+                  required: false,
+                  message: <FormattedMessage id="account.basic.email-message"
                                              defaultMessage="Please input your email!"/>
                 },
               ]}
@@ -246,16 +249,16 @@ class BaseView extends Component {
               <Input/>
             </Form.Item>
             <Form.Item
-              name="name"
+              name="nickname"
               label={
-                <FormattedMessage id="accountandsettings.basic.nickname"
+                <FormattedMessage id="account.basic.nickname"
                                   defaultMessage="Nickname"/>
               }
               rules={[
                 {
-                  required: true,
+                  required: false,
                   message: <FormattedMessage
-                    id="accountandsettings.basic.nickname-message"
+                    id="account.basic.nickname-message"
                     defaultMessage="Please input your Nickname!"/>
                 },
               ]}
@@ -265,21 +268,21 @@ class BaseView extends Component {
             <Form.Item
               name="remark"
               label={
-                <FormattedMessage id="accountandsettings.basic.profile"
+                <FormattedMessage id="account.basic.profile"
                                   defaultMessage="Personal profile"/>
               }
               rules={[
                 {
-                  required: true,
+                  required: false,
                   message: <FormattedMessage
-                    id="accountandsettings.basic.profile-message"
+                    id="account.basic.profile-message"
                     defaultMessage="Please input your personal profile!"/>
                 },
               ]}
             >
               <Input.TextArea
                 placeholder={
-                  <FormattedMessage id="accountandsettings.basic.profile-placeholder"
+                  <FormattedMessage id="account.basic.profile-placeholder"
                                     defaultMessage="Brief introduction to yourself"/>
                 }
                 rows={4}
@@ -288,14 +291,14 @@ class BaseView extends Component {
             <Form.Item
               name="country"
               label={
-                <FormattedMessage id="accountandsettings.basic.country"
+                <FormattedMessage id="account.basic.country"
                                   defaultMessage="Country/Region"/>
               }
               rules={[
                 {
-                  required: true,
+                  required: false,
                   message: <FormattedMessage
-                    id="accountandsettings.basic.country-message"
+                    id="account.basic.country-message"
                     defaultMessage="Please input your country!"/>
                 },
               ]}
@@ -304,6 +307,7 @@ class BaseView extends Component {
                 style={{
                   maxWidth: 220,
                 }}
+                label="国家"
               >
                 <Option value="China">中国</Option>
               </Select>
@@ -311,14 +315,14 @@ class BaseView extends Component {
             <Form.Item
               name="geographic"
               label={
-                <FormattedMessage id="accountandsettings.basic.geographic"
+                <FormattedMessage id="account.basic.geographic"
                                   defaultMessage="Province or city"/>
               }
               rules={[
                 {
-                  required: true,
+                  required: false,
                   message: <FormattedMessage
-                    id="accountandsettings.basic.geographic-message"
+                    id="account.basic.geographic-message"
                     defaultMessage="Please input your geographic info!"/>
                 },
                 {
@@ -331,14 +335,14 @@ class BaseView extends Component {
             <Form.Item
               name="address"
               label={
-                <FormattedMessage id="accountandsettings.basic.address"
-                                  defaultMessage="Street Address"/>
+                <FormattedMessage id="account.basic.address"
+                                  defaultMessage="District Street Address"/>
               }
               rules={[
                 {
-                  required: true,
+                  required: false,
                   message: <FormattedMessage
-                    id="accountandsettings.basic.address-message"
+                    id="account.basic.address-message"
                     defaultMessage="Please input your address!"/>
                 },
               ]}
@@ -348,13 +352,13 @@ class BaseView extends Component {
             <Form.Item
               name="telephone"
               label={
-                <FormattedMessage id="accountandsettings.basic.phone"
+                <FormattedMessage id="account.basic.phone"
                                   defaultMessage="Phone Number"/>
               }
               rules={[
                 {
-                  required: true,
-                  message: <FormattedMessage id="accountandsettings.basic.phone-message"
+                  required: false,
+                  message: <FormattedMessage id="account.basic.phone-message"
                                              defaultMessage="Please input your phone!"/>
                 },
                 {
@@ -364,10 +368,31 @@ class BaseView extends Component {
             >
               <PhoneView/>
             </Form.Item>
+            <Form.Item
+              name="mobile"
+              label={
+                <FormattedMessage id="account.basic.mobile"
+                                  defaultMessage="Cell-Phone Number"/>
+              }
+              rules={[
+                {
+                  required: false,
+                  message: <FormattedMessage id="account.basic.mobile-message"
+                                             defaultMessage="Please input your cell-phone number!"/>
+                },
+                {
+                  pattern: /^1\d{10}$/,
+                  message: <FormattedMessage id="account.basic.mobile-format"
+                                             defaultMessage="Please input your cell-phone number!"/>
+                },
+              ]}
+            >
+              <Input />
+            </Form.Item>
             <Form.Item>
               <Button htmlType="submit" type="primary">
                 <FormattedMessage
-                  id="accountandsettings.basic.update"
+                  id="account.basic.update"
                   defaultMessage="Update Information"/>
               </Button>
             </Form.Item>
@@ -458,6 +483,6 @@ class BaseView extends Component {
   }
 }
 
-export default connect(({accountAndsettings}) => ({
-  currentUser: accountAndsettings.currentUser,
+export default connect(({account}) => ({
+  currentUser: account.currentUser,
 }))(BaseView);

@@ -1,7 +1,8 @@
 import React from 'react';
-import { PageLoading } from '@ant-design/pro-layout';
+import ProLayout, { PageLoading } from '@ant-design/pro-layout';
 import { Redirect, connect } from 'umi';
 import { stringify } from 'querystring';
+import {Helmet} from "react-helmet";
 
 class SecurityLayout extends React.Component {
   state = {
@@ -19,16 +20,15 @@ class SecurityLayout extends React.Component {
       dispatch({
         type: 'user/fetchCurrent',
       });
+      dispatch({
+        type: 'user/fetchSite',
+      });
     }
   }
 
   render() {
-    if (typeof window === 'undefined')
-      return '';
-
     const { isReady } = this.state;
-    const { children, loading, currentUser } = this.props;
-    // 你可以把它替换成你自己的登录认证规则（比如判断 token 是否存在）
+    const { children, loading, site, settings, currentUser } = this.props;
 
     const isLogin = currentUser && currentUser.id;
     const queryString = stringify({
@@ -43,11 +43,36 @@ class SecurityLayout extends React.Component {
       return <Redirect to={`/user/login?${queryString}`} />;
     }
 
-    return children;
+    const wldosHeader = (
+
+      <Helmet encodeSpecialCharacters={false}>
+        <html lang="zh_CN"/>
+        <meta name="keywords" content={site.siteKeyword}/>
+        <meta name="description" content={site.siteDescription}/>
+      </Helmet>
+    );
+
+    return (
+      <>
+        {wldosHeader}
+        <ProLayout
+          title={`${site.siteTitle}_${site.siteDescription || ''}` || ''}
+          {...settings}
+          pure={true}
+        >
+          {children}
+        </ProLayout>
+      </>
+    );
   }
 }
 
-export default connect(({ user, loading }) => ({
+export default connect(({global, settings, user, loading }) => ({
   currentUser: user.currentUser,
+  site: user.site,
   loading: loading.models.user,
+  settings: {
+    ...settings,
+    collapsed: global.collapsed,
+  }
 }))(SecurityLayout);

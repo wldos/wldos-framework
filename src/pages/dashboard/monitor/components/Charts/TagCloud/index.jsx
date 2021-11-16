@@ -5,11 +5,7 @@ import Debounce from 'lodash.debounce';
 import classNames from 'classnames';
 import autoHeight from '../autoHeight';
 import styles from './index.less';
-/* eslint no-underscore-dangle: 0 */
-
-/* eslint no-param-reassign: 0 */
-
-const imgUrl = 'https://gw.alipayobjects.com/zos/rmsportal/gWyeGLCdFFRavBGIDzWk.png';
+import img from './tag.png';
 
 class TagCloud extends Component {
   state = {
@@ -17,9 +13,13 @@ class TagCloud extends Component {
     height: 0,
     width: 0,
   };
+
   requestRef = 0;
+
   isUnmount = false;
+
   root = undefined;
+
   imageMask = undefined;
 
   componentDidMount() {
@@ -51,9 +51,11 @@ class TagCloud extends Component {
       this.renderChart(this.props);
     });
   };
+
   saveRootRef = (node) => {
     this.root = node;
   };
+
   initTagCloud = () => {
     function getTextAttrs(cfg) {
       return {
@@ -78,6 +80,7 @@ class TagCloud extends Component {
       },
     });
   };
+
   renderChart = Debounce((nextProps) => {
     // const colors = ['#1890FF', '#41D9C7', '#2FC25B', '#FACC14', '#9AE65C'];
     const { data, height } = nextProps || this.props;
@@ -128,7 +131,7 @@ class TagCloud extends Component {
     if (!this.imageMask) {
       this.imageMask = new Image();
       this.imageMask.crossOrigin = '';
-      this.imageMask.src = imgUrl;
+      this.imageMask.src = img;
       this.imageMask.onload = onload;
     } else {
       onload();

@@ -22,7 +22,6 @@ const UpdateForm = (props) => {
     updateModalVisible,
     values,
     roles,
-    coms
   } = props;
 
   const handleNext = async () => {
@@ -70,19 +69,6 @@ const UpdateForm = (props) => {
             }
 
             options={roles}
-          >
-          </Select>
-        </FormItem>
-        <FormItem name="comId" label="归属公司">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={coms}
           >
           </Select>
         </FormItem>
@@ -155,7 +141,6 @@ const UpdateForm = (props) => {
           archName: props.values.archName,
           archCode: props.values.archCode,
           parentId: props.values.parentId,
-          comId: props.values.comId,
           archDesc: props.values.archDesc,
           isValid: props.values.isValid,
           displayOrder: props.values.displayOrder,

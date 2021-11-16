@@ -1,7 +1,7 @@
 import {LogoutOutlined, SettingOutlined, UserOutlined} from '@ant-design/icons';
-import {Avatar, Menu, message} from 'antd';
+import {Avatar, Menu} from 'antd';
 import React from 'react';
-import {connect, history, Link} from 'umi';
+import {connect, history} from 'umi';
 import HeaderDropdown from '../HeaderDropdown';
 import styles from './index.less';
 import {getPageQuery, redirectReq} from "@/utils/utils";
@@ -46,7 +46,7 @@ class AvatarDropdown extends React.Component {
         const {
             currentUser = {
                 avatar: '',
-                name: '',
+                nickname: '',
                 isManageSide: 0,
             },
             menu,
@@ -73,12 +73,12 @@ class AvatarDropdown extends React.Component {
                 </Menu.Item>
             </Menu>
         );
-        return currentUser && currentUser.name ? (
+        return currentUser && currentUser.nickname ? (
             <HeaderDropdown overlay={menuHeaderDropdown}>
         <span className={`${styles.action} ${styles.account}`}>
             <Avatar size="small" className={styles.avatar} src={currentUser.avatar}
                     alt="avatar"/>
-            {/* <span className={`${styles.name} anticon`}>{currentUser.name}</span> */}
+            {/* <span className={`${styles.name} anticon`}>{currentUser.nickname}</span> */}
         </span>
             </HeaderDropdown>
         ) : (

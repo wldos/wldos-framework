@@ -7,11 +7,25 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
     />
-    <title>WLDOS_面向世界、面向未来</title>
+    <meta name="baidu-site-verification" content="code-W39Z01tQIM" />
     <link rel="icon" href="<%= context.config.publicPath +'favicon.png'%>" type="image/x-icon" />
   </head>
   <body>
-    <noscript>WLDOS致力于成为业界领先的轻量级开源云平台!</noscript>
+  	<script>
+	  (function(){
+		  var bp = document.createElement('script');
+		  var curProtocol = window.location.protocol.split(':')[0];
+		  if (curProtocol === 'https'){
+			  bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
+		  }
+		  else{
+			  bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+		  }
+		  var s = document.getElementsByTagName("script")[0];
+		  s.parentNode.insertBefore(bp, s);
+	  })();
+    </script>
+    <noscript>您的浏览器不支持js，无法使用服务，请开启JavaScript支持!</noscript>
     <div id="root">
       <style>
         html,
@@ -166,6 +180,8 @@
           }
         }
       </style>
+
     </div>
+    <script src="<%= context.config.publicPath + 'tinymce/tinymce.min.js'%>"></script>
   </body>
 </html>

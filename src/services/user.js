@@ -13,8 +13,14 @@ export async function queryCurAccount() {
   return request(`${prefix}/user/curAccount`);
 }
 export async function queryMenu() {
-    return request(`${prefix}/admin/sys/user/adminMenu`);
+  return request(`${prefix}/admin/sys/user/adminMenu`);
 }
-export async function queryNotices() { // @Todo 消息提醒下一步实现
+export async function querySiteSeo() {
+  return request(`${prefix}/user/curDomain`);
+}
+export async function querySiteSlogan() {
+  return request(`${prefix}/user/slogan`);
+}
+export async function queryNotices() {
   return request('/api/notices');
 }

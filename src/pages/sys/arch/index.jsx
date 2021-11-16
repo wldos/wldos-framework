@@ -1,5 +1,5 @@
-import {PlusOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message} from 'antd';
+import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
+import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -120,19 +120,18 @@ const ArchList = () => {
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
   const [comList, setComList] = useState({});
-  const [coms, setComs] = useState([]);
 
   useEffect(async () => {
     const archData = await getArchList();
     const arch = {'0': {text: '平台'},};
     const temp = [{label: '平台', value: '0'}];
-    if (archData && archData.data) {
-      archData.data.forEach(item => {
-        arch[item.id] = {
-          text: item.archName,
-        }
-        temp.push({label: item.archName, value: item.id});
-      });
+    const resData = archData?.data?? [];
+    for (let i = 0, len = resData.length; i < len; i += 1) {
+      const item = resData[i];
+      arch[item.id] = {
+        text: item.archName,
+      }
+      temp.push({label: item.archName, value: item.id});
     }
     setRoleList(arch);
     setRoles(temp);
@@ -140,20 +139,24 @@ const ArchList = () => {
   useEffect(async () => {
     const comData = await getComList();
     const data = {'0': {text: '平台'},};
-    const temp = [{label: '平台', value: '0'}];
-    if (comData && comData.data) {
-      comData.data.forEach(item => {
-        data[item.id] = {
-          text: item.comName,
-        }
-        temp.push({label: item.comName, value: item.id});
-      });
+
+    const resData = comData?.data?? [];
+    for (let i = 0, len = resData.length; i < len; i += 1) {
+      const item = resData[i];
+      data[item.id] = {
+        text: item.comName,
+      }
     }
     setComList(data);
-    setComs(temp);
   },[]);
 
   const columns = [
+    {
+      title: '展示顺序',
+      dataIndex: 'displayOrder',
+      hideInSearch: true,
+      sorter: true,
+    },
     {
       title: '体系名称',
       dataIndex: 'archName',
@@ -197,6 +200,7 @@ const ArchList = () => {
       dataIndex: 'comId',
       filters: true,
       onFilter: false,
+      hideInForm: true,
       valueEnum: comList,
     },
     {
@@ -210,13 +214,6 @@ const ArchList = () => {
       hideInTable: false,
       hideInForm: true,
       valueEnum: roleList,
-    },
-    {
-      title: '展示顺序',
-      dataIndex: 'displayOrder',
-      hideInTable: true,
-      hideInSearch: true,
-      sorter: true,
     },
     {
       title: '状态',
@@ -264,10 +261,13 @@ const ArchList = () => {
             配置
           </a>
           <Divider type="vertical"/>
-          <a onClick={async () => {
-            await handleRemoveOne(record);
-            actionRef.current?.reloadAndRest?.();
-          }}>删除</a>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemoveOne(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>删除</a>
+          </Popconfirm>
         </>
       ),
     },
@@ -321,15 +321,13 @@ const ArchList = () => {
             </div>
           }
         >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleRemove(selectedRowsState);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量删除</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
@@ -374,7 +372,6 @@ const ArchList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           roles={roles}
-          coms={coms}
         />
       ) : null}
 
