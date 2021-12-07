@@ -2,7 +2,6 @@ import {Avatar, Button, Divider, Drawer, message, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
-import ProDescriptions from '@ant-design/pro-descriptions';
 import {queryPage, publishEntity, offlineEntity, removeEntity, removeEntities} from './service';
 import {Link} from "umi";
 import {getContentList} from "@/pages/sys/category/service";
@@ -91,7 +90,6 @@ const handleDelete = async (fields) => {
 
 const ArticleList = () => {
   const actionRef = useRef();
-  const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [contTypes, setContTypes] = useState({});
 
@@ -123,7 +121,7 @@ const ArticleList = () => {
       title: '标题',
       dataIndex: 'postTitle',
       render: (dom, entity) => {
-        return <a onClick={() => setRow(entity)}>{dom}</a>;
+        return <Link to={`/archives-${entity.id}.html`} target="_blank">{dom}</Link>;
       },
     },
     {
@@ -135,7 +133,7 @@ const ArticleList = () => {
           src={member.avatar}
           tips={member.nickname}
           />
-          <Link to={`/archives/${contentType}/author/${createBy}`}>{member.nickname?.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>
+          <Link to={`/archives/${contentType}/author/${createBy}.html`}>{member.nickname?.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>
           </>);
       },
     },
@@ -171,27 +169,19 @@ const ArticleList = () => {
       title: '评论数',
       dataIndex: 'commentCount',
       hideInSearch: true,
-      render: (dom, entity) => {
-        return <a onClick={() => setRow(entity)}>{dom}</a>;
-      },
+      sorter: true,
     },
     {
       title: '关注数',
       dataIndex: 'starCount',
       hideInSearch: true,
       sorter: true,
-      render: (dom, entity) => {
-        return <a onClick={() => setRow(entity)}>{dom}</a>;
-      },
     },
     {
       title: '点赞数',
       dataIndex: 'likeCount',
       hideInSearch: true,
       sorter: true,
-      render: (dom, entity) => {
-        return <a onClick={() => setRow(entity)}>{dom}</a>;
-      },
     },
     {
       title: '浏览数',
@@ -321,29 +311,6 @@ const ArticleList = () => {
           <Button type="primary">导出</Button>
         </FooterToolbar>
       )}
-
-      <Drawer
-        width={600}
-        visible={!!row}
-        onClose={() => {
-          setRow(undefined);
-        }}
-        closable={false}
-      >
-        {row?.postTitle && (
-          <ProDescriptions
-            column={2}
-            title={row?.postTitle}
-            request={async () => ({
-              data: row || {},
-            })}
-            params={{
-              id: row?.postTitle,
-            }}
-            columns={columns}
-          />
-        )}
-      </Drawer>
     </PageContainer>
   );
 };

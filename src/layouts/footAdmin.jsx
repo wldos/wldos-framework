@@ -4,7 +4,7 @@ import React from 'react';
 
 const wldosFooterDom = (
   <DefaultFooter
-    copyright={`${new Date().getFullYear()} WLDOS XICP备00000000号`}
+    copyright={`${new Date().getFullYear()} WLDOS 云管端解决方案 V1.0.0`}
     links={[
       {
         key: 'wldos',

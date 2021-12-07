@@ -32,6 +32,18 @@ export async function updateEntity(params) {
     data: params,
   });
 }
-export async function getRoleList() {
+export async function getComList() {
   return request(`${prefix}/admin/sys/com/all`);
+}
+export async function removeComAdmin(params) {
+  return request(`${prefix}/admin/sys/com/rmAdmin`, {
+    method: 'DELETE',
+    data: params,
+  });
+}
+export async function addComAdmin(params) {
+  return request(`${prefix}/admin/sys/com/admin`, {
+    method: 'POST',
+    data: params,
+  });
 }

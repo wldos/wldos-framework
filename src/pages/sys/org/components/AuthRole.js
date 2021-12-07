@@ -23,7 +23,7 @@ const AuthRes = (props) => {
   };
 
   const onCheck = (checkedKeysValue) => {
-    setCheckedKeys(checkedKeysValue);
+    setCheckedKeys(checkedKeysValue.checked);
   };
   /*
   const onSelect = (selectedKeysValue, info) => {
@@ -59,6 +59,7 @@ const AuthRes = (props) => {
       <Tree
         checkable
         showLine
+        checkStrictly
         onExpand={onExpand}
         expandedKeys={expandedKeys}
         autoExpandParent={autoExpandParent}

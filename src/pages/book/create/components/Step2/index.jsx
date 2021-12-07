@@ -121,6 +121,16 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
 
   const onValidateForm = async () => {
     const values = await validateFields();
+    if (!coverUrl) {
+      message.error("请上传封面！");
+      return;
+    }
+
+    if (!mainPic1) {
+      message.error("请上传第一张主图！");
+      return;
+    }
+
     const {geographic, ...otherValues} = values;
     const base = {
       province: geographic.province.key,
@@ -318,7 +328,7 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
           name="ornPrice"
           rules={[
             {
-              required: false,
+              required: true,
               message: '请输入价格',
             },
             {
@@ -334,7 +344,7 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
           label="地区"
           rules={[
             {
-              required: false,
+              required: true,
               message: '请输入地区'
             },
             {
@@ -349,17 +359,17 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
           label="简介"
           rules={[
             {
-              required: false,
+              required: true,
             },
             {
-              max: 500,
+              max: 1500,
               type: 'string',
-              message: '最多500个汉字'
+              message: '最多1500个汉字'
             }
           ]}
         >
           <Input.TextArea
-            placeholder="请描述内容详情，限500字以内。"
+            placeholder="请描述内容详情，限1500字以内。"
             rows={4}
           />
         </Form.Item>

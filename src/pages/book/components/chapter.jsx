@@ -1,6 +1,8 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Menu} from 'antd';
 import {connect, Link} from "umi";
+import styles from "@/pages/book/style.less";
+import {SettingOutlined} from "@ant-design/icons";
 
 const {Item} = Menu;
 
@@ -11,26 +13,23 @@ const Chapter = (props) => {
     currentChapter,
     mode,
     queryBook,
-    match,
   } = props;
 
   const {id: bookId, chapter} = currentBook;
-  /*
-  useEffect(async () => {
-    await queryBook(dispatch);
-  }, [match.url]); */
 
-  const getMenuChapter = (chapterList) => {
+  const getMenuChapter = (chapterList, selKey) => {
     return chapterList && chapterList.length > 0 ? chapterList.map(({id, postTitle}) =>
-        <Item key={id}><Link
-          to={`/space/book/${bookId}/chapter/${id}`}>{postTitle}</Link></Item>)
+        <Item key={id} title={postTitle}>
+          {id === selKey && <div className={styles.config}><a onClick={() => {}} ><SettingOutlined /></a></div>}
+          <Link to={`/space/book/${bookId}/chapter/${id}`}>{postTitle}</Link>
+        </Item>)
       : "";
   };
 
   return (
     <Menu key="chapter" mode={mode}
           selectedKeys={currentChapter.id}
-          defaultSelectedKeys={[chapter?.length > 0 ? chapter[0].id : '']}
+          defaultSelectedKeys={[chapter?.length ? chapter[0].id : '']}
           onClick={(key) => {
             queryBook(dispatch, {
               path: '/space/book/:bookId/chapter/:chapterId', // 初始化时path为父页面URL，与此路由不同，必须写死
@@ -38,7 +37,7 @@ const Chapter = (props) => {
             });
           }}
     >
-      {getMenuChapter(chapter)}
+      {getMenuChapter(chapter, currentChapter.id)}
     </Menu>
   );
 };

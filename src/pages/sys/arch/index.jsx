@@ -9,12 +9,12 @@ import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
   getArchList,
-  getComList,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
+import {getComList} from "@/pages/sys/com/service";
 
 /**
  * 添加节点
@@ -123,8 +123,8 @@ const ArchList = () => {
 
   useEffect(async () => {
     const archData = await getArchList();
-    const arch = {'0': {text: '平台'},};
-    const temp = [{label: '平台', value: '0'}];
+    const arch = {};
+    const temp = [];
     const resData = archData?.data?? [];
     for (let i = 0, len = resData.length; i < len; i += 1) {
       const item = resData[i];
@@ -138,7 +138,7 @@ const ArchList = () => {
   }, []);
   useEffect(async () => {
     const comData = await getComList();
-    const data = {'0': {text: '平台'},};
+    const data = {};
 
     const resData = comData?.data?? [];
     for (let i = 0, len = resData.length; i < len; i += 1) {

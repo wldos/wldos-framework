@@ -35,6 +35,6 @@ export async function updateEntity(params) {
 export async function getArchList() {
   return request(`${prefix}/admin/sys/arch/all`);
 }
-export async function getComList() {
-  return request(`${prefix}/admin/sys/com/all`);
+export async function fetchArchType() {
+  return request(`${prefix}/admin/sys/arch/type`);
 }

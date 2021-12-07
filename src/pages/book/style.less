@@ -26,8 +26,21 @@
   .book {
     width: 13%
   }
+  .bookName {
+    span {
+      padding-right: -20px;
+    }
+  }
+  .config {
+    float: right;
+    padding-left: 20px;
+  }
   .chapter {
     width: 23%
+  }
+  .itemList {
+    width: fit-content;
+    white-space: nowrap;
   }
   .right {
     flex: 1;
@@ -42,6 +55,15 @@
       font-weight: 500;
       font-size: 20px;
       line-height: 28px;
+    }
+    .flow {
+      margin: 0 auto;
+      width: 38%;
+      top: calc(50% - 150px);
+      position: relative;
+      img {
+        width: 100%;
+      }
     }
   }
   :global {

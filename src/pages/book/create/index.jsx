@@ -45,7 +45,7 @@ const StepForm = ({ current, dispatch }) => {
     genTdkCrumbs(crumbs, dispatch, undefined,  '');
   }, [current]); // 只要[current]不变，不会再次执行里面的操作
   return (
-    <PageContainer title="免费发布信息" content="先选择要发布的分类，后续再录入相关内容。" breadcrumb={false}>
+    <PageContainer title="发布信息" content="选择分类，创建合集信息，然后录入内容。" breadcrumb={false}>
       <Card bordered={false}>
         <>
           <Steps current={currentStep} className={styles.steps}>

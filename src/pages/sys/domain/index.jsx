@@ -15,9 +15,9 @@ import {
   addDomainApp,
   getPlatDomain, addDomainRes,
 } from './service';
-import {getComList} from "@/pages/sys/arch/service";
 import AddAppForm from "@/pages/sys/domain/components/AddAppForm";
 import AddResForm from "@/pages/sys/domain/components/AddResForm";
+import {getComList} from "@/pages/sys/com/service";
 
 /**
  * 添加节点
@@ -57,6 +57,7 @@ const handleUpdate = async (fields) => {
       comId: fields.comId,
       isValid: fields.isValid,
       displayOrder: fields.displayOrder,
+      cnameDomain: fields.cnameDomain,
       id: fields.id,
     });
     hide();
@@ -191,7 +192,7 @@ const DomainList = () => {
   useEffect(async () => {
     const comData = await getComList();
 
-    const data = {'0': {text: '平台'},};
+    const data = {};
     const arr = comData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -410,6 +411,23 @@ const DomainList = () => {
           text: '有效',
           status: 'valid',
         },
+      },
+    },
+    {
+      title: '别名域名',
+      dataIndex: 'cnameDomain',
+      formItemProps: {
+        rules: [
+          {
+            required: true,
+            message: '别名域名为必填项',
+          },
+          {
+            max: 50,
+            type: 'string',
+            message: '最多50个字符',
+          },
+        ],
       },
     },
     {

@@ -18,8 +18,8 @@ const GlobalHeaderRight = (props) => {
     if (theme === 'dark' &&  layout === 'top') {
         className = `${styles.right}  ${styles.dark}`;
     }
-    const search = (pathname = '/search', value, type = 'book') => {
-        const data = {wd: value, tp: type};
+    const search = (pathname = '/search', value) => {
+        const data = {wd: value};
         const path = {
             pathname,
             state: data,
@@ -35,29 +35,27 @@ const GlobalHeaderRight = (props) => {
                 defaultValue="个人年谱"
                 options={[
                     {
-                        label: <a onClick={() => search('/search', '个人年谱', 'book')}
+                        label: <a onClick={() => search('/search', '个人年谱')}
                                   href="#">个人年谱</a>,
                         value: '个人年谱',
                     },
                     {
-                        label: <a onClick={() => search('/search', '历史年谱', 'book')}
+                        label: <a onClick={() => search('/search', '历史年谱')}
                                   href="#">历史年谱</a>,
                         value: '历史年谱',
                     },
                     {
-                        label: <a onClick={() => search('/search', '秦始皇', 'book')}
+                        label: <a onClick={() => search('/search', '秦始皇')}
                                   href="#">秦始皇</a>,
                         value: '秦始皇',
                     },
                     {
-                        label: <a onClick={() => search('/search', '成吉思汗', 'book')}
+                        label: <a onClick={() => search('/search', '成吉思汗')}
                                   href="#">成吉思汗</a>,
                         value: '成吉思汗',
                     },
                 ]}
-                onSearch={value => {
-                    search('/search', value, 'book');
-                }}
+                onSearch={value => search(`/search`, value)}
             />
             {/* <Tooltip title="使用文档">
                 <a

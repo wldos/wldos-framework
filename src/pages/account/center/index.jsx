@@ -8,10 +8,24 @@ import styles from './Center.less';
 
 const operationTabList = [
   {
+    key: 'book',
+    tab: (
+      <span>
+        我的信息{' '}
+        <span
+          style={{
+            fontSize: 14,
+          }}
+        >
+        </span>
+      </span>
+    ),
+  },
+  {
     key: 'articles',
     tab: (
       <span>
-        我发布的{' '}
+        我的作品{' '}
         <span
           style={{
             fontSize: 14,
@@ -124,7 +138,7 @@ const TagList = ({ tags }) => {
 
 class Center extends Component {
   state = {
-    tabKey: 'articles',
+    tabKey: 'book',
   };
 
   input = undefined;
@@ -146,6 +160,10 @@ class Center extends Component {
   };
 
   renderChildrenByTabKey = (tabKey, u) => {
+    if (tabKey === 'book') {
+      return <Articles count={16} id={u.id} postType="book" isBook="product"/>;
+    }
+
     if (tabKey === 'projects') {
       return <Articles count={16} url={`/archives-star/${u.id}.html`}/>;
     }
@@ -155,7 +173,7 @@ class Center extends Component {
     }
 
     if (tabKey === 'articles') {
-      return <Articles count={16} id={u.id}/>;
+      return <Articles count={16} id={u.id} postType="chapter"/>;
     }
 
     return null;

@@ -6,7 +6,7 @@ import {Avatar} from "antd";
 
 const ChapterListContent = ({ data: { id, postExcerpt, createBy, updateTime, member }, contentType }) => (
   <div className={styles.listContent}>
-    <div className={styles.description} dangerouslySetInnerHTML={{__html: postExcerpt}} />
+    <div className={styles.description} dangerouslySetInnerHTML={{__html: `${postExcerpt} ...`}} />
     {member && (
     <div className={styles.extra}>
       <Avatar

@@ -154,9 +154,8 @@ const RoleList = () => {
 
   useEffect(async () => {
     const roleData = await getRoleList();
-
-    const data = {'0': {text: '根角色'},};
-    const temp = [{label: '根角色', value: '0'}];
+    const data = {};
+    const temp = [];
     const arr = roleData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];

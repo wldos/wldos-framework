@@ -44,6 +44,9 @@ const routes = [
             path: '/space/book/:bookId/chapter/:chapterId',
             component: './book',
           },
+          {
+            component: '404',
+          },
         ],
       },
       {
@@ -69,37 +72,65 @@ const routes = [
                 path: '/admin/sys/options',
                 component: './sys/config',
               },
+            ],
+          },
+          {
+            path: '/admin/res',
+            routes: [
               {
-                path: '/admin/sys/app',
+                path: '/admin/res/app',
                 component: './sys/app',
               },
               {
-                path: '/admin/sys/res',
+                path: '/admin/res/res',
                 component: './sys/res',
               },
+            ]
+          },
+          {
+            path: '/admin/auth',
+            routes: [
               {
-                path: '/admin/sys/role',
+                path: '/admin/auth/role',
                 component: './sys/role',
               },
+            ]
+          },
+          {
+            path: '/admin/organ',
+            routes: [
               {
-                path: '/admin/sys/com',
+                path: '/admin/organ/com',
                 component: './sys/com',
               },
               {
-                path: '/admin/sys/domain',
-                component: './sys/domain',
-              },
-              {
-                path: '/admin/sys/arch',
+                path: '/admin/organ/arch',
                 component: './sys/arch',
               },
               {
-                path: '/admin/sys/org',
+                path: '/admin/organ/org',
                 component: './sys/org',
               },
               {
-                path: '/admin/sys/user',
+                path: '/admin/organ/user',
                 component: './sys/user',
+              },
+            ]
+          },
+          {
+            path: '/admin/dom',
+            routes: [
+              {
+                path: '/admin/dom/category',
+                component: './sys/category',
+              },
+              {
+                path: '/admin/dom/tag',
+                component: './sys/tag',
+              },
+              {
+                path: '/admin/dom/domain',
+                component: './sys/domain',
               },
             ],
           },
@@ -149,14 +180,6 @@ const routes = [
             path: '/admin/cms',
             routes: [
               {
-                path: '/admin/cms/category',
-                component: './sys/category',
-              },
-              {
-                path: '/admin/cms/tag',
-                component: './sys/tag',
-              },
-              {
                 path: '/admin/cms/post',
                 routes: [
                   {
@@ -194,6 +217,9 @@ const routes = [
                 component: './sys/category',
               },
             ],
+          },
+          {
+            component: '404',
           },
         ],
       },
@@ -258,7 +284,7 @@ const routes = [
             component: './book/article',
           },
           {
-            path: '/:slugPage',
+            path: '/page-:slugPage',
             component: './book/page',
           },
           {
@@ -277,10 +303,6 @@ const routes = [
                 component: './account/settings',
               },
             ],
-          },
-          {
-            path: '/403',
-            component: './exception/404'
           },
           {
             component: '404',

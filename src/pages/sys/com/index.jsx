@@ -7,13 +7,15 @@ import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
+  addComAdmin,
   addEntity,
-  getRoleList,
+  getComList,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
+import AddAdminForm from "@/pages/sys/com/components/AddAdminForm";
 
 /**
  * 添加节点
@@ -107,6 +109,33 @@ const handleRemoveOne = async (fields) => {
   }
 };
 
+const addTAdmin = async (value={ids: [], userComId: ''}) => {
+  if (!!value && value.ids?.length === 0) {
+    message.info('请选择要设置为管理员的人员！');
+    return false;
+  }
+
+  const hide = message.loading('正在添加');
+
+  try {
+    const res = await addComAdmin({
+      userIds: value.ids,
+      userComId: value.userComId
+    });
+    hide();
+    if (res?.data !== '')
+      message.warn(res.data);
+    else
+      message.success('添加成功');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('添加失败请重试！');
+    return false;
+  }
+
+};
+
 const ComList = () => {
   const [createModalVisible, handleModalVisible] = useState(false);
   const [updateModalVisible, handleUpdateModalVisible] = useState(false);
@@ -117,13 +146,15 @@ const ComList = () => {
   const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
+  const [addAdminModalVisible, handleAddAdminModalVisible] = useState(false);
+  const [addAdminValues, setAddAdminValues] = useState({});
 
   useEffect(async () => {
 
-    const roleData = await getRoleList();
+    const roleData = await getComList();
 
-    const data = {'0': {text: '平台'}};
-    const temp = [{label: '平台', value: '0'}];
+    const data = {};
+    const temp = [];
     const arr = roleData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -240,6 +271,15 @@ const ComList = () => {
             配置
           </a>
           <Divider type="vertical"/>
+          <a
+            onClick={() => {
+              handleAddAdminModalVisible(true);
+              setAddAdminValues(record);
+            }}
+          >
+            设置管理员
+          </a>
+          <Divider type="vertical"/>
           <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
                         await handleRemoveOne(record);
@@ -353,6 +393,16 @@ const ComList = () => {
           roles={roles}
         />
       ) : null}
+      {addAdminValues && Object.keys(addAdminValues).length ?
+        <AddAdminForm
+          onCancel={() => {
+            handleAddAdminModalVisible(false);
+            setAddAdminValues({});
+          }}
+          addAdminModalVisible={addAdminModalVisible}
+          values={addAdminValues}
+          addTAdmin={addTAdmin}
+        /> : null}
 
       <Drawer
         width={600}

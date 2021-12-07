@@ -7,6 +7,7 @@ import HomeOutlined from "@ant-design/icons/HomeOutlined";
 import Chapter from "@/pages/book/components/chapter";
 import BookList from "@/pages/book/components/booklist";
 import BookView from "@/pages/book/components/BookView";
+import workflow from '@/assets/workflow.png';
 
 class Book extends Component {
   main = undefined;
@@ -175,7 +176,7 @@ class Book extends Component {
               marginLeft: 2,
             }} href="/info/post/create" target="_parent"><PlusOutlined/>新建作品</Button>
           </div>
-          <div className={styles.bookList}>
+          <div>
             <BookList {...{
               queryBook: this.query,
               match,
@@ -192,9 +193,9 @@ class Book extends Component {
                 <Button type="text" style={{
                   marginLeft: 2,
                 }} onClick={() => this.addChapter(currentBook)}
-                ><PlusOutlined/>添加章节</Button>
+                ><PlusOutlined/>添加内容</Button>
               </div>
-              <div className={styles.bookList}>
+              <div>
                 <Chapter {...{
                   mode,
                   match,
@@ -203,7 +204,8 @@ class Book extends Component {
               </div>
             </div>
             <div className={styles.right}>
-              {currentBook?.chapter?.length > 0 ? <BookView {...{dispatch, currentChapter}} /> : ""}
+              {currentBook?.chapter?.length > 0 ? <BookView {...{dispatch, currentChapter}} /> :
+                <div className={styles.flow}><img alt="workflow" src={workflow}/></div>}
             </div>
           </div>
         </div>

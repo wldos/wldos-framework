@@ -22,6 +22,8 @@ const Archives = (props) => {
     contentType, // 内容类型: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
+    postType = 'chapter', // 默认查询作品
+    isBook, // isBook=product表示是合集列表，否则是合集的章节列表，如果为空是独立文章作品列表
     match
   } = props;
 
@@ -41,7 +43,7 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: 1,
-      postType: 'chapter',
+      postType,
       contentType,
       sorter: {"updateTime":"descend"},
       path
@@ -53,7 +55,7 @@ const Archives = (props) => {
       setCur(cur+1);
     }
     setLoading(false);
-  }, [url]);
+  }, [url, isBook]);
 
   const fetchMore = async (num) => {
     setLoading(true);
@@ -65,7 +67,7 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      postType: 'chapter',
+      postType,
       contentType,
       sorter: {"updateTime":"descend"},
       path
@@ -94,7 +96,7 @@ const Archives = (props) => {
       // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '存档列表', '作者存档 - ');
     }
-  }, [url]);
+  }, [url, isBook]);
 
   const star = async (p) => {
     if (!p)
@@ -121,7 +123,9 @@ const Archives = (props) => {
     }
   };
 
-  const body = (<>{data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>}</>);
+  const body = (<>{data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
+                                          loading={loading} total={data.total} cur={cur} contentType={contentType}
+                                          star={star} isBook={isBook}/>}</>);
 
   return (
     match?.url ? (<PageContainer title={false} >{body}</PageContainer>) : body

@@ -110,7 +110,7 @@ const Article = (props) => {
           src={article.member.avatar}
           tips={article.member.nickname}
         />{' '}
-        <Link to={`/archives/${article.contentType}/author/${article.id}`}>{article.member.nickname}</Link>
+        <Link to={`/archives/${article.contentType}/author/${article.member.id}.html`}>{article.member.nickname}</Link>
         <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
@@ -129,7 +129,7 @@ const Article = (props) => {
         {article.next && (<><strong>下一篇</strong>：<Link to={`/archives-${article.next.id}.html`} rel="next">{article.next.postTitle}</Link></>)}
       </div>
         <div className={styles.relatedPost}>
-          <h2>相关文章</h2>
+          <h2>相关内容</h2>
           {
             article.relPosts?.length > 0 && (
               <List

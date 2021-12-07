@@ -43,7 +43,7 @@ export async function authRole(params) {
     data: params,
   });
 }
-export async function getRoleList() {
+export async function getOrgList() {
   return request(`${prefix}/admin/sys/org/all`);
 }
 export async function addOrgUser(params) {
@@ -51,4 +51,7 @@ export async function addOrgUser(params) {
     method: 'POST',
     data: params,
   });
+}
+export async function fetchOrgType() {
+  return request(`${prefix}/admin/sys/org/type`);
 }

@@ -8,7 +8,7 @@ import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {addEntity, fetchAppType, queryPage, queryDomainPage, removeEntity, removeEntities, removeDomainApp, updateEntity} from './service';
 import AddAppList from "@/pages/sys/app/components/AddApp";
-import {getComList} from "@/pages/sys/arch/service";
+import {getComList} from "@/pages/sys/com/service";
 
 /**
  * 添加节点
@@ -79,7 +79,6 @@ const handleRemove = async (selectedRows) => {
 
 /**
  *  取消域应用关联
- * @param selectedRows
  */
 const cancelDomainApp = async (selectedRows, domainId) => {
   const hide = message.loading('正在删除');
@@ -148,7 +147,7 @@ const AppList = (props) => {
 
     const comData = await getComList();
 
-    const com = {'0': {text: '平台'},};
+    const com = {};
     const resData = comData?.data?? [];
     for (let i = 0, len = resData.length; i < len; i += 1) {
       const item = resData[i];

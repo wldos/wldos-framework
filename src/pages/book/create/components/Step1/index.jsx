@@ -2,6 +2,7 @@ import React, {useEffect} from 'react';
 import {Divider, List, Popover} from 'antd';
 import {connect} from 'umi';
 import styles from './index.less';
+import flow from '@/assets/kpaycms.png';
 
 const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
 
@@ -73,6 +74,14 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
         <p>
           填写信息需要上传封面图和主图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，主图至少上传一张。
         </p>
+        <h4>快捷方式</h4>
+        <p>
+          <span style={{color: '#fF0000'}}>已创建过合集，直接去</span>&gt;&gt;<a href="/space/book">创作内容</a>
+        </p>
+        <h4>规则流程</h4>
+        <div>
+          <img alt="flow" src={flow} />
+        </div>
       </div>
     </div>
   );

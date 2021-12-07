@@ -1,6 +1,34 @@
 @import '~antd/es/style/themes/default.less';
 @import '../../../utils/utils.less';
 
+.contact {
+  border: 1px #fF0000 solid;
+  color: #fF0000;
+  padding: 3px 10px;
+  font-size: 12px;
+  margin-left: 10px;
+}
+.contactMobile {
+  background: #70c916;
+  color: #fff;
+  padding: 3px 10px;
+  font-size: 12px;
+  margin-left: 10px;
+  display: none;
+}
+.telCode {
+  overflow: hidden;
+  .number {
+    font-weight: bold;
+    color: #FF4466;
+    font-size: 18px;
+  }
+  :global {
+    .ant-row {
+      margin: 0!important;
+    }
+  }
+}
 .avatarHolder {
   width: 100%;
   height: 100%;
@@ -36,6 +64,23 @@
 
   .cardListRight {
     display: none;
+  }
+
+  .contact {
+    display: none;
+  }
+
+  .contactMobile {
+    display: block;
+  }
+}
+
+.proDesc {
+  :global {
+    .ant-descriptions-title {
+      white-space: pre-wrap;
+      text-overflow: unset;
+    }
   }
 }
 

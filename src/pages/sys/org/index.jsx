@@ -9,17 +9,18 @@ import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
   addOrgUser,
-  authRole,
+  authRole, fetchOrgType,
   getExistRes,
-  getRoleList,
+  getOrgList,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
 import AuthRes from "@/pages/sys/org/components/AuthRole";
-import {getArchList, getComList} from "@/pages/sys/arch/service";
 import AddUserForm from "@/pages/sys/org/components/AddUserForm";
+import {getComList} from "@/pages/sys/com/service";
+import {getArchList} from "@/pages/sys/arch/service";
 
 /**
  * 添加节点
@@ -91,7 +92,6 @@ const handleRemove = async (selectedRows) => {
 };
 /**
  *  删除节点
- * @param handleRemoveOne
  */
 const handleRemoveOne = async (fields) => {
   if (!fields) return true;
@@ -183,16 +183,18 @@ const OrgList = () => {
   const [existRes, setAuthRes] = useState([]);
   const [authRoleValues, setAuthRoleValues] = useState({});
   const [comList, setComList] = useState({});
+  const [orgTypeEnum, setOrgType] = useState({});
+  const [orgTypes, setOrgTypeList] = useState([]);
   const [archList, setArchList] = useState({});
   const [archs, setArchs] = useState([]);
   const [addUserModalVisible, handleAddUserModalVisible] = useState(false);
   const [addUserValues, setAddUserValues] = useState({});
 
   useEffect(async () => {
-    const roleData = await getRoleList();
+    const roleData = await getOrgList();
 
-    let data = {'0': {text: '平台'},};
-    let temp = [{label: '平台', value: '0'}];
+    let data = {};
+    let temp = [];
     let arr = roleData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -205,7 +207,7 @@ const OrgList = () => {
     setRoles(temp);
 
     const comData = await getComList();
-    data = {'0': {text: '平台'},};
+    data = {};
     arr = comData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -215,9 +217,21 @@ const OrgList = () => {
     }
     setComList(data);
 
+    const orgType = await fetchOrgType();
+    data = {};
+    arr = orgType?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.value] = {
+        text: item.label,
+      }
+    }
+    setOrgType(data);
+    setOrgTypeList(orgType.data);
+
     const archData = await getArchList();
-    data = {'0': {text: '平台'},};
-    temp = [{label: '平台', value: '0'}];
+    data = {};
+    temp = [];
     arr = archData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -278,26 +292,7 @@ const OrgList = () => {
       dataIndex: 'orgType',
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'platform': {
-          text: '系统用户组',
-        },
-        'org': {
-          text: '组织机构',
-        },
-        'role_org': {
-          text: '角色组',
-        },
-        'team': {
-          text: '团队',
-        },
-        'group': {
-          text: '群组',
-        },
-        'circle': {
-          text: '圈子',
-        }
-      },
+      valueEnum: orgTypeEnum,
     },
     {
       title: '上级组织',
@@ -517,6 +512,7 @@ const OrgList = () => {
           values={stepFormValues}
           roles={roles}
           archs={archs}
+          orgTypes={orgTypes}
         />
       ) : null}
       {authRoleValues && Object.keys(authRoleValues).length ?

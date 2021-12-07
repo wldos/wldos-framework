@@ -10,7 +10,7 @@ const Step3 = (props) => {
     return null;
   }
 
-  const {postTitle, subTitle, ornPrice, telephone, contact, postContent, privacyLevel, reward, } = data;
+  const {postTitle, subTitle, ornPrice, telephone, contact, postContent, privacyLevel, reward, id} = data;
 
   const onFinish = () => {
     if (dispatch) {
@@ -44,6 +44,7 @@ const Step3 = (props) => {
         再发一条
       </Button>
       <Button><Link to="/space/book">录入内容</Link></Button>
+      <Button><Link to={`/product-${id}.html`} target="_blank">查看信息</Link></Button>
     </>
   );
   return (

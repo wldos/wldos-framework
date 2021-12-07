@@ -1,4 +1,4 @@
-import {Button, Card, Col, Divider, List, Row, Typography, message} from 'antd';
+import {Button, Card, Col, Divider, List, Row, Typography, message, Tooltip} from 'antd';
 import React, {useEffect, useState} from 'react';
 import {GridContent, PageContainer} from '@ant-design/pro-layout';
 import ProDescriptions from '@ant-design/pro-descriptions';
@@ -11,6 +11,7 @@ import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 import AvatarList from "@/components/AvatarList";
 import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import TelCode from "@/pages/book/detail/components/TelCode";
 
 const {Paragraph} = Typography;
 const getKey = (id, index) => `${id}-${index}`;
@@ -50,6 +51,7 @@ const Product = (props) => {
   const [listRight, setListRight] = useState(undefined);
   const [tabKey, setTabKey] = useState('info');
   const [listRel, setListRel] = useState(undefined);
+  const [visible, setVisible] = useState(false);
 
   useEffect(async () => {
     setMainPic(undefined);
@@ -101,6 +103,7 @@ const Product = (props) => {
     <>
       <ProDescriptions
         title={product.postTitle}
+        className={styles.proDesc}
         column={4}
         dataSource={{
           ...product,
@@ -135,6 +138,13 @@ const Product = (props) => {
             valueType: 'phone',
             ellipsis: true,
             span: 4,
+            render: (dom, entity) => {
+              return (<>
+                {dom}
+                <a className={styles.contact} onClick={() => setVisible(true)}>点击查看完整号码</a>
+                <a className={styles.contactMobile} href={`tel:${entity.realNo}`}>拨打电话</a>
+                </>);
+            },
           },
           {
             title: '联系人',
@@ -158,13 +168,18 @@ const Product = (props) => {
         ]}
       />
       <div className={styles.proButton}>
-        <Button size="small" type="primary"><Link to={`/book/${product.contentType}/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link></Button>
-
-        <Button size="small" type="primary"
-                onClick={async () => {message.success('推广期免费试读，无需购买！'); /* @todo 付费设置检查，如果免费，价格一栏显示免费，查看直接打开阅读页，如果收费，查看时需要付款，付款成功打开阅读页；如果打赏可见，显示打赏按钮 */
-                }}>
-          购买
+        <Tooltip title="推广期 限时全系列免费试读！" color="orange">
+          <Button size="small" type="primary" >
+          <Link to={`/book/${product.contentType}/${product.id}.html`} >试读</Link>
         </Button>
+        </Tooltip>
+        <Tooltip title="推广期 免费试读，无需购买！" color="orange">
+          <Button size="small" type="primary"
+                  onClick={async () => {message.success('推广期免费全文试读，无需购买！');
+                  }}>
+            购买
+          </Button>
+        </Tooltip>
         {product.reward && <Button size="small" type="primary">打赏</Button>}
       </div>
       <Divider
@@ -317,6 +332,8 @@ const Product = (props) => {
     <PageContainer title={false} >
       <GridContent>
         {rowBody}
+        {product && Object.keys(product).length ? (
+          <TelCode onCancel={() => setVisible(false)} visible={visible} url={document.location.href} realNo={product.realNo}/>) : null }
       </GridContent>
     </PageContainer>
   );

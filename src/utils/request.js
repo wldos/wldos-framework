@@ -44,11 +44,10 @@ const errorHandler = (error) => {
         });
       }
     } else if (status === 403) {
-      if (typeof window !== 'undefined') {
-        history.replace({
-          pathname: '/403'
-        });
-      }
+      notification.error({
+        message: '未授权操作',
+        description: '您当前未取得此操作权限',
+      });
     } else {
       const errorText = codeMessage[response.status] || response.statusText;
       const { message} = response;

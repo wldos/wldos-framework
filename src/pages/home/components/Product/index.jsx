@@ -60,7 +60,7 @@ const Products = (props) => {
     const res = await fetchSeoCrumbs({contentType, slugTerm, tempType: 'product'});
     if (res && res.data) {
       // 生成tdk和面包屑数据，并共享给ProLayout
-      await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '产品列表', '');
+      await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '', '');
     }
   }, [url]);
 
@@ -80,7 +80,7 @@ const Products = (props) => {
           <List.Item>
             <Link to={`/product-${item.id}.html`} >
               <Card className={styles.card} hoverable
-                    cover={<img alt={item.postTitle} src={item.cover}/>}>
+                    cover={<img alt={`prod-${item.id}`} src={item.cover}/>}>
                 <Card.Meta
                   title={item.postTitle}
                   description={

@@ -13,6 +13,11 @@ export async function queryOrgPage(params) {
     params,
   });
 }
+export async function queryComPage(params) {
+  return request(`${prefix}/admin/sys/user/com`, {
+    params,
+  });
+}
 export async function querySelectPage(params) {
   return request(`${prefix}/admin/sys/user/select`, {
     params,
@@ -37,7 +42,7 @@ export async function removeOrgStaff(params) {
   });
 }
 export async function addEntity(params) {
-  return request(`${prefix}/login/register4admin`, {
+  return request(`${prefix}/admin/sys/user/register4admin`, {
     method: 'POST',
     data: params,
   });
@@ -49,7 +54,7 @@ export async function updateEntity(params) {
   });
 }
 export async function updatePasswd4admin(params) {
-  return request(`${prefix}/login/passwd4admin`, {
+  return request(`${prefix}/admin/sys/user/passwd4admin`, {
     method: 'POST',
     data: params,
   });

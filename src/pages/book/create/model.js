@@ -11,10 +11,13 @@ const Model = {
   },
   effects: {
     *submitStepForm({ payload }, { call, put }) {
-      yield call(addContent, payload);
+      const res = yield call(addContent, payload);
       yield put({
         type: 'saveStepFormData',
-        payload,
+        payload: {
+          ...payload,
+          id: res?.data?.id || ''
+        },
       });
       yield put({
         type: 'saveCurrentStep',

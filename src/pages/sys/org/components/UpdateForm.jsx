@@ -22,8 +22,8 @@ const UpdateForm = (props) => {
     values,
     roles,
     archs,
+    orgTypes,
   } = props;
-
   const handleNext = async () => {
     const fieldsValue = await form.validateFields();
     const value = {...values, ...fieldsValue};
@@ -64,13 +64,12 @@ const UpdateForm = (props) => {
             style={{
               width: '100%',
             }}
+            filterOption={(input, option) =>
+              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
+
+            options={orgTypes}
           >
-            <Option value="platform">系统用户组</Option>
-            <Option value="org">组织机构</Option>
-            <Option value="role_org">角色组</Option>
-            <Option value="team">团队</Option>
-            <Option value="group">群组</Option>
-            <Option value="circle">圈子</Option>
           </Select>
         </FormItem>
         <FormItem name="parentId" label="上级组织">
