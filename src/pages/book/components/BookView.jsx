@@ -61,8 +61,8 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
     handleSave(values, currentChapter).then((res) => {
       if (!res)
         return;
-      dispatch({ // 转发可以跳过effects，直接请求reducer
-        type: 'bookSpace/updateCurrentChapter',
+      dispatch({
+        type: 'bookSpace/updateCurChapter',
         payload: {data: values},
       });
     });
@@ -87,8 +87,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
   };
 
   const filePickerCallBack = async (callback, value, meta) => {
-    // 支持的类型有：media、image、file
-    if (meta.filetype === 'media') { // 媒体类型
+    if (meta.filetype === 'media') {
       const input = document.createElement('input');
       input.setAttribute('type', 'file');
       input.onchange = async function() {
@@ -112,6 +111,34 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
     },
   };
 
+  const checkTitle = (_, value) => {
+    const promise = Promise;
+
+    if (!value) {
+      return message.warn('请输入标题').then(() => promise.reject());
+    }
+
+    if (value.length >= 120) {
+      return message.warn('标题字数不能超过120').then(() => promise.reject());
+    }
+
+    return promise.resolve();
+  };
+
+  const checkContent = (_, value) => {
+    const promise = Promise;
+
+    if (!value) {
+      return promise.resolve();
+    }
+
+    if (value.length >= 10000) {
+      return message.warn('内容不能超过1万字').then(() => promise.reject());
+    }
+
+    return promise.resolve();
+  };
+
   return (
     <>
       <Form
@@ -130,7 +157,16 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
         <FormItem name="postStatus" noStyle>
           <Input type="hidden"/>
         </FormItem>
-        <FormItem name="postTitle">
+        <FormItem name="postTitle"
+          rules={[
+            {
+              required: true,
+            },
+            {
+              validator: checkTitle,
+            }
+          ]}
+        >
           <Input
             size="large"
             {...inputProp}
@@ -139,7 +175,13 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
             bordered={false}
           />
         </FormItem>
-        <FormItem name="postContent" noStyle>
+        <FormItem name="postContent" noStyle
+          rules={[
+            {
+              validator: checkContent,
+            }
+          ]}
+        >
           <textarea hidden
                     value={data} onChange={(e) => setData(e.target.value)}/>
         </FormItem>
@@ -155,7 +197,6 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
           branding: false,
           resize: false,
           images_upload_url: `${prefix}/info/upload`,
-          // images_upload_base_path: '', // 返回的url是完整url，无需设置基础路径
           images_upload_credentials: false,
           convert_urls: false,
           file_picker_types: 'media',
@@ -198,7 +239,6 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
           file_picker_callback: filePickerCallBack,
         }}
         onEditorChange={(e) => setData(e)}
-        // onKeyUp={handleEditorChange}
         value={data}
         initialValue={currentChapter?.postContent?? ''}
       />
@@ -207,6 +247,3 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
 };
 
 export default BookView;
-/* export default connect(({bookSpace}) => ({
-currentChapter: bookSpace.currentChapter,
-}))(BookView); */

@@ -1,4 +1,5 @@
-import {addContent, queryDomainCategory} from './service';
+import {addInfo, queryDomainCategory} from './service';
+import {message} from "antd";
 
 const Model = {
   namespace: 'bookInfo',
@@ -11,12 +12,19 @@ const Model = {
   },
   effects: {
     *submitStepForm({ payload }, { call, put }) {
-      const res = yield call(addContent, payload);
+      const res = yield call(addInfo, payload);
+      const { id, error }= res?.data || {};
+
+      if (!id) {
+        message.error(error?? '信息保存异常').then();
+        return;
+      }
+
       yield put({
         type: 'saveStepFormData',
         payload: {
           ...payload,
-          id: res?.data?.id || ''
+          id
         },
       });
       yield put({

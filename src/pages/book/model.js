@@ -3,13 +3,13 @@ import * as service from './service';
 const Model = {
   namespace: 'bookSpace',
   state: {
-    book: [], // 用户的年谱信息列表，后续功能：系统会根据起始年份和系统时间自动创建对应年数的章节，作者可以后续增加章节
+    book: [],
     currentBook: {
-      chapter: [], // 年谱编年列表，即章节列表
-    }, // 当前年谱
-    currentChapter: {}, // 当前篇章
+      chapter: [],
+    },
+    currentChapter: {},
   },
-  effects: { // 注意：payload等参数必须加大括号，表示一个key为payload的json，否则表示变量接收的是dispatch的参数（type、payload），后端将不能通过req.body获取
+  effects: {
     * fetchBook({payload, callback}, {call, put}) {
       const response = yield call(service.queryBook, payload);
       yield put({
@@ -60,7 +60,7 @@ const Model = {
     * updateChapter({ payload }, { put }) {
       if (payload)
         yield put({
-          type: 'updateCurrentChapter',
+          type: 'updateCurChapter',
           payload,
         });
     }
@@ -75,13 +75,44 @@ const Model = {
       return {...state, currentBook: data };
     },
 
+    updateCurBook(state, { payload: {data = {}}}) {
+      const {postTitle, id} = data;
+
+      const {book} = state;
+      const books = [];
+      for (let i = 0, len = book.length; i < len; i += 1) {
+        const b = book[i];
+        let newBook = { ...b };
+        if (b.id === id) {
+          newBook = {...newBook, postTitle};
+        }
+        books.push(newBook);
+      }
+
+      return {...state, book: books, currentBook: {...state.currentBook, postTitle}}
+    },
+
+    delCurBook(state, { payload: {data = {}}}) {
+      const {id} = data;
+
+      const {book} = state;
+      const books = [];
+      for (let i = 0, len = book.length; i < len; i += 1) {
+        const b = book[i];
+        if (b.id !== id) {
+          books.push(b);
+        }
+      }
+
+      return {...state, book: books, }
+    },
+
     addCurrentChapter(state, { payload: {data = {}} }) {
       state.currentBook.chapter.push(data);
       return {...state, currentChapter: data};
     },
 
-    updateCurrentChapter(state, { payload: {data = {}} }) {
-
+    updateCurChapter(state, { payload: {data = {}} }) {
       const {chapter} = state.currentBook;
       const chapters = [];
       for (let i = 0, len = chapter.length; i < len; i += 1) {
@@ -93,7 +124,20 @@ const Model = {
         chapters.push(newChapter);
       }
 
-      return {...state, /* currentChapter: data, */ currentBook: {...state.currentBook, chapter: chapters}};
+      return {...state, currentBook: {...state.currentBook, chapter: chapters}};
+    },
+
+    delCurChapter(state, { payload: {data = {}} }) {
+      const {chapter} = state.currentBook;
+      const chapters = [];
+      for (let i = 0, len = chapter.length; i < len; i += 1) {
+        const c = chapter[i];
+        if (c.id !== data.id) {
+          chapters.push(c);
+        }
+      }
+
+      return {...state, currentBook: {...state.currentBook, chapter: chapters}, currentChapter: chapters.length > 0 ? chapters[0] : {}};
     },
 
     saveCurrentChapter(state, { payload: {data = {}} }) {

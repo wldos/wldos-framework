@@ -1,11 +1,15 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
-  Form,
   Button,
+  Col,
   Divider,
+  Form,
   Input,
-  Select,
-  Upload, message, Radio, Modal, Row, Col
+  message,
+  Modal,
+  Radio,
+  Row,
+  Upload
 } from 'antd';
 import {connect} from 'umi';
 import styles from './index.less';
@@ -32,7 +36,13 @@ const formItemLayout = {
 
 const {prefix} = config;
 
-const AvatarView = ({avatar, params = {}, beforeUp, onChange, style}) => style === 'avatar' ? (
+export const AvatarView = ({
+                             avatar,
+                             params = {},
+                             beforeUp,
+                             onChange,
+                             style
+                           }) => style === 'avatar' ? (
     <>
       <div className={styles.avatar}>
         {avatar && (<img src={avatar} alt="cover"/>)}
@@ -71,87 +81,85 @@ const AvatarView = ({avatar, params = {}, beforeUp, onChange, style}) => style =
     </Upload>
   </>
 );
-let blobFile = null;
-// @todo 按照Pro Antd分步表单的方式，实现分片式信息表单，突出内容信息、交易信息。
-const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
-  const [form] = Form.useForm();
-  const [coverUrl, setCoverUrl] = useState(undefined);
-  const [mainPic1, setMainPic1] = useState(undefined);
-  const [mainPic2, setMainPic2] = useState(undefined);
-  const [mainPic3, setMainPic3] = useState(undefined);
-  const [mainPic4, setMainPic4] = useState(undefined);
-  const [aspect, setAspect] = useState(1);
-  const [rewardStatus, setReward] = useState(false);
-  const cropRef = useRef(null);
-  const [cropVisible, setCropVisible] = useState(false);
-  const [cropSrc, setCropSrc] = useState('');
-  const [type, setFileType] = useState(undefined);
 
-  useEffect(async () => {
-    const resData = await fetchEnumMap();
-    if (resData && resData.data) {
-      if (dispatch) {
-        dispatch({
-          type: 'bookInfo/savePrivacyEnum',
-          payload: {privacyEnum: resData.data},
-        });
-      }
-    }
-  }, []);
+export const picModal = (cropVisible, setCropVisible, cropRef, cropSrc, aspect, setAspectRatio, setRotateTo, saveCropper, type) =>
+  (<Modal
+    title="裁切"
+    visible={cropVisible}
+    footer={null}
+    width={748}
+    destroyOnClose
+    onCancel={() => setCropVisible(false)}
+  >
+    <div className={styles.cropperModal}>
+      <Row gutter={[16, 16]}>
+        <Col span={18}>
+          <Cropper
+            ref={cropRef}
+            src={cropSrc}
+            style={{height: 500, width: '100%'}}
+            preview=".preview"
+            viewMode={3}
+            zoomable={true}
+            guides={true}
+            background={true}
+            rotatable={true}
+            aspectRatio={aspect}
+          />
+        </Col>
+        <Col span={6} className={styles.right_content}>
+          <div
+            className="preview"
+            style={{
+              height: 200,
+              width: '100%',
+              float: 'left',
+              flex: 1,
+              overflow: 'hidden',
+              border: '1px solid #e8e8e8',
+            }}
+          />
 
-  if (!data) {
-    return null;
-  }
+          <Radio.Group
+            onChange={setAspectRatio}
+            buttonStyle="solid"
+            defaultValue={133 / 80}
+            className={styles.button_group}
+          >
+            <Radio.Button value={133 / 80}>16:9</Radio.Button>
+            <Radio.Button value={266 / 160}>9:16</Radio.Button>
+            <Radio.Button value={399 / 240}>4:3</Radio.Button>
+          </Radio.Group>
+        </Col>
+      </Row>
 
-  const { validateFields, getFieldsValue } = form;
+      <Row gutter={[16, 16]}>
+        <Col span={9}>
+          <Input.Group>
+            <Button onClick={() => setRotateTo(-90)}>左旋转</Button>
+            <Button onClick={() => setRotateTo(-15)}>-15°</Button>
+            <Button onClick={() => setRotateTo(-30)}>-30°</Button>
+            <Button onClick={() => setRotateTo(-45)}>-45°</Button>
+          </Input.Group>
+        </Col>
+        <Col span={9}>
+          <Input.Group>
+            <Button onClick={() => setRotateTo(90)}>右旋转</Button>
+            <Button onClick={() => setRotateTo(15)}>15°</Button>
+            <Button onClick={() => setRotateTo(30)}>30°</Button>
+            <Button onClick={() => setRotateTo(45)}>45°</Button>
+          </Input.Group>
+        </Col>
+        <Col span={6}>
+          <Button type="primary" block onClick={() => saveCropper(type)}>
+            确定
+          </Button>
+        </Col>
+      </Row>
+    </div>
+  </Modal>);
 
-  const onPrev = () => {
-    if (dispatch) {
-      const values = getFieldsValue();
-      dispatch({
-        type: 'bookInfo/saveStepFormData',
-        payload: { ...data, ...values },
-      });
-      dispatch({
-        type: 'bookInfo/saveCurrentStep',
-        payload: 'category',
-      });
-    }
-  };
-
-  const onValidateForm = async () => {
-    const values = await validateFields();
-    if (!coverUrl) {
-      message.error("请上传封面！");
-      return;
-    }
-
-    if (!mainPic1) {
-      message.error("请上传第一张主图！");
-      return;
-    }
-
-    const {geographic, ...otherValues} = values;
-    const base = {
-      province: geographic.province.key,
-      city: geographic.city.key,
-      ...otherValues
-    }
-
-    if (dispatch) {
-      dispatch({
-        type: 'bookInfo/submitStepForm',
-        payload: { ...data, ...base },
-      });
-
-      dispatch({
-        type: 'bookInfo/saveGeographic',
-        payload: geographic,
-      });
-    }
-  };
-
-  const validatorGeographic = (_, value, callback) => {
+export const validatorGeographic = (_, value, callback) => {
     const {province, city} = value;
 
     if (!province.key) {
@@ -165,26 +173,8 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
     callback();
   };
 
-  // 设置裁切比例
-  const setAspectRatio = (e) => {
-    cropRef.current.cropper.setAspectRatio(e.target.value);
-  };
-
-  // 设置旋转角度
-  const setRotateTo = (value) => {
-    cropRef.current.cropper.rotate(value);
-  };
-
-  // 确认裁切
-  const saveCropper = (ftype) => { // 函数组件请使用useRef ref，类组件使用onInitialized,注意两种方式函数引用链不同
-    cropRef.current.cropper.getCroppedCanvas().toBlob((blob) => {
-      blobFile = blob;
-    }, ftype || 'image/png');
-  };
-
-  const upParams = (width, height) => {
+export const upParams = (width, height) => {
     return {
-      // multiple: true,
       accept: '.jpg,.png,.gif,.jpeg,.bmp',
       headers: {
         'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
@@ -194,86 +184,8 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
     };
   };
 
-  const beforeUp = (file, asp) => {
-    const isGt50K = file.size / 1024 / 1024 > 5;
-    if (isGt50K) {
-      return message.error('图片大小不能超过5M').then(() => false);
-    }
-
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = (e) => {
-      setAspect(asp);
-      setCropSrc(e.target.result);
-      setCropVisible(true);
-      setFileType(file.type);
-    };
-
-    // eslint-disable-next-line no-unused-vars
-    return new Promise((resolve, reject) => {
-      const itv = setInterval(() => {
-        if (blobFile) {// 异步监听
-          blobFile.uid = file.uid;
-          blobFile.name = file.name;
-          // 持续上传
-          resolve(blobFile);
-
-          setCropVisible(false);
-
-          blobFile = null;
-
-          window.clearInterval(itv);
-        }
-      }, 100);
-    });
-  };
-
-  const handleChange = (info, index) => {
-    const {file: {status, response}} = info;
-
-    if (status === 'done') {
-      message.success(`上传成功！`, 1).then(() => {
-        const {data: {url, path}} = response;
-        if (index === 1) {
-          setCoverUrl(url?? undefined);
-          if (path)
-            form.setFieldsValue({cover: path?? ''});
-        }else if (index === 2) {
-          setMainPic1(url?? undefined);
-          if (path)
-            form.setFieldsValue({mainPic1: path?? ''});
-        }else if (index === 3) {
-          setMainPic2(url?? undefined);
-          if (path)
-            form.setFieldsValue({mainPic2: path?? ''});
-        }else if (index === 4) {
-          setMainPic3(url?? undefined);
-          if (path)
-            form.setFieldsValue({mainPic3: path?? ''});
-        }else {
-          setMainPic4(url?? undefined);
-          if (path)
-            form.setFieldsValue({mainPic4: path?? ''});
-        }
-      });
-    } else if (status === 'error') {
-      message.error(`上传失败！`, 2);
-    }
-  };
-  const mainCover = {xs: 24, sm: 24, md: 24, lg: 24, xl: 24,};
-  const main = {xs: 24, sm: 24, md: 12, lg: 12, xl: 12,};
-  return (
+export const formContent = (privacyEnum, rewardStatus, setReward) => (
     <>
-    <div className={styles.baseView}>
-      <div className={styles.left}>
-      <Form
-        {...formItemLayout}
-        form={form}
-        layout="horizontal"
-        className={styles.stepForm}
-        hideRequiredMark
-        initialValues={data}
-      >
         <Form.Item name="cover" noStyle>
           <Input hidden />
         </Form.Item>
@@ -365,11 +277,16 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
               max: 1500,
               type: 'string',
               message: '最多1500个汉字'
+        },
+        {
+          min: 200,
+          type: 'string',
+          message: '最少200个汉字'
             }
           ]}
         >
           <Input.TextArea
-            placeholder="请描述内容详情，限1500字以内。"
+        placeholder="请描述内容详情，不少于200字。"
             rows={4}
           />
         </Form.Item>
@@ -437,6 +354,214 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
         >
           <Input prefix="￥" placeholder="请输入打赏金额" />
         </Form.Item>}
+  </>);
+
+export const picHandle = (mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url) =>
+  (<Row gutter={2}>
+  <Col key={0} {...mainCover}>
+    <AvatarView avatar={coverUrl} params={upParams(532, 320)}
+                beforeUp={(file) => beforeUp(file, 133 / 80)}
+                onChange={(info) => handleChange(info, 1)} style="avatar"/>
+  </Col>
+  <Col key={1} {...main}>
+    <AvatarView avatar={pic1Url} params={upParams(277, 277)}
+                beforeUp={(file) => beforeUp(file, 144 / 144)}
+                onChange={(info) => handleChange(info, 2)} style="mainPic"/>
+  </Col>
+  <Col key={2} {...main}>
+    <AvatarView avatar={pic2Url} params={upParams(277, 277)}
+                beforeUp={(file) => beforeUp(file, 144 / 144)}
+                onChange={(info) => handleChange(info, 3)} style="mainPic"/>
+  </Col>
+  <Col key={3} {...main}>
+    <AvatarView avatar={pic3Url} params={upParams(277, 277)}
+                beforeUp={(file) => beforeUp(file, 144 / 144)}
+                onChange={(info) => handleChange(info, 4)} style="mainPic"/>
+  </Col>
+  <Col key={4} {...main}>
+    <AvatarView avatar={pic4Url} params={upParams(277, 277)}
+                beforeUp={(file) => beforeUp(file, 144 / 144)}
+                onChange={(info) => handleChange(info, 5)} style="mainPic"/>
+  </Col>
+</Row>);
+
+let blobFile = null;
+
+const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
+  const [form] = Form.useForm();
+  const [coverUrl, setCoverUrl] = useState(undefined);
+  const [pic1Url, setPic1Url] = useState(undefined);
+  const [pic2Url, setPic2Url] = useState(undefined);
+  const [pic3Url, setPic3Url] = useState(undefined);
+  const [pic4Url, setPic4Url] = useState(undefined);
+  const [aspect, setAspect] = useState(1);
+  const [rewardStatus, setReward] = useState(false);
+  const cropRef = useRef(null);
+  const [cropVisible, setCropVisible] = useState(false);
+  const [cropSrc, setCropSrc] = useState('');
+  const [type, setFileType] = useState(undefined);
+
+  useEffect(async () => {
+    const resData = await fetchEnumMap();
+    if (resData && resData.data) {
+      if (dispatch) {
+        dispatch({
+          type: 'bookInfo/savePrivacyEnum',
+          payload: {privacyEnum: resData.data},
+        });
+      }
+    }
+  }, []);
+
+  if (!data) {
+    return null;
+  }
+
+  const {validateFields, getFieldsValue} = form;
+
+  const onPrev = () => {
+    if (dispatch) {
+      const values = getFieldsValue();
+      dispatch({
+        type: 'bookInfo/saveStepFormData',
+        payload: {...data, ...values},
+      });
+      dispatch({
+        type: 'bookInfo/saveCurrentStep',
+        payload: 'category',
+      });
+    }
+  };
+
+  const onValidateForm = async () => {
+    const values = await validateFields();
+    if (!values.cover) {
+      message.error("请上传封面！");
+      return;
+    }
+
+    if (!values.mainPic1) {
+      message.error("请上传第一张主图！");
+      return;
+    }
+
+    const {geographic, ...otherValues} = values;
+    const base = {
+      province: geographic.province.key,
+      city: geographic.city.key,
+      ...otherValues
+    }
+
+    if (dispatch) {
+      dispatch({
+        type: 'bookInfo/submitStepForm',
+        payload: {...data, ...base},
+      });
+
+      dispatch({
+        type: 'bookInfo/saveGeographic',
+        payload: geographic,
+      });
+    }
+  };
+
+  const setAspectRatio = (e) => {
+    cropRef.current.cropper.setAspectRatio(e.target.value);
+  };
+
+  const setRotateTo = (value) => {
+    cropRef.current.cropper.rotate(value);
+  };
+
+  const saveCropper = (ftype) => {
+    cropRef.current.cropper.getCroppedCanvas().toBlob((blob) => {
+      blobFile = blob;
+    }, ftype || 'image/png');
+  };
+
+  const beforeUp = (file, asp) => {
+    const isGt50K = file.size / 1024 / 1024 > 5;
+    if (isGt50K) {
+      return message.error('图片大小不能超过5M').then(() => false);
+    }
+
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = (e) => {
+      setAspect(asp);
+      setCropSrc(e.target.result);
+      setCropVisible(true);
+      setFileType(file.type);
+    };
+
+    // eslint-disable-next-line no-unused-vars
+    return new Promise((resolve, reject) => {
+      const itv = setInterval(() => {
+        if (blobFile) {
+          blobFile.uid = file.uid;
+          blobFile.name = file.name;
+
+          resolve(blobFile);
+
+          setCropVisible(false);
+
+          blobFile = null;
+
+          window.clearInterval(itv);
+        }
+      }, 100);
+    });
+  };
+
+  const handleChange = (info, index) => {
+    const {file: {status, response}} = info;
+
+    if (status === 'done') {
+      message.success(`上传成功！`, 1).then(() => {
+        const {data: {url, path}} = response;
+        if (index === 1) {
+          setCoverUrl(url ?? undefined);
+          if (path)
+            form.setFieldsValue({cover: path ?? ''});
+        } else if (index === 2) {
+          setPic1Url(url ?? undefined);
+          if (path)
+            form.setFieldsValue({mainPic1: path ?? ''});
+        } else if (index === 3) {
+          setPic2Url(url ?? undefined);
+          if (path)
+            form.setFieldsValue({mainPic2: path ?? ''});
+        } else if (index === 4) {
+          setPic3Url(url ?? undefined);
+          if (path)
+            form.setFieldsValue({mainPic3: path ?? ''});
+        } else {
+          setPic4Url(url ?? undefined);
+          if (path)
+            form.setFieldsValue({mainPic4: path ?? ''});
+        }
+      });
+    } else if (status === 'error') {
+      message.error(`上传失败！`, 2);
+    }
+  };
+
+  const mainCover = {xs: 24, sm: 24, md: 24, lg: 24, xl: 24,};
+  const main = {xs: 24, sm: 24, md: 12, lg: 12, xl: 12,};
+
+  return (
+    <>
+      <div className={styles.baseView}>
+        <div className={styles.left}>
+          <Form
+            {...formItemLayout}
+            form={form}
+            layout="horizontal"
+            className={styles.stepForm}
+            hideRequiredMark
+            initialValues={data}
+          >
+            {formContent(privacyEnum, rewardStatus, setReward)}
         <Form.Item
           wrapperCol={{
             xs: {
@@ -464,28 +589,7 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
       </Form>
       </div>
       <div className={styles.right}>
-        <Row gutter={2}>
-          <Col key={0} {...mainCover}>
-            <AvatarView avatar={coverUrl} params={upParams(532, 320)} beforeUp={(file) => beforeUp(file, 133/80)}
-                        onChange={(info) => handleChange(info, 1)} style="avatar" />
-          </Col>
-          <Col key={1} {...main}>
-            <AvatarView avatar={mainPic1} params={upParams(277, 277)} beforeUp={(file) => beforeUp(file, 144/144)}
-                        onChange={(info) => handleChange(info, 2)} style="mainPic" />
-          </Col>
-          <Col key={2} {...main}>
-            <AvatarView avatar={mainPic2} params={upParams(277, 277)} beforeUp={(file) => beforeUp(file, 144/144)}
-                        onChange={(info) => handleChange(info, 3)} style="mainPic" />
-          </Col>
-          <Col key={3} {...main}>
-            <AvatarView avatar={mainPic3} params={upParams(277, 277)} beforeUp={(file) => beforeUp(file, 144/144)}
-                        onChange={(info) => handleChange(info, 4)} style="mainPic" />
-          </Col>
-          <Col key={4} {...main}>
-            <AvatarView avatar={mainPic4} params={upParams(277, 277)} beforeUp={(file) => beforeUp(file, 144/144)}
-                        onChange={(info) => handleChange(info, 5)} style="mainPic" />
-          </Col>
-        </Row>
+          {picHandle(mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url)}
       </div>
     </div>
       <Divider
@@ -504,81 +608,7 @@ const Step2 = ({ data, dispatch, submitting, privacyEnum = [] }) => {
           填写信息需要上传封面图和主图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，主图至少上传一张。
         </p>
       </div>
-      <Modal
-        title="裁切"
-        visible={cropVisible}
-        footer={null}
-        width={748}
-        destroyOnClose
-        onCancel={() => setCropVisible(false)}
-      >
-        <div className={styles.cropperModal}>
-          <Row gutter={[16, 16]}>
-            <Col span={18}>
-              <Cropper // 函数组件请使用useRef ref，类组件使用onInitialized
-                ref={cropRef}
-                src={cropSrc}
-                style={{ height: 500, width: '100%' }}
-                preview=".preview"
-                viewMode={3} // 定义cropper的视图模式
-                zoomable={true} // 是否允许放大图像
-                guides={true} // 显示在裁剪框上方的虚线
-                background={true} // 是否显示背景的马赛克
-                rotatable={true} // 是否旋转
-                aspectRatio={aspect} // 裁切比列
-              />
-            </Col>
-            <Col span={6} className={styles.right_content}>
-              <div
-                className="preview"
-                style={{
-                  height: 200,
-                  width: '100%',
-                  float: 'left',
-                  flex: 1,
-                  overflow: 'hidden',
-                  border: '1px solid #e8e8e8',
-                }}
-              ></div>
-
-              <Radio.Group
-                onChange={setAspectRatio}
-                buttonStyle="solid"
-                defaultValue={133 / 80}
-                className={styles.button_group}
-              >
-                <Radio.Button value={133 / 80}>16:9</Radio.Button>
-                <Radio.Button value={266 / 160}>9:16</Radio.Button>
-                <Radio.Button value={399 / 240}>4:3</Radio.Button>
-              </Radio.Group>
-            </Col>
-          </Row>
-
-          <Row gutter={[16, 16]}>
-            <Col span={9}>
-              <Input.Group>
-                <Button onClick={() => setRotateTo(-90)}>左旋转</Button>
-                <Button onClick={() => setRotateTo(-15)}>-15°</Button>
-                <Button onClick={() => setRotateTo(-30)}>-30°</Button>
-                <Button onClick={() => setRotateTo(-45)}>-45°</Button>
-              </Input.Group>
-            </Col>
-            <Col span={9}>
-              <Input.Group>
-                <Button onClick={() => setRotateTo(90)}>右旋转</Button>
-                <Button onClick={() => setRotateTo(15)}>15°</Button>
-                <Button onClick={() => setRotateTo(30)}>30°</Button>
-                <Button onClick={() => setRotateTo(45)}>45°</Button>
-              </Input.Group>
-            </Col>
-            <Col span={6}>
-              <Button type="primary" block onClick={() => saveCropper(type)}>
-                确定
-              </Button>
-            </Col>
-          </Row>
-        </div>
-      </Modal>
+      {picModal(cropVisible, setCropVisible, cropRef, cropSrc, aspect, setAspectRatio, setRotateTo, saveCropper, type)}
     </>
   );
 };

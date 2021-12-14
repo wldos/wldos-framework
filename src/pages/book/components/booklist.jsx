@@ -1,63 +1,208 @@
-import {Menu, Popover} from "antd";
-import React from "react";
+import {Menu, message, Popconfirm, Popover} from "antd";
+import React, {useEffect, useState} from "react";
 import {connect, Link} from "umi";
 import styles from "@/pages/book/style.less";
-import {SettingOutlined} from "@ant-design/icons";
+import {QuestionCircleOutlined, SettingOutlined} from "@ant-design/icons";
+import {deleteInfo, preUpdate, updateInfo} from "@/pages/book/create/service";
+import EditBookForm from "@/pages/book/components/EditBookForm";
 
 const {Item} = Menu;
+
+const updateBook = async (bookInfo) => {
+  const hide = message.loading('正在配置');
+
+  try {
+    const res = await updateInfo({
+      id: bookInfo.id,
+      postTitle: bookInfo.postTitle,
+      subTitle: bookInfo.subTitle,
+      province: bookInfo.province,
+      city: bookInfo.city,
+      ornPrice: bookInfo.ornPrice,
+      contact: bookInfo.contact,
+      telephone: bookInfo.telephone,
+      postContent: bookInfo.postContent,
+      privacyLevel: bookInfo.privacyLevel,
+      cover: bookInfo.cover,
+      mainPic1: bookInfo.mainPic1,
+      mainPic2: bookInfo.mainPic2,
+      mainPic3: bookInfo.mainPic3,
+      mainPic4: bookInfo.mainPic4,
+      tagIds: bookInfo.tagIds,
+      termTypeIds: bookInfo.termTypeIds,
+    });
+    if (res?.data !== 'ok') {
+      message.error(res?.data.error?? '信息保存异常').then();
+      return false;
+    }
+    hide();
+    message.success('配置成功');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('配置失败请重试！');
+    return false;
+  }
+};
+
+const removeOne = async (currentBook) => {
+  if (!currentBook) return true;
+
+  if (currentBook.chapter.length > 0) {
+    message.error("存在内容，请先删除内容");
+    return false;
+  }
+
+  const hide = message.loading('正在删除');
+  try {
+    const res = await deleteInfo({
+      id: currentBook.id,
+    });
+    hide();
+    if (res?.data !== 'ok') {
+      message.error(res.data);
+      return false;
+    }
+    message.success('删除成功，即将刷新');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('删除失败，请重试');
+    return false;
+  }
+};
 
 const BookList = (props) => {
   const {
     dispatch,
     book,
     currentBook,
+    currentChapter,
     queryBook,
     mode,
   } = props;
 
-  const rendItem = (id) => (
-    <div className={styles.itemList}>
-      <ul>
+  const [updateModalVisible, handleUpdateModalVisible] = useState(false);
+  const [bookInfo, setBookInfo] = useState({});
+  const [visible, setVisible] = useState(false);
+
+  const clickListen = () => setVisible(false);
+  const keyupListen = (e) => {if (e.key === 'Escape') setVisible(false);};
+
+  useEffect(() => {
+    window.addEventListener('click', clickListen);
+    window.addEventListener('keyup', keyupListen);
+    return () => {
+      window.removeEventListener('click', clickListen);
+      window.removeEventListener('keyup', keyupListen);
+    }
+  }, []);
+
+  const rendItem = (curBook) => (
+    <ul style={{padding: '0'}}>
         <li>
-          <a onClick={() => {}}>修改信息</a>
+          <a onClick={async () => {
+            const res = await preUpdate({id: curBook.id});
+            if (res?.data) {
+              const {contentExt, ...otherValues} = res.data;
+              const realValues = {...otherValues, ...contentExt};
+              setBookInfo(realValues);
+            }
+
+            handleUpdateModalVisible(true);
+            setVisible(false);
+          }}>配置作品</a>
         </li>
         <li>
-          <a onClick={() => {}}>删除作品</a>
+          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+              onConfirm={async () => {
+                const res = await removeOne(curBook);
+                if (res) {
+                  dispatch({
+                    type: 'bookSpace/delCurBook',
+                    payload: {data: curBook},
+                  });
+                  setVisible(false);
+                }
+              }}>
+            <a onClick={() => setVisible(false)}>删除作品</a>
+          </Popconfirm>
         </li>
       </ul>
-    </div>
   );
 
-  const getMenu = (bookList, selKey) => {
+  const getMenu = (bookList, curBook) => {
+
     return bookList?.length ? bookList.map(({id, postTitle}) =>
-      <Item key={id} title={postTitle} onContextMenu={(e) => {document.getElementById("config").click();}}>
-        {id === selKey && <div id="config" className={styles.config} onClick={(e) => {e.stopPropagation();alert('待实现');}}>
-          <Popover placement="bottomLeft" title={false} content={rendItem(id)} trigger="click">
-            <SettingOutlined />
+        <Item key={id} title={postTitle} onClick={(e) => {
+          e.domEvent.stopPropagation();
+          const config = document.getElementById("config");
+          if (!config)
+            return;
+          const confPos = config.getBoundingClientRect();
+          const eventX = e.domEvent.clientX;
+          const eventY = e.domEvent.clientY;
+          if (confPos.left < eventX && eventX < confPos.right && confPos.top < eventY && eventY < confPos.bottom) {
+            config.click();
+            setVisible(true);
+          }
+        }}>
+          {id === curBook.id && <div className={styles.config}>
+            <Popover placement="bottom" title={false} content={rendItem(curBook)} trigger="click" visible={visible}>
+              <SettingOutlined id="config" onClick={(e) => {
+                e.stopPropagation();
+              }}/>
           </Popover>
         </div>}
-        <Link to={`/space/book/${id}`} >{postTitle}</Link>
+          <Link
+            to={currentBook.id === currentChapter?.parentId ? `/space/book/${id}/chapter/${currentChapter.id}` : `/space/book/${id}`}>{postTitle}</Link>
       </Item>)
     : "";
   };
 
   return (
+    <>
     <Menu key="book" mode={mode} selectedKeys={currentBook.id}
       defaultSelectedKeys={[book?.length ? book[0].id : '']}
       onClick={(key) => {
+              if (currentBook.id !== key.key)
         queryBook(dispatch, {
-          path: '/space/book/:bookId',
+                  path: '/space/book/:bookId',
           params: {...props.match.params, bookId: key.key}
         });
       }}
     >
-      {getMenu(book, currentBook.id)}
+        {getMenu(book, currentBook)}
     </Menu>
+      {bookInfo && Object.keys(bookInfo).length ? (
+        <EditBookForm
+          onSubmit={async (value) => {
+            const success = await updateBook(value);
+
+            if (success) {
+              dispatch({
+                type: 'bookSpace/updateCurBook',
+                payload: {data: value},
+              });
+              handleUpdateModalVisible(false);
+              setBookInfo({});
+            }
+          }}
+          onCancel={() => {
+            handleUpdateModalVisible(false);
+            setBookInfo({});
+          }}
+          updateModalVisible={updateModalVisible}
+          values={bookInfo}
+        />
+      ) : null}
+    </>
   );
 };
 
 export default connect(({bookSpace, loading}) => ({
   book: bookSpace.book,
   currentBook: bookSpace.currentBook,
+  currentChapter: bookSpace.currentChapter,
   loading: loading.models.bookSpace,
 }))(BookList);

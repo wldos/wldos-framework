@@ -42,7 +42,7 @@ const BasicLayout = (props) => {
   const menuHandle = (menus) =>
     menus.map((item) => ({
       ...item,
-      name: item.children && item.name ? <Link to={item.path}>{item.name}</Link> : item.name,
+      name: item.children && item.name ? <Link to={item.path}>{item.name}</Link> : item.name, // 解决非叶子节点不渲染菜单链接的问题
       icon: item.icon && iconMap[item.icon],
       children: item.children && menuHandle(item.children),
     }));
@@ -63,15 +63,15 @@ const BasicLayout = (props) => {
   useEffect(() => {
     if (site) {
 
-      const {siteTitle, siteKeyword, siteDescription, siteLogo} = site;
-      const indexDesc = siteDescription ? `_${siteDescription}` : '';
-      const pageDesc = siteTitle ? ` - ${siteTitle}` : '';
+      const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo} = site;
+      const pageDesc = siteTitle ? ` - ${siteName}` : '';
+      const isHome = location.pathname === getHome();
 
       setSeo({
         // eslint-disable-next-line no-nested-ternary
-        title: location.pathname === getHome() ? (siteTitle ? `${siteTitle}${indexDesc}` : '') : (tdk.title ? `${tdk.title}${pageDesc}` : ''),
-        keywords: tdk.keywords || siteKeyword,
-        description: tdk.description || siteDescription,
+        title: isHome ? (siteTitle?? '') : (tdk.title ? `${tdk.title}${pageDesc}` : ''),
+        keywords: isHome ? siteKeyword : tdk.keywords || siteKeyword,
+        description: siteKeyword ? siteDescription : tdk.description || siteDescription,
         logo: siteLogo,
         crumbs: tdk.crumbs || [],
       });

@@ -18,7 +18,7 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
     if (dispatch) {
       dispatch({
         type: 'bookInfo/saveStepFormData',
-        payload: {termTypeId},
+        payload: {termTypeIds: [termTypeId]},
       });
       dispatch({
         type: 'bookInfo/saveCurrentStep',
