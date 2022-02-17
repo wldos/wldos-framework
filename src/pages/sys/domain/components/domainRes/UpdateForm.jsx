@@ -1,5 +1,5 @@
 import React from 'react';
-import {Button, Form, Modal, Select} from 'antd';
+import {Button, Form, Modal, Select, TreeSelect} from 'antd';
 
 const FormItem = Form.Item;
 
@@ -19,7 +19,7 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
-    categories
+    categoryList
   } = props;
 
   const handleNext = async () => {
@@ -30,12 +30,12 @@ const UpdateForm = (props) => {
 
   const modules = [
     {
-      label: '门户',
-      value: 'portal',
+      label: '类目',
+      value: 'category',
     },
     {
-      label: '产品',
-      value: 'default',
+      label: '作品',
+      value: 'product',
     },
     {
       label: '存档',
@@ -63,17 +63,15 @@ const UpdateForm = (props) => {
           </Select>
         </FormItem>
         <FormItem name="termTypeId" label="关联分类">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={categories}
-          >
-          </Select>
+          <TreeSelect
+            showSearch
+            treeData={categoryList}
+            treeDefaultExpandAll
+            allowClear
+            dropdownStyle={{ maxHeight: 400, overflow: 'auto'}}
+            placeholder="请选择"
+            treeNodeFilterProp="title"
+          />
         </FormItem>
       </>
     );

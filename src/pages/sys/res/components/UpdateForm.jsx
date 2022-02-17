@@ -196,9 +196,12 @@ const UpdateForm = (props) => {
       width={640}
       bodyStyle={{
         padding: '32px 40px 48px',
+        height: '500px',
+        overflowX: 'hidden',
+        overflowY: 'auto'
       }}
       destroyOnClose
-      title="应用配置"
+      title="资源配置"
       visible={updateModalVisible}
       footer={renderFooter()}
       onCancel={() => handleUpdateModalVisible()}

@@ -8,13 +8,13 @@ import {fetchSeoCrumbs} from "@/pages/home/service";
 import {starObject} from "@/components/ArchiveList/Chapters/service";
 
 /**
- * 个人中心列表模板
+ * 个人中心-关注、收藏列表模板
  *
  * @param props
  * @returns {JSX.Element}
  * @constructor
  */
-const Archives = (props) => {
+const Articles = (props) => {
   const {
     dispatch,
     count = 16, // 初始页内记录数: 16
@@ -134,4 +134,4 @@ const Archives = (props) => {
 
 export default connect(({user}) => ({
   tdk: user.tdk, // 追加的tdk信息
-}))(Archives);
+}))(Articles);

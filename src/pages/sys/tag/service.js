@@ -32,9 +32,6 @@ export async function updateEntity(params) {
     data: params,
   });
 }
-export async function getContentList() {
-  return request(`${prefix}/cms/content/all`);
-}
-export async function getCategoryList() {
-  return request(`${prefix}/cms/tag/all`);
+export async function queryTagSelect() {
+  return request(`${prefix}/tag/select`);
 }

@@ -191,6 +191,23 @@ const UpdateForm = (props) => {
             <Option value="0">无效</Option>
           </Select>
         </FormItem>
+        <FormItem
+          name="cnameDomain"
+          label="别名域名"
+          rules={[
+            {
+              required: false,
+              message: '别名域名为必填项',
+            },
+            {
+              max: 50,
+              type: 'string',
+              message: '最多50个字符',
+            },
+          ]}
+        >
+          <Input placeholder="多个别名，以半角逗号间隔"/>
+        </FormItem>
       </>
     );
   };
@@ -228,6 +245,7 @@ const UpdateForm = (props) => {
           siteDescription: props.values.siteDescription,
           isValid: props.values.isValid,
           displayOrder: props.values.displayOrder,
+          cnameDomain: props.values.cnameDomain,
         }}
       >
         {renderContent()}

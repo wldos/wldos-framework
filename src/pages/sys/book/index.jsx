@@ -112,7 +112,7 @@ const BookList = () => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`}>{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -124,18 +124,13 @@ const BookList = () => {
       render: (dom, entity) => {
         return <Link to={`/product-${entity.id}.html`} target="_blank">{dom}</Link>;
       },
+      width: '16%'
     },
     {
       title: '作者',
       hideInSearch: true,
       render: (_, {member, contentType, createBy}) => {
-        return member && (<>
-          <Avatar
-          src={member.avatar}
-          tips={member.nickname}
-          />
-          <Link to={`/archives/${contentType}/author/${createBy}.html`}>{member.nickname?.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>
-          </>);
+        return member && <Link to={`/archives/${contentType}/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
     },
     {

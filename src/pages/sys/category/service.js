@@ -33,8 +33,20 @@ export async function updateEntity(params) {
   });
 }
 export async function getContentList() {
-  return request(`${prefix}/cms/content/all`);
+  return request(`${prefix}/content/all`);
 }
-export async function getCategoryList() {
-  return request(`${prefix}/cms/category/all`);
+export async function queryLayerCategory() {
+  return request(`${prefix}/category/treeSelect`);
+}
+export async function queryFlatCategory() {
+  return request(`${prefix}/category/flatTree`);
+}
+export async function queryCategoryFromPid(params) {
+  return request(`${prefix}/category/fromPid/${params.termTypeId}`);
+}
+export async function queryCategoryFromPlug(params) {
+  return request(`${prefix}/category/fromPlug/${params.slugTerm}`);
+}
+export async function queryTopCategory() {
+  return request(`${prefix}/category/select`);
 }

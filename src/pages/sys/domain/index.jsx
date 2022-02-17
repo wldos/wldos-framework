@@ -216,7 +216,7 @@ const DomainList = () => {
       sorter: true,
     },
     {
-      title: '网站名称',
+      title: '名称',
       dataIndex: 'siteName',
       tip: '在平台基础上配置的独立域',
       formItemProps: {
@@ -237,7 +237,7 @@ const DomainList = () => {
       },
     },
     {
-      title: '网站域名',
+      title: '域名',
       dataIndex: 'siteDomain',
       formItemProps: {
         rules: [
@@ -267,6 +267,7 @@ const DomainList = () => {
     {
       title: '个性域名',
       dataIndex: 'secondDomain',
+      tip: `个性域名.${platDomain}`,
       renderFormItem: () => (
         <Input.Group compact>
             <span>
@@ -318,10 +319,10 @@ const DomainList = () => {
           }
         ],
       },
-      render: (_, record) => (<span>{record.secondDomain}.{platDomain}</span>),
+      render: (_, record) => (<span>{record.secondDomain}</span>),
     },
     {
-      title: '主页地址',
+      title: '网址',
       dataIndex: 'siteUrl',
       formItemProps: {
         rules: [
@@ -353,6 +354,7 @@ const DomainList = () => {
           },
         ],
       },
+      width: '10%'
     },
     {
       title: '关键词',
@@ -370,9 +372,10 @@ const DomainList = () => {
           },
         ],
       },
+      width: '10%'
     },
     {
-      title: '网站描述',
+      title: '描述',
       dataIndex: 'siteDescription',
       formItemProps: {
         rules: [
@@ -387,9 +390,10 @@ const DomainList = () => {
           },
         ],
       },
+      width: '12%'
     },
     {
-      title: '归属公司',
+      title: '公司',
       dataIndex: 'comId',
       filters: true,
       onFilter: false,
@@ -414,7 +418,7 @@ const DomainList = () => {
       },
     },
     {
-      title: '别名域名',
+      title: '别名',
       dataIndex: 'cnameDomain',
       formItemProps: {
         rules: [
@@ -473,6 +477,7 @@ const DomainList = () => {
           </Popconfirm>
         </>
       ),
+      width: 250
     },
   ];
   return (
@@ -481,6 +486,7 @@ const DomainList = () => {
         headerTitle="域名清单"
         actionRef={actionRef}
         rowKey="id"
+        size={"small"}
         search={{
           labelWidth: 120,
         }}

@@ -96,7 +96,7 @@ const Article = (props) => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-      temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`}>{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`}>{i<=len-2 ? `${tag.name}, ` : `${tag.name}`}</Link>));
     }
     return temp;
   };
@@ -120,7 +120,7 @@ const Article = (props) => {
       <div className={styles.postMetaBottom}>
         <div className={styles.tags}>
         <span>
-          {article.tags && 'tags：' && enumTags(article.tags, article.contentType)}
+          tags: {article.tags && enumTags(article.tags, article.contentType)}
         </span>
         </div>
       </div>

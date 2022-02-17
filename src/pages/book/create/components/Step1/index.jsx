@@ -14,11 +14,11 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
     }
   }, []);
 
-  const finishCategory = (termTypeId) => {
+  const finishCategory = (termTypeId, termName) => {
     if (dispatch) {
       dispatch({
         type: 'bookInfo/saveStepFormData',
-        payload: {termTypeIds: [termTypeId]},
+        payload: {termTypeIds: [{label: termName, value: termTypeId}]},
       });
       dispatch({
         type: 'bookInfo/saveCurrentStep',
@@ -34,7 +34,7 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
         grid={{ gutter: 16, xs: 3, sm: 3, md: 4, lg: 4, xl: 4, xxl: 4, }}
         renderItem={(it) => (
           <List.Item>
-            <a onClick={async () => finishCategory(it.key)}>
+            <a onClick={async () => finishCategory(it.key, it.title)}>
               {it.title}
             </a>
           </List.Item>
@@ -76,7 +76,7 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
         </p>
         <h4>快捷方式</h4>
         <p>
-          <span style={{color: '#fF0000'}}>已创建过合集，直接去</span>&gt;&gt;<a href="/space/book">创作内容</a>
+          <span style={{color: '#fF0000'}}>已创建过作品，直接去</span>&gt;&gt;<a href="/space/book">创作内容</a>
         </p>
         <h4>规则流程</h4>
         <div>

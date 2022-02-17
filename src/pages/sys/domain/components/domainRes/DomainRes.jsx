@@ -1,5 +1,5 @@
 import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
-import {Button, Drawer, message, Popconfirm} from 'antd';
+import {Button, Drawer, message, Popconfirm, TreeSelect} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -12,7 +12,7 @@ import {
 } from './service';
 import UpdateForm from './UpdateForm';
 import AddResList from "@/pages/sys/domain/components/domainRes/AddResList";
-import {getCategoryList} from "@/pages/sys/category/service";
+import {queryLayerCategory} from "@/pages/sys/category/service";
 
 /**
  * 更新节点
@@ -23,10 +23,10 @@ const handleUpdate = async (fields) => {
 
   try {
     await updateEntity({
-      id: fields.domResId,
+      id: fields.id,
+      domainId: fields.domainId,
       moduleName: fields.moduleName,
       termTypeId: fields.termTypeId,
-      domainId: fields.domainId
     });
     hide();
     message.success('配置成功');
@@ -73,8 +73,7 @@ const DomResList = (props) => {
   const [appList, setAppList] = useState({});
   const [apps, setApps] = useState([]);
   const [addModalVisible, handleAddModalVisible] = useState(false);
-  const [categoryList, setCategoryList] = useState({});
-  const [categories, setCategories] = useState([]);
+  const [categoryList, setCategoryList] = useState([]);
 
   useEffect(async () => {
     const res = await getAppList();
@@ -95,8 +94,8 @@ const DomResList = (props) => {
 
     const resData = await getResList();
 
-    data = {'0': {text: '根资源'}};
-    temp = [{label: '根资源', value: '0'}];
+    data = {};
+    temp = [];
     arr = resData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -111,22 +110,9 @@ const DomResList = (props) => {
   }, []);
 
   useEffect(async () => {
-    const resData = await getCategoryList();
-
-    const data = {'0': {text: '全部'}};
-    const temp = [{label: '全部', value: '0'}];
-
-    const arr = resData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.name,
-        value: item.id,
-      }
-      temp.push({label: item.name, value: item.id});
-    }
-    setCategoryList(data);
-    setCategories(temp);
+    const resData = await queryLayerCategory();
+    if (resData?.data)
+      setCategoryList(resData.data);
   }, []);
 
   const columns = [
@@ -301,13 +287,13 @@ const DomResList = (props) => {
       filters: true,
       onFilter: false,
       valueEnum: {
-        'portal': {
-          text: '门户',
-          status: 'portal',
+        'category': {
+          text: '类目',
+          status: 'category',
         },
-        'default': {
+        'product': {
           text: '产品',
-          status: 'default',
+          status: 'product',
         },
         'archives': {
           text: '存档',
@@ -320,12 +306,32 @@ const DomResList = (props) => {
       },
     },
     {
+      title: '关联分类',
+      dataIndex: 'termName',
+      hideInForm: true,
+      hideInSearch: true,
+      width: '16%'
+    },
+    {
       title: '分类目录',
       dataIndex: 'termTypeId',
       hideInForm: true,
-      filters: true,
-      onFilter: false,
-      valueEnum: categoryList,
+      hideInTable: true,
+      renderFormItem: (_, fieldConfig) => {
+        if (fieldConfig.type === 'form') {
+          return null;
+        }
+        return (
+          <TreeSelect
+            showSearch
+            treeData={categoryList}
+            treeDefaultExpandAll
+            allowClear
+            dropdownStyle={{ maxHeight: 400, overflow: 'auto'}}
+            placeholder="请选择"
+            treeNodeFilterProp="title"
+          />);
+      }
     },
     {
       title: '操作',
@@ -425,7 +431,7 @@ const DomResList = (props) => {
           values={stepFormValues}
           apps={apps}
           reses={reses}
-          categories={categories}
+          categoryList={categoryList}
         />
       ) : null}
       <AddResList

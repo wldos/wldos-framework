@@ -170,12 +170,13 @@ const Product = (props) => {
       <div className={styles.proButton}>
         <Tooltip title="推广期 限时全系列免费试读！" color="orange">
           <Button size="small" type="primary" >
-          <Link to={`/book/${product.contentType}/${product.id}.html`} >试读</Link>
+          <Link to={`/book/${product.contentType}/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
         </Button>
         </Tooltip>
         <Tooltip title="推广期 免费试读，无需购买！" color="orange">
           <Button size="small" type="primary"
                   onClick={async () => {message.success('推广期免费全文试读，无需购买！');
+                  /* @todo 付费设置检查，如果免费，价格一栏显示免费，查看直接打开阅读页，如果收费，查看时需要付款，付款成功打开阅读页；如果打赏可见，显示打赏按钮 */
                   }}>
             购买
           </Button>

@@ -8,13 +8,12 @@ import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
-  getCategoryList,
-  getContentList,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
+import {getContentList} from "@/pages/sys/category/service";
 
 /**
  * 添加节点
@@ -86,7 +85,6 @@ const handleRemove = async (selectedRows) => {
 };
 /**
  *  删除节点
- * @param selectedRows
  */
 const handleRemoveOne = async (fields) => {
   if (!fields) return true;
@@ -119,7 +117,6 @@ const CategoryList = () => {
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
-  const [categorys, setCategorys] = useState([]);
   const [contentList, setConList] = useState({});
   const [contents, setContents] = useState([]);
 
@@ -140,22 +137,6 @@ const CategoryList = () => {
       setConList(data);
       setContents(temp);
     }
-
-    const resData = await getCategoryList();
-
-    const data = {'0': {text: '根目录'}};
-    const temp = [{label: '根目录', value: '0'}];
-
-    const arr = resData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.name,
-        value: item.id,
-      }
-      temp.push({label: item.name, value: item.id});
-    }
-    setCategorys(temp);
   }, []);
   const columns = [
     {
@@ -216,6 +197,7 @@ const CategoryList = () => {
           },
         ],
       },
+      width: '20%'
     },
     {
       title: '操作',
@@ -346,7 +328,6 @@ const CategoryList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           contents={contents}
-          categorys={categorys}
         />
       ) : null}
 

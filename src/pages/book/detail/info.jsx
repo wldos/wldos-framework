@@ -1,0 +1,331 @@
+import {Card, Col, Divider, List, Row, Typography} from 'antd';
+import React, {useEffect, useState} from 'react';
+import {GridContent, PageContainer} from '@ant-design/pro-layout';
+import ProDescriptions from '@ant-design/pro-descriptions';
+import {Link, connect} from 'umi';
+import styles from './style.less';
+import moment from "moment";
+import {queryInfo} from "@/pages/book/detail/service";
+import {queryBookList, queryListSideCar} from "@/pages/home/service";
+import Comments from "@/pages/book/detail/components/Comments";
+import Share from "@/components/share";
+import AvatarList from "@/components/AvatarList";
+import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import TelCode from "@/pages/book/detail/components/TelCode";
+
+const {Paragraph} = Typography;
+const getKey = (id, index) => `${id}-${index}`;
+
+const operTabList = (cNum) => [
+  {
+    key: 'info',
+    tab: (
+      <span> 详情{' '}
+        <span style={{ fontSize: 14, }} > </span>
+      </span>
+    ),
+  },
+  {
+    key: 'comments',
+    tab: (
+      <span> 评论{' '}
+        <span
+          style={{
+            fontSize: 14,
+            fontStyle: 'italic',
+            color: 'red',
+          }}
+        >
+          {cNum === '0' ? '抢沙发!' : cNum}
+        </span>
+      </span>
+    ),
+  },
+];
+
+const Product = (props) => {
+  const {match: {params={}, url}, dispatch} = props;
+  const [product, setProduct] = useState({});
+  const [mainPic, setMainPic] = useState(undefined);
+  const [list, setList] = useState(undefined);
+  const [listRight, setListRight] = useState(undefined);
+  const [tabKey, setTabKey] = useState('info');
+  const [listRel, setListRel] = useState(undefined);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(async () => {
+    setMainPic(undefined);
+    let res = await queryInfo({id: params.infoId});
+    let temp;
+    if (res && res.data) {
+      temp = res.data;
+      // 生成tdk和面包屑数据，并共享给ProLayout
+      await genTdkCrumbs(temp, dispatch, '详情',  '详情 - ');
+      setProduct(res.data);
+    }
+
+    const { termTypeIds, contentType } = temp || {};
+
+    res = await queryListSideCar({
+      pageName: 'product',
+      contentType
+    });
+
+    if (res?.data) {
+      setList(res.data.rows);
+    }
+
+    res = await queryListSideCar({
+      pageName: 'productRight',
+      contentType
+    });
+
+    if (res?.data) {
+      setListRight(res.data.rows);
+    }
+
+    res = await queryBookList({
+      pageSize: 8,
+      current: 1,
+      postType: 'book',
+      contentType, // 在一个大类内相关
+      sorter: {"createTime":"descend"},
+      filter: termTypeIds ? {termTypeId: termTypeIds} : {},
+      path: '/'
+    });
+
+    if (res?.data) {
+      setListRel(res.data.rows);
+    }
+  }, [url]);
+
+  const proDesc = product.postTitle && (
+    <>
+      <ProDescriptions
+        title={product.postTitle}
+        className={styles.proDesc}
+        column={4}
+        dataSource={{
+          ...product,
+          address: `${product.prov}/${product.city}`,
+        } || {}}
+        columns={[
+          {
+            title: '价格',
+            key: 'ornPrice',
+            dataIndex: 'ornPrice',
+            valueType: 'money',
+            span: 3,
+            contentStyle: {color: "red"},
+          },
+          {
+            title: '热度',
+            key: 'views',
+            dataIndex: 'views',
+            valueType: 'number',
+            style: {textAlignLast: "right"}
+          },
+          {
+            title: '卖点',
+            key: 'subTitle',
+            dataIndex: 'subTitle',
+            span: 4,
+          },
+          {
+            title: '联系电话',
+            key: 'telephone',
+            dataIndex: 'telephone',
+            valueType: 'phone',
+            ellipsis: true,
+            span: 4,
+            render: (dom, entity) => {
+              return (<>
+                {dom}
+                <a className={styles.contact} onClick={() => setVisible(true)}>点击查看完整号码</a>
+                <a className={styles.contactMobile} href={`tel:${entity.realNo}`}>拨打电话</a>
+                </>);
+            },
+          },
+          {
+            title: '联系人',
+            key: 'contact',
+            dataIndex: 'contact',
+            span: 4,
+          },
+          {
+            title: '地区',
+            key: 'address',
+            dataIndex: 'address',
+            span: 4,
+          },
+          {
+            title: '更新时间',
+            key: 'updateTime',
+            dataIndex: 'updateTime',
+            valueType: 'dateTime',
+            span: 4,
+          },
+        ]}
+      />
+      <div className={styles.proButton} />
+      <Divider
+        style={{margin: '40px 0 24px',}}/>
+      <Share className={styles.proShare} title={product.postTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
+    </>);
+
+  const cardList = list && (
+    <List
+      rowKey="id"
+      grid={{
+        gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
+      }}
+      dataSource={list}
+      renderItem={({cover, id, members, postTitle, subTitle, updateTime}) => (
+        <List.Item>
+          <Link to={`/product-${id}.html`} >
+            <Card className={styles.card} hoverable
+                  cover={<img alt={postTitle} src={cover}/>}>
+              <Card.Meta
+                title={postTitle}
+                description={
+                  <Paragraph
+                    className={styles.item}
+                    ellipsis={{
+                      rows: 2,
+                    }}
+                  >
+                    {subTitle}
+                  </Paragraph>
+                }
+              />
+              <div className={styles.cardItemContent}>
+                <span>{moment(updateTime).fromNow()}</span>
+                <div className={styles.avatarList}>
+                  <AvatarList size="small">
+                    {genAvatars(id, members)}
+                  </AvatarList>
+                </div>
+              </div>
+            </Card>
+          </Link>
+        </List.Item>
+      )}
+    />
+  );
+
+  const cardListRight = listRight && (
+    <List
+      rowKey="id"
+      grid={{gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,}}
+      dataSource={listRight}
+      renderItem={(item) => (
+        <List.Item>
+          <Link to={`/product-${item.id}.html`} >
+            <Card className={styles.card} hoverable size="small"
+                  cover={<img alt={item.postTitle} src={item.cover}/>}>
+              <Card.Meta title={item.postTitle}/>
+            </Card>
+          </Link>
+        </List.Item>
+      )}
+    />
+  );
+
+  const cardListMiddle = listRel && (
+    <List
+      rowKey="id"
+      grid={{
+        gutter: 24, xs: 1, sm: 1, md: 4, lg: 4, xl: 4, xxl: 4,
+      }}
+      dataSource={listRel}
+      renderItem={(item) => (
+        <List.Item>
+          <Link to={`/product-${item.id}.html`} >
+            <Card className={styles.card} hoverable size="small"
+                  cover={<img alt={item.postTitle} src={item.cover}/>}>
+              <Card.Meta title={item.postTitle}/>
+            </Card>
+          </Link>
+        </List.Item>
+      )}
+    />
+  );
+
+  const rowBody = product.postTitle && (
+    <Row gutter={24}>
+      <Col lg={6} md={24}>
+        <Card bordered={false} style={{ marginBottom: 24, }} >
+          {product.mainPic && (
+            <div>
+              <div className={styles.avatarHolder}>
+                {product.mainPic[0] && <img alt={product.postTitle} src={mainPic?? product.mainPic[0].url}/>}
+              </div>
+              <div className={styles.team}>
+                <Row gutter={2}>
+                  {product.mainPic.map((item, i) => (
+                    <Col key={getKey(item.key, i)} xs={6} sm={6} md={6} lg={6} xl={6}>
+                      <a onMouseOver={() => setMainPic(item.url)}>
+                        <img alt={item.key} src={item.url}/>
+                      </a>
+                    </Col>
+                  ))}
+                </Row>
+              </div>
+            </div>
+          )}
+        </Card>
+        <Card title="热门排行推荐" className={styles.hotRec} bordered={false} style={{ marginBottom: 24, }} >
+          {cardList}
+        </Card>
+      </Col>
+      <Col lg={18} md={24}>
+        <Row gutter={24}>
+          <Col lg={18} md={24}>
+            <Card bordered={true} style={{ marginBottom: 24, }} >
+              {proDesc}
+            </Card>
+          </Col>
+          <Col lg={6} md={24} >
+            <Card className={styles.cardListRight} bordered={false}>
+              {cardListRight}
+            </Card>
+          </Col>
+        </Row>
+        <Row gutter={24}>
+          <Col xs={24} sm={24} md={24} lg={24} xl={24}>
+            <Card className={styles.tabsCard}
+                  bordered={true}
+                  tabList={operTabList(product?.commentCount)}
+                  activeTabKey={tabKey}
+                  onTabChange={(a) => setTabKey(a)}
+            >
+              {tabKey === 'info' ? (<>{product?.postContent || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
+            </Card>
+          </Col>
+        </Row>
+        <Row gutter={24}>
+          <Col xs={24} sm={24} md={24} lg={24} xl={24}>
+            <Card title="相关推荐" bordered={false} style={{ marginBottom: 24, }} >
+              {cardListMiddle}
+            </Card>
+          </Col>
+        </Row>
+      </Col>
+    </Row>
+  );
+
+  return (
+    <PageContainer title={false} >
+      <GridContent>
+        {rowBody}
+        {product && Object.keys(product).length ? (
+          <TelCode onCancel={() => setVisible(false)} visible={visible} url={document.location.href} realNo={product.realNo}/>) : null }
+      </GridContent>
+    </PageContainer>
+  );
+};
+
+// export default Product;
+export default connect(({user}) => ({
+  tdk: user.tdk, // 追加的tdk信息
+}))(Product);

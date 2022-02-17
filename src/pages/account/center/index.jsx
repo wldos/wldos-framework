@@ -3,12 +3,13 @@ import { Avatar, Card, Col, Divider, Input, Row, Tag } from 'antd';
 import React, { Component, useState, useRef } from 'react';
 import { GridContent } from '@ant-design/pro-layout';
 import { Link, connect } from 'umi';
-import Articles from './components/Articles';
+import InfoList from './components/InfoList';
 import styles from './Center.less';
+import Articles from "@/pages/account/center/components/Articles";
 
 const operationTabList = [
   {
-    key: 'book',
+    key: 'info',
     tab: (
       <span>
         我的信息{' '}
@@ -22,7 +23,7 @@ const operationTabList = [
     ),
   },
   {
-    key: 'articles',
+    key: 'book',
     tab: (
       <span>
         我的作品{' '}
@@ -138,7 +139,7 @@ const TagList = ({ tags }) => {
 
 class Center extends Component {
   state = {
-    tabKey: 'book',
+    tabKey: 'info',
   };
 
   input = undefined;
@@ -151,7 +152,21 @@ class Center extends Component {
     dispatch({
       type: 'center/fetch',
     });
+
+    this.queryCategory(dispatch);
   }
+
+  queryCategory = (dispatch) => {
+    dispatch({
+      type: 'bookSpace/fetchCategory',
+    });
+  };
+
+  queryTag = (dispatch) => {
+    dispatch({
+      type: 'bookSpace/fetchTag',
+    });
+  };
 
   onTabChange = (key) => {
     this.setState({
@@ -159,9 +174,13 @@ class Center extends Component {
     });
   };
 
-  renderChildrenByTabKey = (tabKey, u) => {
+  renderChildrenByTabKey = (tabKey, u, categories, tagData) => {
+    if (tabKey === 'info') { // 展现发布的信息列表
+      return <InfoList count={16} id={u.id} postType="info" categoryList={categories} tagData={tagData}/>;
+    }
+
     if (tabKey === 'book') {
-      return <Articles count={16} id={u.id} postType="book" isBook="product"/>;
+      return <InfoList count={16} id={u.id} postType="book" categoryList={categories} tagData={tagData}/>;
     }
 
     if (tabKey === 'projects') {
@@ -170,10 +189,6 @@ class Center extends Component {
 
     if (tabKey === 'applications') {
       return <Articles count={16} url={`/archives-like/${u.id}.html`}/>;
-    }
-
-    if (tabKey === 'articles') {
-      return <Articles count={16} id={u.id} postType="chapter"/>;
     }
 
     return null;
@@ -227,7 +242,7 @@ class Center extends Component {
 
   render() {
     const { tabKey } = this.state;
-    const { currentUser = {}, currentUserLoading } = this.props;
+    const { currentUser = {}, currentUserLoading, categories, tagData } = this.props;
     if (!currentUser.id)
       return '';
 
@@ -285,7 +300,7 @@ class Center extends Component {
               activeTabKey={tabKey}
               onTabChange={this.onTabChange}
             >
-              {this.renderChildrenByTabKey(tabKey, currentUser)}
+              {this.renderChildrenByTabKey(tabKey, currentUser, categories, tagData)}
             </Card>
           </Col>
         </Row>
@@ -294,7 +309,9 @@ class Center extends Component {
   }
 }
 
-export default connect(({ loading, account }) => ({
+export default connect(({ loading, account, bookSpace }) => ({
   currentUser: account.currentUser,
   currentUserLoading: loading.effects['account/fetchCurrent'],
+  categories: bookSpace.categories,
+  tagData: bookSpace.tagData,
 }))(Center);

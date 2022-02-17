@@ -184,7 +184,7 @@ const OrgList = () => {
   const [authRoleValues, setAuthRoleValues] = useState({});
   const [comList, setComList] = useState({});
   const [orgTypeEnum, setOrgType] = useState({});
-  const [orgTypes, setOrgTypeList] = useState([]);
+  const [orgTypes, setOrgTypeList] = useState([]); // 同名不能正常显示
   const [archList, setArchList] = useState({});
   const [archs, setArchs] = useState([]);
   const [addUserModalVisible, handleAddUserModalVisible] = useState(false);
@@ -269,6 +269,7 @@ const OrgList = () => {
       render: (dom, entity) => {
         return <a onClick={() => setRow(entity)}>{dom}</a>;
       },
+      width: '17%'
     },
     {
       title: '组织编码',
@@ -308,6 +309,7 @@ const OrgList = () => {
       onFilter: false,
       hideInForm: true,
       valueEnum: comList,
+      width: '17%'
     },
     {
       title: '归属体系',
@@ -319,7 +321,6 @@ const OrgList = () => {
     {
       title: '展示顺序',
       dataIndex: 'displayOrder',
-      hideInTable: true,
       hideInSearch: true,
       sorter: true,
     },
@@ -352,13 +353,13 @@ const OrgList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {

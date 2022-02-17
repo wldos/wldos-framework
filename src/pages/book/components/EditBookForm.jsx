@@ -4,7 +4,7 @@ import {
   Divider,
   Form,
   message,
-  Modal,
+  Modal, TreeSelect,
 } from 'antd';
 import styles from "@/pages/book/create/components/Step2/index.less";
 import {fetchEnumMap} from "@/pages/book/create/service";
@@ -13,6 +13,8 @@ import {
   picHandle,
   picModal
 } from "@/pages/book/create/components/Step2";
+
+const { SHOW_PARENT } = TreeSelect;
 
 let blobFile = null;
 
@@ -32,6 +34,8 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
+    categories,
+    tagData,
   } = props;
   const [coverUrl, setCoverUrl] = useState(undefined);
   const [pic1Url, setPic1Url] = useState(undefined);
@@ -45,6 +49,8 @@ const UpdateForm = (props) => {
   const [cropSrc, setCropSrc] = useState('');
   const [type, setFileType] = useState(undefined);
   const [privacyEnum, setPrivacy] = useState({});
+  const [termValue, setTermValue] = useState([]);
+  const [tagValue, setTagValue] = useState([]);
 
   useEffect(async () => {
     const resData = await fetchEnumMap();
@@ -53,16 +59,14 @@ const UpdateForm = (props) => {
     }
 
     const {cover, mainPic1, mainPic2, mainPic3, mainPic4, ossUrl} = values;
-    setCoverUrl(`${ossUrl}${cover}`);
-    setPic1Url(`${ossUrl}${mainPic1}`);
-    setPic2Url(`${ossUrl}${mainPic2}`);
-    setPic3Url(`${ossUrl}${mainPic3}`);
-    setPic4Url(`${ossUrl}${mainPic4}`);
+    if (ossUrl) {
+      setCoverUrl(`${ossUrl}${cover}`);
+      setPic1Url(`${ossUrl}${mainPic1}`);
+      setPic2Url(`${ossUrl}${mainPic2}`);
+      setPic3Url(`${ossUrl}${mainPic3}`);
+      setPic4Url(`${ossUrl}${mainPic4}`);
+    }
   }, []);
-
-  if (!values) {
-    return null;
-  }
 
   const { validateFields } = form;
 
@@ -174,6 +178,30 @@ const UpdateForm = (props) => {
     updateBook(value);
   };
 
+  const typeProps = {
+    treeData: categories?? [],
+    value: termValue,
+    onChange: setTermValue,
+    treeCheckable: true,
+    treeLine: true,
+    treeCheckStrictly: true,
+    showCheckedStrategy: SHOW_PARENT,
+    placeholder: '请选择',
+    style: {
+      width: '100%',
+    },
+  };
+
+  const tagProps = {
+    value: tagValue,
+    onChange: setTagValue,
+    placeholder: '设置标签',
+    style: {
+      width: '100%',
+    },
+    options: tagData,
+  }
+
   const renderContent = () => {
     return (
       <>
@@ -187,7 +215,7 @@ const UpdateForm = (props) => {
               hideRequiredMark
               initialValues={values}
             >
-              {formContent(privacyEnum, rewardStatus, setReward)}
+              {formContent(privacyEnum, rewardStatus, setReward, typeProps, tagProps)}
             </Form>
           </div>
           <div className={styles.right}>
@@ -201,13 +229,8 @@ const UpdateForm = (props) => {
         />
         <div className={styles.desc}>
           <h3>说明</h3>
-          <h4>选择分类</h4>
           <p>
-            PC端鼠标移动到分类上，弹出小类选择框，点击选定的小类打开信息编辑页；移动端需要点击分类弹出小类选择框。
-          </p>
-          <h4>填写信息</h4>
-          <p>
-            填写信息需要上传封面图和主图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，主图至少上传一张。
+            需要上传封面图和主图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，主图至少上传一张。
           </p>
         </div>
         {picModal(cropVisible, setCropVisible, cropRef, cropSrc, aspect, setAspectRatio, setRotateTo, saveCropper, type)}

@@ -152,12 +152,6 @@ const ArchList = () => {
 
   const columns = [
     {
-      title: '展示顺序',
-      dataIndex: 'displayOrder',
-      hideInSearch: true,
-      sorter: true,
-    },
-    {
       title: '体系名称',
       dataIndex: 'archName',
       tip: '体系结构是对组织架构的定义，用来定义平台系统或租户内部的组织架构，不同的体系代表不同的业务方面，是对系统内成员的组织形式划分，比如人事、财务、项目等拥有各自的组织机构，体系上下级之间没有权属关系',
@@ -202,11 +196,19 @@ const ArchList = () => {
       onFilter: false,
       hideInForm: true,
       valueEnum: comList,
+      width: '16%'
     },
     {
       title: '描述',
       dataIndex: 'archDesc',
       valueType: 'textarea',
+      width: '17%'
+    },
+    {
+      title: '展示顺序',
+      dataIndex: 'displayOrder',
+      hideInSearch: true,
+      sorter: true,
     },
     {
       title: '上级体系',
@@ -244,13 +246,13 @@ const ArchList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {

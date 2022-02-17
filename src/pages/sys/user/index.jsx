@@ -261,6 +261,7 @@ const UserList = (props) => {
       dataIndex: 'remark',
       hideInForm: true,
       valueType: 'textarea',
+      width: '16%'
     },
     {
       title: '创建时间',

@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {connect} from 'umi';
-import {Button} from 'antd';
+import {Button, message} from 'antd';
 import {PlusOutlined} from '@ant-design/icons';
 import styles from './style.less';
 import HomeOutlined from "@ant-design/icons/HomeOutlined";
@@ -8,6 +8,8 @@ import Chapter from "@/pages/book/components/chapter";
 import BookList from "@/pages/book/components/booklist";
 import BookView from "@/pages/book/components/BookView";
 import workflow from '@/assets/workflow.png';
+import EditBookForm from "@/pages/book/components/EditBookForm";
+import {addBook} from "@/pages/book/service";
 
 class Book extends Component {
   main = undefined;
@@ -16,11 +18,14 @@ class Book extends Component {
     super(props);
     this.state = {
       mode: 'inline',
+      modalVisible: false,
     };
   }
 
   componentDidMount() {
     this.query(this.props.dispatch, this.props.match);
+    this.queryCategory(this.props.dispatch);
+    this.queryTag(this.props.dispatch);
     window.addEventListener('resize', this.resize);
     this.resize();
   }
@@ -33,26 +38,22 @@ class Book extends Component {
     const {path, params} = match;
     if (path === '/space/book') {
       this.queryBooks(dispatch, params, (res) => {
-        const {data: {rows = [],}, message = ''} = res;
-        if (message === 'ok') {
-          if (rows.length > 0) {
-            this.queryCurrentBook(dispatch, {
-                bookId: rows[0].id
-              },
-              (resp) => this.callback4Chapter(dispatch, resp),
-            )
-          }
+        const {data: {rows = [],},} = res;
+        if (rows?.length) {
+          this.queryCurrentBook(dispatch, {
+              bookId: rows[0].id
+            },
+            (resp) => this.callback4Chapter(dispatch, resp),
+          )
         }
       });
     } else if (path === '/space/book/:bookId/chapter/:chapterId') {
       if (this.props.book.length === 0) {
         this.queryBooks(dispatch, params, null);
       }
-      if (this.props.currentBook &&
-        this.props.currentBook.id === undefined) {
+      if (!this.props.currentBook?.id) {
         this.queryCurrentBook(dispatch, params, null);
       }
-      // console.log('queryCurrentChapter>>>', match, params);
       this.queryCurrentChapter(dispatch, params);
     } else { // match '/space/book/:bookId'
       if (this.props.book.length === 0) {
@@ -82,7 +83,7 @@ class Book extends Component {
       payload: {
         postType: 'book', // 完整系统应该有菜单传递
         current: 1,
-        pageSize: 50, // 普通会员最多50个文集
+        pageSize: 50, // 普通会员最多50个作品
         sorter: {"createTime":"descend"}
       },
       callback,
@@ -134,17 +135,76 @@ class Book extends Component {
     });
   };
 
+  queryCategory = (dispatch) => {
+    dispatch({
+      type: 'bookSpace/fetchCategory',
+    });
+  };
+
+  queryTag = (dispatch) => {
+    dispatch({
+      type: 'bookSpace/fetchTag',
+    });
+  };
+
+  setModalVisible = (bl) => {
+    this.setState({modalVisible: bl});
+  };
+
   addChapter = (currentBook) => {
     const {dispatch} = this.props;
     const { id, contentType } = currentBook;
-    if (id !== '')
-      dispatch({
-        type: 'bookSpace/addChapter',
-        payload: {
-          parentId: id,
-          contentType,
-        },
+    if (!id) {
+      message.info('请先创建作品');
+      return;
+    }
+
+    dispatch({
+      type: 'bookSpace/addChapter',
+      payload: {
+        parentId: id,
+        contentType,
+      },
+    });
+  };
+
+  addBook = async (bookInfo) => {
+    const hide = message.loading('正在创建');
+
+    try {
+      const res = await addBook({
+        postTitle: bookInfo.postTitle,
+        subTitle: bookInfo.subTitle,
+        province: bookInfo.province,
+        city: bookInfo.city,
+        ornPrice: bookInfo.ornPrice,
+        contact: bookInfo.contact,
+        telephone: bookInfo.telephone,
+        postContent: bookInfo.postContent,
+        privacyLevel: bookInfo.privacyLevel,
+        cover: bookInfo.cover,
+        mainPic1: bookInfo.mainPic1,
+        mainPic2: bookInfo.mainPic2,
+        mainPic3: bookInfo.mainPic3,
+        mainPic4: bookInfo.mainPic4,
+        tagIds: bookInfo.tagIds,
+        termTypeIds: bookInfo.termTypeIds,
       });
+      const { id, error }= res?.data || {};
+
+      if (!id) {
+        message.error(error?? '信息保存异常').then();
+        return false;
+      }
+      this.query(this.props.dispatch, {path: '/space/book'});
+      hide();
+      message.success('创建成功');
+      return true;
+    } catch (error) {
+      hide();
+      message.error('创建失败请重试！');
+      return false;
+    }
   };
 
   render() {
@@ -153,10 +213,12 @@ class Book extends Component {
       // book,
       currentBook,
       currentChapter,
+      categories,
+      tagData,
       match,
     } = this.props;
 
-    const {mode} = this.state;
+    const {mode, modalVisible} = this.state;
 
     return (
       <div
@@ -174,7 +236,7 @@ class Book extends Component {
             }} href="/" target="_parent"><HomeOutlined/>返首页</Button>
             <Button type="text" style={{
               marginLeft: 2,
-            }} href="/info/post/create" target="_parent"><PlusOutlined/>新建作品</Button>
+            }} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
           </div>
           <div>
             <BookList {...{
@@ -209,6 +271,23 @@ class Book extends Component {
             </div>
           </div>
         </div>
+        {modalVisible ? (<EditBookForm
+          onSubmit={async (value) => {
+            const success = await this.addBook(value);
+
+            if (success) {
+
+              this.setModalVisible(false);
+            }
+          }}
+          onCancel={() => {
+            this.setModalVisible(false);
+          }}
+          updateModalVisible={modalVisible}
+          values={{}}
+          categories={categories}
+          tagData={tagData}
+        />) : null}
       </div>
     );
   }
@@ -218,5 +297,7 @@ export default connect(({bookSpace, loading}) => ({
   book: bookSpace.book,
   currentBook: bookSpace.currentBook,
   currentChapter: bookSpace.currentChapter,
+  categories: bookSpace.categories,
+  tagData: bookSpace.tagData,
   loading: loading.models.bookSpace,
 }))(Book);

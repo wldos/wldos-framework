@@ -228,6 +228,10 @@ const routes = [
         component: '../layouts/BasicLayout',
         routes: [
           {
+            path: '/index.html',
+            redirect: '/',
+          },
+          {
             path: '/',
             component: './home/index',
           },
@@ -264,6 +268,22 @@ const routes = [
             component: './account/center/components/Articles'
           },
           {
+            path: '/info/:contentType/category/:slugCategory',
+            component: './home/infoCategory',
+          },
+          {
+            path: '/info/:contentType/tag/:slugTag',
+            component: './home/infoTag',
+          },
+          {
+            path: '/info-author/:userId.html',
+            component: './account/center/components/InfoList'
+          },
+          {
+            path: '/info-author/:contentType/:userId.html',
+            component: './account/center/components/InfoList'
+          },
+          {
             path: '/search',
             component: './search',
           },
@@ -278,6 +298,10 @@ const routes = [
           {
             path: '/book/:contentType/:bookId.html',
             component: './book/read',
+          },
+          {
+            path: '/info-:infoId.html',
+            component: './book/detail/info',
           },
           {
             path: '/archives-:id.html',

@@ -1,15 +1,19 @@
 import * as service from './service';
+import {queryTagSelect} from "@/pages/sys/tag/service";
+import {queryLayerCategory} from "@/pages/sys/category/service";
 
 const Model = {
   namespace: 'bookSpace',
   state: {
-    book: [],
+    book: [], // 用户的年谱信息列表，后续功能：系统会根据起始年份和系统时间自动创建对应年数的章节，作者可以后续增加章节
     currentBook: {
-      chapter: [],
-    },
-    currentChapter: {},
+      chapter: [], // 年谱编年列表，即章节列表
+    }, // 当前年谱
+    currentChapter: {}, // 当前篇章
+    categories: [],
+    tagData: []
   },
-  effects: {
+  effects: { // 注意：payload等参数必须加大括号，表示一个key为payload的json，否则表示变量接收的是dispatch的参数（type、payload），后端将不能通过req.body获取
     * fetchBook({payload, callback}, {call, put}) {
       const response = yield call(service.queryBook, payload);
       yield put({
@@ -63,12 +67,37 @@ const Model = {
           type: 'updateCurChapter',
           payload,
         });
+    },
+
+    * fetchCategory({_}, {call, put}) {
+      const res = yield call(queryLayerCategory, _);
+      if (res?.data)
+        yield put({
+          type: 'saveCategory',
+          payload: res.data
+        });
+    },
+
+    * fetchTag({_}, {call, put}) {
+      const res = yield call(queryTagSelect, _);
+      if (res?.data)
+        yield put({
+          type: 'saveTag',
+          payload: res.data
+        });
     }
   },
   reducers: {
     saveBook(state, { payload }) {
       const {data: {rows = [], ...pageData}} = payload;
       return {...state, book: rows, ...pageData};
+    },
+
+    addCurrentBook(state, { payload: {data = {}} }) {
+      if (!data)
+        return state;
+      state.book.push(data);
+      return {...state, currentBook: data};
     },
 
     saveCurrentBook(state, { payload: {data = {}} }) {
@@ -108,6 +137,8 @@ const Model = {
     },
 
     addCurrentChapter(state, { payload: {data = {}} }) {
+      if (!data)
+        return state;
       state.currentBook.chapter.push(data);
       return {...state, currentChapter: data};
     },
@@ -124,7 +155,7 @@ const Model = {
         chapters.push(newChapter);
       }
 
-      return {...state, currentBook: {...state.currentBook, chapter: chapters}};
+      return {...state, /* currentChapter: data, */ currentBook: {...state.currentBook, chapter: chapters}};
     },
 
     delCurChapter(state, { payload: {data = {}} }) {
@@ -143,6 +174,14 @@ const Model = {
     saveCurrentChapter(state, { payload: {data = {}} }) {
       return {...state, currentChapter: data,};
     },
+
+    saveCategory(state, action) {
+      return {...state, categories: action.payload};
+    },
+
+    saveTag(state, action) {
+      return {...state, tagData: action.payload};
+    }
   },
 };
 export default Model;

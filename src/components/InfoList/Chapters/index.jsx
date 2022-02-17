@@ -1,0 +1,200 @@
+import React, {useEffect, useRef, useState} from 'react';
+import {Tag, Radio, Select, Space, Divider} from 'antd';
+import ProList from '@ant-design/pro-list';
+import {Link} from 'umi';
+import styles from './index.less';
+import {queryCategoryFromPlug} from "@/pages/sys/category/service";
+import {queryBookList} from "@/pages/home/service";
+import {queryProvince, queryCity} from "@/pages/account/settings/service";
+import moment from "moment";
+
+const {Group, Button} = Radio;
+const {Option} = Select;
+const Chapters = (props) => {
+  const {title, slugTerm, contentType, path, postType='info'} = props;
+  const [categories, setCategories] = useState([]);
+  const [prov, setProv] = useState([]);
+  const [city, setCity] = useState([]);
+  // eslint-disable-next-line no-unused-vars
+  const [price, setPrice] = useState([{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
+    {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000-2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
+  const actionRef = useRef();
+  const [param, setParam] = useState({});
+
+  useEffect(async () => {
+    const res = await queryCategoryFromPlug({slugTerm});
+    if (res?.data) {
+      setCategories(res.data);
+    }
+    if (actionRef.current) {
+      actionRef.current.reload();
+    }
+  }, [path]);
+
+  useEffect(async () => {
+    const res = await queryProvince();
+    if (res?.data) {
+      setProv(res.data);
+    }
+  }, []);
+
+  const enumTags = (tags = [], c) => {
+    const prefix = postType === 'info' ? 'info' : 'product';
+    const temp = [];
+    for (let i = 0, len = tags.length; i < len; i += 1) {
+      const tag = tags[i];
+      if (tag)
+        temp.push((<Tag key={`${tag.id}-${i}`}><Link
+          to={`/${prefix}/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+    }
+    return temp;
+  };
+
+  const search = (v) => {
+    setParam({...param, ...v});
+  };
+
+  const rendItem = (term, tId) => term && (
+      term.map(t => {
+        const checked = {color: 'blue', border: 0};
+        return <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{t.title}</Button>;
+      })
+  );
+  const rendProv = (p) => p && (
+    p.map(t => {
+      return <Option key={t.id} value={t.id}>{t.name}</Option>;
+    })
+  );
+  const rendCity = (c, cId) => c && (
+    c.map(t => {
+      const checked = {color: 'blue', border: 0};
+      return <Button key={t.id} value={t.id} style={cId === t.id ? checked : {border: 0}}>{t.name}</Button>;
+    })
+  );
+  const rendPrice = (c, cId) => c && (
+    c.map(t => {
+      const checked = {color: 'blue', border: 0};
+      return <Button key={t.value} value={t.value} style={cId === t.value ? checked : {border: 0}}>{t.label}</Button>;
+    })
+  );
+  const formLayout = {
+    span: 24,
+  };
+  return (
+      <ProList
+        headerTitle={title}
+        actionRef={actionRef}
+        rowKey="id"
+        className={styles.articleList}
+        form={formLayout}
+        itemLayout="vertical"
+        search={{
+          optionRender: false,
+          collapsed: false
+        }}
+        params={param}
+        request={async (params, sorter, filter) => {
+          const res = await queryBookList({
+            postType,
+            contentType,
+            path,
+            ...params,
+            filter,
+            sorter: {...sorter, "updateTime":"descend"},
+          });
+          return Promise.resolve({
+            total: res.data.total || 0,
+            data: res.data.rows || [],
+            success: true,
+          });
+        }}
+        pagination={{pageSize: 20,}}
+        metas={{
+          title: {
+            dataIndex: 'postTitle',
+            title: '标题',
+            search: false,
+            render: (dom, entity) => {
+              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener noreferrer">{dom}</Link>;
+            }
+          },
+          description: {
+            search: false,
+            render: (dom, item) => (
+              <>
+                {item.tags && enumTags(item.tags, item.contentType)}
+              </>
+            ),
+          },
+          extra: {
+            search: false,
+            render: (dom, item) => (
+              <Link to={`/info-${item.id}.html`} rel="nofollow noreferrer" target="_blank"><img width={160} alt="cover" src={item.cover} /></Link>
+            ),
+          },
+          content: {
+            search: false,
+            render: (dom, item) => {
+              return <>
+                <div>
+                  <Space split={<Divider type="vertical" />}>
+                    <span>{item.city?? '火星'}</span>
+                    <span>{moment(item.updateTime).fromNow()}</span>
+                    <span style={{color: 'red'}}>{`￥${item.ornPrice?? '面议'}元`}</span>
+                  </Space>
+                </div>
+              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>` :
+                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>`}} />
+              </>;
+            },
+          },
+          termTypeId: { // 用list平铺展示当前分类下的所有子分类
+            title: '分类',
+            dataIndex: 'termTypeId',
+            renderFormItem: (_, fieldConfig) => {
+              if (fieldConfig.type === 'form') {
+                return null;
+              }
+              return <Group
+                className={styles.radioButton}
+                onChange={(v) => search({termTypeId: v.target.value})}
+              >
+                {rendItem(categories, param.termTypeId)}
+              </Group>;
+            }
+          },
+          city: {
+            title: '区域',
+            renderFormItem: () => {
+              return <>
+                <Select showSearch style={{width: '120px'}} defaultValue=""
+                        onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data);}}}>
+                  <Option key="-1" value="">-选择省分-</Option>
+                  {rendProv(prov)}</Select>
+                <Group
+                  className={styles.radioButton}
+                  onChange={(v) => search({city: v.target.value})}
+                >
+                  {rendCity(city, param.city)}
+                </Group></>;
+            }
+          },
+          price: {
+            title: '价位',
+            renderFormItem: () => {
+              return <>
+                <Group
+                  className={styles.radioButton}
+                  onChange={(v) => search({price: v.target.value})}
+                >
+                  {rendPrice(price, param.price)}
+                </Group>
+              </>;
+            }
+          },
+        }}
+      />
+  );
+};
+
+export default Chapters;

@@ -3,9 +3,40 @@ import {Menu, message, Popconfirm, Popover} from 'antd';
 import {connect, Link} from "umi";
 import styles from "@/pages/book/style.less";
 import {QuestionCircleOutlined, SettingOutlined} from "@ant-design/icons";
-import {deleteInfo} from "@/pages/book/create/service";
+import {
+  deleteInfo,
+  preUpdate,updateInfo
+} from "@/pages/book/create/service";
+import EditChapterForm from "@/pages/book/components/EditChapterForm";
 
 const {Item} = Menu;
+
+const updateChapter = async (contInfo) => {
+  const hide = message.loading('正在配置');
+
+  try {
+    const res = await updateInfo({
+      id: contInfo.id,
+      postName: contInfo.postName,
+      postExcerpt: contInfo.postExcerpt,
+      privacyLevel: contInfo.privacyLevel,
+      cover: contInfo.cover,
+      tagIds: contInfo.tagIds,
+      termTypeIds: contInfo.termTypeIds,
+    });
+    if (res?.data !== 'ok') {
+      message.error(res?.data.error?? '信息保存异常').then();
+      return false;
+    }
+    hide();
+    message.success('配置成功');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('配置失败请重试！');
+    return false;
+  }
+};
 
 const removeOne = async (id) => {
   if (!id) return true;
@@ -32,10 +63,14 @@ const Chapter = (props) => {
     currentChapter,
     mode,
     queryBook,
+    categories,
+    tagData,
   } = props;
 
   const {id: bookId, chapter} = currentBook;
   const [visible, setVisible] = useState(false);
+  const [contInfo, setContInfo] = useState({});
+  const [updateModalVisible, handleUpdateModalVisible] = useState(false);
 
   const clickListen = () => setVisible(false);
   const keyupListen = (e) => {if (e.key === 'Escape') setVisible(false);};
@@ -52,11 +87,24 @@ const Chapter = (props) => {
   const rendItem = (curCont) => (
     <ul style={{padding: '0'}}>
       <li>
+        <a onClick={async () => {
+          const res = await preUpdate({id: curCont.id});
+          if (res?.data) {
+            const {contentExt, ...otherValues} = res.data;
+            const realValues = {...otherValues, ...contentExt};
+            setContInfo(realValues);
+          }
+
+          handleUpdateModalVisible(true);
+          setVisible(false);
+        }}>配置内容</a>
+      </li>
+      <li>
         <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
               onConfirm={async () => {
                 const res = await removeOne(curCont.id);
                 if (res) {
-                  dispatch({
+                  dispatch({ // 转发可以跳过effects，直接请求reducer
                     type: 'bookSpace/delCurChapter',
                     payload: {data: curCont},
                   });
@@ -96,24 +144,48 @@ const Chapter = (props) => {
   };
 
   return (
+    <>
     <Menu key="chapter" mode={mode}
           selectedKeys={currentChapter.id}
           defaultSelectedKeys={[chapter?.length ? chapter[0].id : '']}
           onClick={(key) => {
             if (currentChapter.id !== key.key)
             queryBook(dispatch, {
-              path: '/space/book/:bookId/chapter/:chapterId',
-              params: {...props.match.params, bookId, chapterId: key.key}
+              path: '/space/book/:bookId/chapter/:chapterId', // 初始化时path为父页面URL，与此路由不同，必须写死
+              params: {...props.match.params, bookId, chapterId: key.key} // 路由参数匹配不到
             });
           }}
     >
       {getMenuChapter(chapter, currentChapter)}
     </Menu>
+    {contInfo && Object.keys(contInfo).length ? (
+      <EditChapterForm
+        onSubmit={async (value) => {
+          const success = await updateChapter(value);
+
+          if (success) {
+            handleUpdateModalVisible(false);
+            setContInfo({});
+          }
+        }}
+        onCancel={() => {
+          handleUpdateModalVisible(false);
+          setContInfo({});
+        }}
+        updateModalVisible={updateModalVisible}
+        values={contInfo}
+        categories={categories}
+        tagData={tagData}
+      />
+    ) : null}
+  </>
   );
 };
 
 export default connect(({bookSpace, loading}) => ({
   currentBook: bookSpace.currentBook,
   currentChapter: bookSpace.currentChapter,
+  categories: bookSpace.categories,
+  tagData: bookSpace.tagData,
   loading: loading.models.bookSpace,
 }))(Chapter);

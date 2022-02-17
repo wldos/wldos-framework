@@ -217,6 +217,7 @@ const RoleList = () => {
       title: '描述',
       dataIndex: 'roleDesc',
       valueType: 'textarea',
+      width: '17%'
     },
     {
       title: '角色类型',
@@ -245,7 +246,6 @@ const RoleList = () => {
     {
       title: '展示顺序',
       dataIndex: 'displayOrder',
-      hideInTable: true,
       hideInSearch: true,
       sorter: true,
     },
@@ -278,13 +278,13 @@ const RoleList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {

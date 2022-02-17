@@ -210,6 +210,7 @@ const ComList = () => {
       title: '描述',
       dataIndex: 'comDesc',
       valueType: 'textarea',
+      width: '20%'
     },
     {
       title: '父公司',
@@ -221,7 +222,6 @@ const ComList = () => {
     {
       title: '展示顺序',
       dataIndex: 'displayOrder',
-      hideInTable: true,
       hideInSearch: true,
       sorter: true,
     },
@@ -254,13 +254,13 @@ const ComList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {

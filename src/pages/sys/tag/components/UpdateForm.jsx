@@ -21,7 +21,6 @@ const UpdateForm = (props) => {
     updateModalVisible,
     values,
     contents,
-    categorys
   } = props;
 
   const handleNext = async () => {

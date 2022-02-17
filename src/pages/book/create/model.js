@@ -1,5 +1,6 @@
-import {addInfo, queryDomainCategory} from './service';
+import {addInfo} from './service';
 import {message} from "antd";
+import {queryFlatCategory} from "@/pages/sys/category/service";
 
 const Model = {
   namespace: 'bookInfo',
@@ -34,7 +35,7 @@ const Model = {
     },
 
     *fetchCategory(_, { call, put }) {
-      const res = yield call(queryDomainCategory);
+      const res = yield call(queryFlatCategory);
       yield put({
         type: 'saveCategory',
         payload: res?.data || []

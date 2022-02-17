@@ -144,7 +144,8 @@ const Archives = (props) => {
       </Col>
       <Col lg={18} md={24}>
         <Card className={styles.tabsCard} bordered={true} >
-          {data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>}
+          {data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
+                                  loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>}
         </Card>
       </Col>
     </Row>

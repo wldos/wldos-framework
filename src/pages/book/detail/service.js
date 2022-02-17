@@ -6,6 +6,9 @@ const { prefix } = config;
 export async function queryProduct(params) {
   return request(`${prefix}/product-${params.id}.html`);
 }
+export async function queryInfo(params) {
+  return request(`${prefix}/info-${params.id}.html`);
+}
 export async function queryComment(params) {
   return request(`${prefix}/cms/comment/${params.id}`);
 }

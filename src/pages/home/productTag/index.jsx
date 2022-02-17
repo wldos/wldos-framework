@@ -1,17 +1,18 @@
 import React from 'react';
-import Products from "@/pages/home/components/Product";
+import Info from "@/pages/home/components/Info";
 
 const ProductTag = (props) => {
   const {
-    match: {params: {contentType, slugTag}, url}
+    match: {params: {contentType, slugTag}}
   } = props;
 
   return (
     contentType &&
-    <Products
-      url={url}
+    <Info
+      url={`/info/${contentType}/tag/${slugTag}`}
       contentType={contentType}
       slugTerm={slugTag}
+      postType="book"
     />
   );
 };

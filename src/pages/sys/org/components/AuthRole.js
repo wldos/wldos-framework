@@ -46,9 +46,11 @@ const AuthRes = (props) => {
   return (
     <Modal
       width={640}
-      height={700}
       bodyStyle={{
         padding: '32px 40px 48px',
+        height: '500px',
+        overflowX: 'hidden',
+        overflowY: 'auto'
       }}
       destroyOnClose
       title="组织授权"

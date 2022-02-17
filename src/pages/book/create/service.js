@@ -9,9 +9,6 @@ export async function addInfo(params) {
     data: params,
   });
 }
-export async function queryDomainCategory() {
-  return request(`${prefix}/info/domain/tree`);
-}
 export async function fetchEnumMap() {
   return request(`${prefix}/info/enum/privacy`);
 }

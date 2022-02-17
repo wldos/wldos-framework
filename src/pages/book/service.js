@@ -20,7 +20,12 @@ export async function queryCurrentBook(params) {
 export async function queryCurrentChapter(params) {
     return request(`${prefix}/space/book/${params.bookId}/chapter/${params.chapterId}`);
 }
-
+export async function addBook(params) {
+  return request(`${prefix}/space/book/add`, {
+    method: 'POST',
+    data: params,
+  });
+}
 export async function addChapter(params) {
     return request(`${prefix}/space/book/newChapter`, {
         method: 'POST',
@@ -40,9 +45,4 @@ export async function uploadFile(params) {
     method: 'POST',
     data: params,
   });
-}
-
-// 单参数，也可以用?param=v&parma2=v2的方式，还可以用一个单独的{params}表示key为params的json
-export async function queryCity(province) {
-  return request(`/api/geographic/city/${province}`);
 }

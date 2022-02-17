@@ -1,4 +1,4 @@
-import {Button, Modal} from 'antd';
+import {Button, Modal, message} from 'antd';
 import React, {useRef, useState} from 'react';
 import {FooterToolbar} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -30,6 +30,7 @@ const AddResList = (props) => {
       title: '资源描述',
       dataIndex: 'remark',
       valueType: 'textarea',
+      width: '50%'
     },
     {
       title: '资源状态',
@@ -72,6 +73,8 @@ const AddResList = (props) => {
             sorter,
             filter
           });
+          if (!res?.data?.total)
+            message.warn('无资源可添加，请确认是否已定制应用');
           return Promise.resolve({
             total: res.data.total || 0,
             data: res.data.rows || [],

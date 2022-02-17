@@ -8,8 +8,7 @@ import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
-  getCategoryList,
-  getContentList,
+  getContentList, queryLayerCategory,
   queryPage,
   removeEntity,
   removeEntitys,
@@ -86,7 +85,6 @@ const handleRemove = async (selectedRows) => {
 };
 /**
  *  删除节点
- * @param selectedRows
  */
 const handleRemoveOne = async (fields) => {
   if (!fields) return true;
@@ -119,8 +117,7 @@ const CategoryList = () => {
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
-  const [categoryList, setCategoryList] = useState({});
-  const [categorys, setCategorys] = useState([]);
+  const [categoryList, setCategoryList] = useState([]);
   const [contentList, setConList] = useState({});
   const [contents, setContents] = useState([]);
 
@@ -142,22 +139,9 @@ const CategoryList = () => {
       setContents(temp);
     }
 
-    const resData = await getCategoryList();
-
-    const data = {'0': {text: '根目录'}};
-    const temp = [{label: '根目录', value: '0'}];
-
-    const arr = resData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.name,
-        value: item.id,
-      }
-      temp.push({label: item.name, value: item.id});
-    }
-    setCategoryList(data);
-    setCategorys(temp);
+    const resData = await queryLayerCategory();
+    if (resData?.data)
+      setCategoryList(resData.data);
   }, []);
   const columns = [
     {
@@ -206,13 +190,6 @@ const CategoryList = () => {
       },
     },
     {
-      title: '父级分类',
-      dataIndex: 'parentId',
-      hideInTable: true,
-      hideInForm: true,
-      valueEnum: categoryList,
-    },
-    {
       title: '分类描述',
       dataIndex: 'description',
       valueType: 'textarea',
@@ -225,6 +202,7 @@ const CategoryList = () => {
           },
         ],
       },
+      width: '20%'
     },
     {
       title: '操作',
@@ -238,13 +216,13 @@ const CategoryList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {
@@ -369,7 +347,7 @@ const CategoryList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           contents={contents}
-          categorys={categorys}
+          categoryList={categoryList}
         />
       ) : null}
 

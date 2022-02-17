@@ -1,12 +1,12 @@
 import {LikeOutlined, MessageFilled, StarTwoTone} from '@ant-design/icons';
-import {List, Tag} from 'antd';
+import {List, Pagination, Tag} from 'antd';
 import React from 'react';
 import {Link} from 'umi';
 import ChapterListContent from '../ChapterListContent';
 import styles from './index.less';
 import InfiniteScroll from "react-infinite-scroller";
 
-const Chapters = (props) => {
+const Chapters = (props) => { // isBook=product表示是作品列表，否则是章节列表，如果为空是独立文章作品列表
   const {list = [], loading, fetchMore, pageSize, total, cur, star, isBook} = props;
 
   const IconText = ({icon, text, params}) => (
@@ -53,7 +53,7 @@ const Chapters = (props) => {
               <List.Item.Meta
                 title={
                   <Link className={styles.listItemMetaTitle}
-                        to={`/archives-${item.id}.html`} rel="noreferrer">
+                        to={item.postType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`} rel="noreferrer">
                     {item.postTitle}
                   </Link>
                 }
@@ -83,14 +83,14 @@ const Chapters = (props) => {
                         </Link>
                       }
                   />
-                  {item && <ChapterListContent data={item} contentType={item.contentType}/>}
+                  {item && <ChapterListContent data={item} contentType={item.contentType} isBook={isBook}/>}
                     </>
                   )
                   : (
                     <Link className={styles.listItemMetaTitle}
                           to={`/archives-${item.id}.html`}
                           rel="noreferrer">
-                      {`${i + 1} ${item.postTitle}`}
+                      {`${total - i} ${item.postTitle}`}
                     </Link>
                   )
               }

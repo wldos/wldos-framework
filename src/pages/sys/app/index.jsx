@@ -183,6 +183,7 @@ const AppList = (props) => {
       title: '应用描述',
       dataIndex: 'appDesc',
       valueType: 'textarea',
+      width: '17%'
     },
     {
       title: '应用类型',

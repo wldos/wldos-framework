@@ -146,8 +146,8 @@ const ResourceList = () => {
 
     const resData = await getResList();
 
-    data = {'0': {text: '根资源'}};
-    temp = [{label: '根资源', value: '0'}];
+    data = {};
+    temp = [];
     arr = resData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -181,6 +181,12 @@ const ResourceList = () => {
       render: (dom, entity) => {
         return <a onClick={() => setRow(entity)}>{dom}</a>;
       },
+    },
+    {
+      title: '展示顺序',
+      dataIndex: 'displayOrder',
+      hideInSearch: true,
+      sorter: true,
     },
     {
       title: '资源编码',
@@ -290,13 +296,6 @@ const ResourceList = () => {
       valueEnum: resList,
     },
     {
-      title: '展示顺序',
-      dataIndex: 'displayOrder',
-      hideInTable: true,
-      hideInSearch: true,
-      sorter: true,
-    },
-    {
       title: '归属应用',
       dataIndex: 'appId',
       filters: true,
@@ -307,6 +306,7 @@ const ResourceList = () => {
       title: '资源描述',
       dataIndex: 'remark',
       valueType: 'textarea',
+      width: '16%'
     },
     {
       title: '资源状态',
@@ -337,13 +337,13 @@ const ResourceList = () => {
               setParentId(record.id);
             }}
           >
-            新增子级
+            子级
           </a>
           <Divider type="vertical"/>
           <a onClick={() => {
             handleModalVisible(true);
             setParentId(record.parentId);
-          }}>新增同级</a>
+          }}>同级</a>
           <Divider type="vertical"/>
           <a
             onClick={() => {
