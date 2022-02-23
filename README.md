@@ -65,8 +65,8 @@ ORM：spring-data-jdbc2.1.9，连接池采用boot自带hikari。
 ### 功能模块
 
 WLDOS是个软件家族，目前由开发框架、支撑平台和内容管理三大版块构成，组成两个项目模块：WLDOS云应用支撑平台和WLDOS内容管理系统，如下：
-![WLDOS支撑平台](https://gitee.com/wldos/wldos/raw/master/wldos.jpeg)
-![WLDOS内容付费](https://gitee.com/wldos/wldos/raw/master/KPayCMS.jpeg)
+![WLDOS支撑平台](https://gitee.com/wldos/wldos/raw/master/zone/dev/wldos.jpeg)
+![WLDOS内容付费](https://gitee.com/wldos/wldos/raw/master/zone/dev/KPayCMS.jpeg)
 
 ### 安装教程
 
