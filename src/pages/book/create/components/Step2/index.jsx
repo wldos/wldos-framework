@@ -105,7 +105,7 @@ export const picModal = (cropVisible, setCropVisible, cropRef, cropSrc, aspect, 
             src={cropSrc}
             style={{height: 500, width: '100%'}}
             preview=".preview"
-            viewMode={3} // 定义cropper的视图模式
+            viewMode={0} // 定义cropper的视图模式
             zoomable={true} // 是否允许放大图像
             guides={true} // 显示在裁剪框上方的虚线
             background={true} // 是否显示背景的马赛克
@@ -286,14 +286,14 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
           message: '最多1500个汉字'
         },
         {
-          min: 200,
+          min: 50,
           type: 'string',
-          message: '最少200个汉字'
+          message: '最少50个汉字'
         }
       ]}
     >
       <Input.TextArea
-        placeholder="请描述内容详情，不少于200字。"
+        placeholder="请描述内容详情，不少于50字。"
         rows={4}
       />
     </Form.Item>

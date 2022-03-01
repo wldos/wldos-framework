@@ -6,7 +6,7 @@ import RightContent from '@/components/GlobalHeader/RightContent';
 import WldosFooterDom from '@/layouts/foot';
 import styles from '@/wldos.less';
 import {
-  FormOutlined,
+  FormOutlined, HeartOutlined,
   HomeOutlined,
   SmileOutlined,
   TableOutlined,
@@ -21,6 +21,7 @@ const iconMap = {
   form: <FormOutlined/>,
   list: <UnorderedListOutlined/>,
   table: <TableOutlined/>,
+  heart: <HeartOutlined />,
 };
 
 const BasicLayout = (props) => {

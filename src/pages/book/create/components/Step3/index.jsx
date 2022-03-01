@@ -43,8 +43,7 @@ const Step3 = (props) => {
       <Button type="primary" onClick={onFinish}>
         再发一条
       </Button>
-      <Button><Link to="/space/book">录入内容</Link></Button>
-      <Button><Link to={`/product-${id}.html`} target="_blank">查看信息</Link></Button>
+      <Button><Link to={`/info-${id}.html`} target="_blank">查看信息</Link></Button>
     </>
   );
   return (

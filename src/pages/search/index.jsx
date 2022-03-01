@@ -4,7 +4,7 @@ import {PageContainer} from "@ant-design/pro-layout";
 import {Link} from "umi";
 import {search} from "@/pages/search/service";
 
-const getUrl = (postType, id) => {
+const getUrl = ({postType, id}) => {
   if (postType === 'info')
     return `/info-${id}.html`;
   if (postType === 'book')
@@ -72,13 +72,13 @@ const Search = (props) => {
           title: '标题',
           search: false,
           render: (dom, entity) => {
-            return <Link to={getUrl(entity.id)} target="_blank" rel="noopener noreferrer">{dom}</Link>;
+            return <Link to={getUrl(entity)} target="_blank" rel="noopener noreferrer">{dom}</Link>;
           }
         },
         wd: {
           title: '关键字',
           valueType: 'input',
-        }
+        },
       }}
       />
     </PageContainer>
