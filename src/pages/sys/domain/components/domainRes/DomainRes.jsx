@@ -13,6 +13,7 @@ import {
 import UpdateForm from './UpdateForm';
 import AddResList from "@/pages/sys/domain/components/domainRes/AddResList";
 import {queryLayerCategory} from "@/pages/sys/category/service";
+import {queryEnumTemplate} from "@/services/enum";
 
 /**
  * 更新节点
@@ -74,6 +75,8 @@ const DomResList = (props) => {
   const [apps, setApps] = useState([]);
   const [addModalVisible, handleAddModalVisible] = useState(false);
   const [categoryList, setCategoryList] = useState([]);
+  const [templates, setTemplates] = useState([]);
+  const [tempType, setTempType] = useState({});
 
   useEffect(async () => {
     const res = await getAppList();
@@ -113,6 +116,21 @@ const DomResList = (props) => {
     const resData = await queryLayerCategory();
     if (resData?.data)
       setCategoryList(resData.data);
+  }, []);
+
+  useEffect(async () => {
+    const resData = await queryEnumTemplate() || [];
+    if (resData?.data)
+      setTemplates(resData.data);
+
+    const data = {};
+    for (let i = 0, len = resData.length; i < len; i += 1) {
+      const item = resData[i];
+      data[item.value] = {
+        text: item.label,
+      }
+    }
+    setTempType(data);
   }, []);
 
   const columns = [
@@ -286,24 +304,7 @@ const DomResList = (props) => {
       hideInForm: true,
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'category': {
-          text: '类目',
-          status: 'category',
-        },
-        'product': {
-          text: '产品',
-          status: 'product',
-        },
-        'archives': {
-          text: '存档',
-          status: 'archives',
-        },
-        'static': {
-          text: '静态',
-          status: 'static',
-        },
-      },
+      valueEnum: tempType,
     },
     {
       title: '关联分类',
@@ -431,6 +432,7 @@ const DomResList = (props) => {
           values={stepFormValues}
           apps={apps}
           reses={reses}
+          templates={templates}
           categoryList={categoryList}
         />
       ) : null}

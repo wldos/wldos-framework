@@ -32,14 +32,15 @@ export async function updateEntity(params) {
     data: params,
   });
 }
-export async function getContentList() {
-  return request(`${prefix}/content/all`);
-}
 export async function queryLayerCategory() {
   return request(`${prefix}/category/treeSelect`);
 }
 export async function queryFlatCategory() {
   return request(`${prefix}/category/flatTree`);
+}
+// 仅供信息发布模块使用
+export async function queryInfoCategory() {
+  return request(`${prefix}/info/flatTree`);
 }
 export async function queryCategoryFromPid(params) {
   return request(`${prefix}/category/fromPid/${params.termTypeId}`);

@@ -19,6 +19,7 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
+    templates,
     categoryList
   } = props;
 
@@ -27,24 +28,6 @@ const UpdateForm = (props) => {
     const value = {...values, ...fieldsValue};
     handleUpdate(value);
   };
-
-  const modules = [
-    {
-      label: '类目',
-      value: 'category',
-    },
-    {
-      label: '作品',
-      value: 'product',
-    },
-    {
-      label: '存档',
-      value: 'archives',
-    },
-    {
-      label: '静态',
-      value: 'static',
-    },];
 
   const renderContent = () => {
     return (
@@ -58,7 +41,7 @@ const UpdateForm = (props) => {
               option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
             }
 
-            options={modules}
+            options={templates}
           >
           </Select>
         </FormItem>

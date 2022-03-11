@@ -40,7 +40,7 @@ const UserModel = {
         yield put({
           type: 'saveCurrentUser',
           payload: response.data,
-        });
+        }); // 登录成功，记录用户信息
       } else {
         yield put({
           type: 'saveCurrentUser',

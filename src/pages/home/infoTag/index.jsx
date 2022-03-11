@@ -11,7 +11,7 @@ const InfoTag = (props) => {
     <Info
       count={16}
       url={url}
-      pageName="product"
+      pageName="info"
       contentType={contentType}
       slugTerm={slugTag}
     />

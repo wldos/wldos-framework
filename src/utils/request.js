@@ -6,6 +6,10 @@ import {getDomain, getPageQuery} from "@/utils/utils";
 import {history} from "umi";
 import {stringify} from "querystring";
 
+/**
+ * request 网络请求工具
+ * 更详细的 api 文档: https://github.com/umijs/umi-request
+ */
 const guest = "guest";
 
 const codeMessage = {
@@ -26,13 +30,16 @@ const codeMessage = {
   504: '网关超时。',
 };
 
+/**
+ * 异常处理程序
+ */
 const errorHandler = (error) => {
   const {response} = error;
 
   if (response && response.status) {
     const {status} = response;
     if (response.status === 401) {
-
+      // 刷新token失败则重新登录
       clearAuthority();
       const {redirect} = getPageQuery();
       if (typeof window !== 'undefined' && window.location.pathname !== '/user/login' && !redirect) {
@@ -50,7 +57,7 @@ const errorHandler = (error) => {
       });
     } else {
       const errorText = codeMessage[response.status] || response.statusText;
-      const { message} = response;
+      const { /* url, */ message} = response;
       notification.error({
         message: `请求异常${status}: ${message} `,
         description: errorText,
@@ -65,7 +72,11 @@ const errorHandler = (error) => {
   return response;
 };
 
+/**
+ * 配置request请求时的默认参数
+ */
 const req = extend({errorHandler});
+// 拦截请求后响应
 req.interceptors.response.use((res, ) => {
   if (res.headers.get("token") && res.headers.get("refresh")) {
     setAuthority(
@@ -91,11 +102,13 @@ const request = (url, params) => {
   };
   if (method === 'GET') {
     Object.assign(options,
-      params,
+      // method为get，umi-request默认为get
+      params, // get方法数据域schema为params，表示请求参数，完整写法是：params: {key: value,...}
     );
   } else {
     Object.assign(options, {
-      data: params.data,
+      // method可以为：POST、PATCH、PUT、DELETE
+      data: params.data, // post方法数据域schema为data，表示要提交的数据，完整写法是：data: {key: value,...}
     });
   }
 

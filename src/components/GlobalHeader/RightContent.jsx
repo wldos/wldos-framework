@@ -12,7 +12,9 @@ const GlobalHeaderRight = (props) => {
     const {theme, layout, currentUser = {
         avatar: '',
         nickname: '',
-    },} = props;
+    }, route} = props;
+    const {module} = route && route['/'] || '';
+
     let className = styles.right;
 
     if (theme === 'dark' &&  layout === 'top') {
@@ -71,23 +73,25 @@ const GlobalHeaderRight = (props) => {
                 </a>
             </Tooltip> */}
             {
-                currentUser && currentUser.nickname ? (<NoticeIconView/>) : ('')
+                currentUser?.nickname ? (<NoticeIconView/>) : ('')
             }
             <Avatar menu/>
             <SelectLang className={styles.action} />
-            <span className={styles.action}>
+          {module === 'category' && <span className={styles.action}>
                 <Button
                     type="primary"
                     shape="round"
                     size="small"
                     href="/info/post/create"
                 >发布信息</Button>
-            </span>
+            </span>}
         </div>
     )
 }
 
-export default connect(({ settings }) => ({
+export default connect(({ user, settings }) => ({
+  currentUser: user.currentUser,
+  route: user.route,
 theme: settings.navTheme,
 layout: settings.layout,
 }))(GlobalHeaderRight);

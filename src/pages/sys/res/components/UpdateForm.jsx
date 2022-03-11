@@ -1,5 +1,5 @@
-import React from 'react';
-import {Button, Form, Input, Modal, Select} from 'antd';
+import React, {useState} from 'react';
+import {Button, Form, Input, Modal, Select, TreeSelect} from 'antd';
 
 const FormItem = Form.Item;
 const {TextArea} = Input;
@@ -22,8 +22,23 @@ const UpdateForm = (props) => {
     updateModalVisible,
     values,
     apps,
-    reses
+    menus,
+    resTypeOptions
   } = props;
+
+  const [termValue, setTermValue] = useState(undefined);
+
+  const typeProps = {
+    showSearch: true,
+    treeData: menus?? [],
+    value: termValue,
+    onChange: setTermValue,
+    treeDefaultExpandAll: true,
+    treeLine: true,
+    placeholder: '请选择',
+    treeNodeFilterProp: 'title',
+    dropdownStyle: { maxHeight: 400, overflow: 'auto'},
+  };
 
   const handleNext = async () => {
     const fieldsValue = await form.validateFields();
@@ -79,17 +94,24 @@ const UpdateForm = (props) => {
         >
           <Input placeholder="请输入icon front中的名称"/>
         </FormItem>
-        <FormItem name="resourceType" label="资源类型">
+        <FormItem name="resourceType" label="资源类型"
+          rules={[
+          {
+            required: true,
+            message: '请设置资源类型'
+          },
+        ]}
+        >
           <Select
             style={{
               width: '100%',
             }}
+            filterOption={(input, option) =>
+              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
+
+            options={resTypeOptions}
           >
-            <Option value="menu">菜单</Option>
-            <Option value="button">操作</Option>
-            <Option value="admin_menu">管理菜单</Option>
-            <Option value="webServ">服务</Option>
-            <Option value="_static">静态</Option>
           </Select>
         </FormItem>
         <FormItem name="requestMethod" label="请求方法">
@@ -116,18 +138,15 @@ const UpdateForm = (props) => {
             <Option value="_top">top</Option>
           </Select>
         </FormItem>
-        <FormItem name="parentId" label="上级资源">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={reses}
+        <FormItem name="parentId" label="上级菜单"
+          rules={[
+            {
+              required: false,
+              message: '请设置上级菜单'
+            },
+          ]}
           >
-          </Select>
+          <TreeSelect {...typeProps} />
         </FormItem>
         <FormItem
           name="displayOrder"
@@ -186,7 +205,7 @@ const UpdateForm = (props) => {
   const renderFooter = () =>
     (
       <>
-        <Button onClick={() => handleUpdateModalVisible(false, values)}>取消</Button>
+        <Button onClick={() => handleUpdateModalVisible()}>取消</Button>
         <Button type="primary" onClick={() => handleNext()}>提交</Button>
       </>
     );

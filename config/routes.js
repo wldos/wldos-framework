@@ -16,10 +16,14 @@ const routes = [
             redirect: '/user/login',
           },
           {
+            //   name: 'register-result',
+            //   icon: 'smile',
             path: '/user/register-result',
             component: './user/register-result',
           },
           {
+            //   name: 'register',
+            //   icon: 'smile',
             path: '/user/register',
             component: './user/register',
           },
@@ -28,9 +32,10 @@ const routes = [
           },
         ],
       },
-      {
+      { // 工作台，必须登录
         path: '/space',
         component: '../layouts/SecurityLayout',
+        // Routes: ['src/pages/Authorized'],
         routes: [
           {
             path: '/space/book',
@@ -84,6 +89,10 @@ const routes = [
               {
                 path: '/admin/res/res',
                 component: './sys/res',
+              },
+              {
+                path: '/admin/res/front',
+                component: './sys/res/FrontMenu',
               },
             ]
           },
@@ -239,7 +248,7 @@ const routes = [
             path: '/product/:contentType',
             component: './home/index',
           },
-          {
+          { // 因模糊匹配路由涉及前后两端的路由处理，过于复杂，故采用大类+小类的模式确定分类路由，以下以contentType为大类，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
             path: '/product/:contentType/category/:slugCategory',
             component: './home/productCategory',
           },
@@ -312,6 +321,8 @@ const routes = [
             component: './book/page',
           },
           {
+            //name: 'account',
+            //icon: 'user',
             path: '/account',
             routes: [
               {
@@ -319,10 +330,14 @@ const routes = [
                 redirect: '/account/center',
               },
               {
+                //name: 'center',
+                //icon: 'smile',
                 path: '/account/center',
                 component: './account/center',
               },
               {
+                //name: 'settings',
+                //icon: 'smile',
                 path: '/account/settings',
                 component: './account/settings',
               },

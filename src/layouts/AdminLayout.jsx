@@ -28,7 +28,7 @@ const AdminLayout = (props) => {
     location = {
       pathname: '/',
     },
-    menuData,
+    menuData, // 从后端取菜单数据,路由仍然配置在config中。
     settings,
     loading,
   } = props;
@@ -36,6 +36,9 @@ const AdminLayout = (props) => {
   const [site, setSite] = useState({title: '', keywords: '', description: '', logo: '',});
   const [collapsed, setCollapsed] = useState(false);
 
+  /**
+   * 因为权限已经在后端过滤，返回的都是有权限菜单，不必检查权限。
+   */
   const menuHandle = (menus) =>
     menus.map((item) => ({
         ...item,
@@ -45,7 +48,7 @@ const AdminLayout = (props) => {
 
 
   const menuDataRef = useRef([]);
-
+  // 用户刚打开网站，应该是游客，触发请求，后台判断header中的token
   useEffect(() => {
     if (dispatch) {
       dispatch({
@@ -57,7 +60,7 @@ const AdminLayout = (props) => {
     }
   }, []);
 
-  useEffect(async () => {
+  useEffect(async () => { // 获取域信息
     const res =  await querySiteSeo();
 
     if (res && res.data) {
@@ -79,14 +82,14 @@ const AdminLayout = (props) => {
         logo={site.logo}
         title={site.title || ''}
         formatMessage={formatMessage}
-        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)}menuData
+        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)} // menuData 的 render 方法，用来自定义 menuData
         {...settings}
         menu={{loading, locale: false, defaultOpenAll: true, ignoreFlatMenu: true}}
         collapsed={collapsed}
         onCollapse={handleMenuCollapse}
         onMenuHeaderClick={() => history.push('/')}
         menuItemRender={(menuItemProps, defaultDom) => {
-          if (
+          if ( // 自定义菜单项的 渲染 方法
             menuItemProps.isUrl ||
             !menuItemProps.path ||
             location.pathname === menuItemProps.path
@@ -97,7 +100,7 @@ const AdminLayout = (props) => {
           return <Link to={menuItemProps.path}>{defaultDom}</Link>;
         }}
         breadcrumbRender={(routers = []) => [
-          {
+          { // 自定义面包屑的数据
             path: '/',
             breadcrumbName: formatMessage({
               id: 'menu.home',
@@ -118,10 +121,10 @@ const AdminLayout = (props) => {
           if (!site.logo) { return ''; }
           return lgo;
         }}
-
+        // pageTitleRender={(props) => { console.log('pageTitleRender>>>', props); return 'wldos'; }}
         footerRender={() => wldosFooterDom}
         rightContentRender={() => <RightContent/>}
-        postMenuData={(menu) => {
+        postMenuData={(menu) => { // 在显示前对菜单数据进行查看，修改不会触发重新渲染
           menuDataRef.current = menu || [];
           return menu || [];
         }}

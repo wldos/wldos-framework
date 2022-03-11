@@ -19,7 +19,7 @@ const Index = (props) => {
   const moduleMap = {
     'product': <Product {...state} />, // 产品门户
     'category': <Category {...state} />,  // 分类门户
-    'archives': <Archives {...{...state, contentType: content?? 'article'}} count={16} pageName="product" />, // 内容门户
+    'archives': <Archives {...state} count={16} pageName="product" />, // 内容门户
   };
 
   const body = module && moduleMap[module];

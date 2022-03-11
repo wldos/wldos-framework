@@ -20,7 +20,7 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
-    contents,
+    contentList,
     categoryList
   } = props;
 
@@ -76,7 +76,7 @@ const UpdateForm = (props) => {
               option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
             }
 
-            options={contents}
+            options={contentList}
           >
           </Select>
         </FormItem>

@@ -64,6 +64,7 @@ const Model = {
     * logout({payload}, {call, put}) {
       const res = yield call(service.logout, payload);
 
+      // 清除本地缓存
       yield call(clearAuthority);
 
       yield put({
@@ -73,13 +74,13 @@ const Model = {
 
       const {isManageSide = false} = payload;
 
-      if (!isManageSide) {
+      if (!isManageSide) { // 前端注销回主页
         if (window.location.pathname !== getHome()) {
           history.replace({
             pathname: getHome(),
           });
         }
-      } else {
+      } else { // 后端注销回登录页
         const {redirect} = getPageQuery();
 
         if (window.location.pathname !== '/user/login' && !redirect) {

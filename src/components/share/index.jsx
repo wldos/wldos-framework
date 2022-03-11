@@ -12,16 +12,19 @@ const Share = (props) => {
   const [visible, setVisible] = useState(false);
 
   const shareTo = (stype) => {
-
+    // qq空间接口的传参
     if(stype === 'qzone'){
       window.open(`https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=${document.location.href}?sharesource=qzone&title=${title}&pics=${src}&summary=${document.querySelector('meta[name="description"]').getAttribute('content')}`);
     } else
+    // 新浪微博接口的传参
     if(stype=== 'sina'){
       window.open(`http://service.weibo.com/share/share.php?url=${document.location.href}?sharesource=weibo&title=${title}&pic=${src}&appkey=2706825840`);
     } else
+    // qq好友接口的传参
     if(stype === 'qq'){
       window.open(`http://connect.qq.com/widget/shareqq/index.html?url=${document.location.href}?sharesource=qzone&title=${title}&pics=${src}&summary=${document.querySelector('meta[name="description"]').getAttribute('content')}&desc=wldos是一个SaaS开发平台`);
     } else
+    // 生成二维码给微信扫描分享，php生成，也可以用jquery.qrcode.js插件实现二维码生成
     if(stype === 'wechat'){
       setVisible(true);
     }

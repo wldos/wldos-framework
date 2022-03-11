@@ -4,9 +4,9 @@ import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import {queryPage} from './service';
 import {Link} from "umi";
-import {getContentList} from "@/pages/sys/category/service";
 import {publishEntity, offlineEntity, removeEntity, removeEntities} from "@/pages/sys/article/service";
 import {QuestionCircleOutlined} from "@ant-design/icons";
+import {fetchEnumContType} from "@/services/content";
 
 /**
  *  批量删除
@@ -95,16 +95,11 @@ const BookList = () => {
   const [contTypes, setContTypes] = useState({});
 
   useEffect(async () => {
-    const res = await getContentList();
-    const resData = res?.data?? [];
-    const data = {};
-    for (let i = 0, len = resData.length; i < len; i += 1) {
-      const {contentName, contentCode} = resData[i];
-      data[contentCode] = {
-        text: contentName,
+    const res = await fetchEnumContType();
+
+    if (res?.data) {
+      setContTypes(res.data);
       }
-    }
-    setContTypes(data);
   }, []);
 
   const enumTerms = (tags = [], contentType = '') => {

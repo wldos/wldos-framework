@@ -26,6 +26,12 @@ export async function addEntity(params) {
     data: params,
   });
 }
+export async function addSimpleEntity(params) {
+  return request(`${prefix}/admin/sys/res/addSimple`, {
+    method: 'POST',
+    data: params,
+  });
+}
 export async function updateEntity(params) {
   return request(`${prefix}/admin/sys/res/update`, {
     method: 'POST',
@@ -37,6 +43,9 @@ export async function getAppList() {
 }
 export async function getResList() {
   return request(`${prefix}/admin/sys/res/all`);
+}
+export async function getMenuTree() {
+  return request(`${prefix}/admin/sys/res/treeSelect`);
 }
 export async function removeDomainRes(params) {
   return request(`${prefix}/admin/sys/domain/resDel`, {

@@ -1,0 +1,11 @@
+import request from '@/utils/request';
+import config from '@/utils/config';
+
+const { prefix } = config;
+
+export async function queryEnumTemplate() {
+  return request(`${prefix}/enum/select/template`);
+}
+export async function queryEnumResource() {
+  return request(`${prefix}/enum/select/resource`);
+}

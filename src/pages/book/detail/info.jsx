@@ -67,7 +67,7 @@ const Product = (props) => {
     const { termTypeIds, contentType } = temp || {};
 
     res = await queryListSideCar({
-      pageName: 'product',
+      pageName: 'info',
       contentType
     });
 
@@ -76,7 +76,7 @@ const Product = (props) => {
     }
 
     res = await queryListSideCar({
-      pageName: 'productRight',
+      pageName: 'infoRight',
       contentType
     });
 
@@ -87,7 +87,7 @@ const Product = (props) => {
     res = await queryBookList({
       pageSize: 8,
       current: 1,
-      postType: 'book',
+      postType: 'info',
       contentType, // 在一个大类内相关
       sorter: {"createTime":"descend"},
       filter: termTypeIds ? {termTypeId: termTypeIds} : {},
@@ -182,7 +182,7 @@ const Product = (props) => {
       dataSource={list}
       renderItem={({cover, id, members, postTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/product-${id}.html`} >
+          <Link to={`/info-${id}.html`} >
             <Card className={styles.card} hoverable
                   cover={<img alt={postTitle} src={cover}/>}>
               <Card.Meta
@@ -220,7 +220,7 @@ const Product = (props) => {
       dataSource={listRight}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} >
+          <Link to={`/info-${item.id}.html`} >
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.postTitle} src={item.cover}/>}>
               <Card.Meta title={item.postTitle}/>
@@ -240,7 +240,7 @@ const Product = (props) => {
       dataSource={listRel}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} >
+          <Link to={`/info-${item.id}.html`} >
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.postTitle} src={item.cover}/>}>
               <Card.Meta title={item.postTitle}/>

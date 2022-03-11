@@ -8,13 +8,14 @@ import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
   addEntity,
-  getAppList,
+  getAppList, getMenuTree,
   getResList,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
+import {queryEnumResource} from "@/services/enum";
 
 /**
  * 添加节点
@@ -123,15 +124,17 @@ const ResourceList = () => {
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
   const [resList, setResList] = useState({});
-  const [reses, setReses] = useState([]);
+  const [menus, setMenus] = useState([]);
   const [appList, setAppList] = useState({});
   const [apps, setApps] = useState([]);
+  const [resTypes, setResTypes] = useState({});
+  const [resTypeOptions, setResTypeOptions] = useState([]);
 
   useEffect(async () => {
     const res = await getAppList();
 
     let data = {};
-    let temp = [];
+    const temp = [];
     let arr = res?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -147,7 +150,6 @@ const ResourceList = () => {
     const resData = await getResList();
 
     data = {};
-    temp = [];
     arr = resData?.data?? [];
     for (let i = 0, len = arr.length; i < len; i += 1) {
       const item = arr[i];
@@ -155,10 +157,25 @@ const ResourceList = () => {
         text: item.resourceName,
         value: item.id,
       }
-      temp.push({label: item.resourceName, value: item.id});
     }
     setResList(data);
-    setReses(temp);
+
+    data = {};
+    const arrRes = await queryEnumResource();
+    arr = arrRes?.data?? [];
+    for (let i = 0, len = arr.length; i < len; i += 1) {
+      const item = arr[i];
+      data[item.value] = {
+        text: item.label,
+        value: item.value,
+      };
+    }
+    setResTypes(data);
+    setResTypeOptions(arr);
+
+    const menuRes = await getMenuTree();
+    if (menuRes?.data)
+      setMenus(menuRes.data);
   }, []);
   const columns = [
     {
@@ -186,6 +203,7 @@ const ResourceList = () => {
       title: '展示顺序',
       dataIndex: 'displayOrder',
       hideInSearch: true,
+      hideInForm: true,
       sorter: true,
     },
     {
@@ -232,23 +250,7 @@ const ResourceList = () => {
       dataIndex: 'resourceType',
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'menu': {
-          text: '菜单',
-        },
-        'button': {
-          text: '操作',
-        },
-        'admin_menu': {
-          text: '管理菜单',
-        },
-        'webServ': {
-          text: '服务',
-        },
-        '_static': {
-          text: '静态',
-        },
-      },
+      valueEnum: resTypes,
     },
     {
       title: '请求方法',
@@ -427,11 +429,9 @@ const ResourceList = () => {
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
-      <CreateForm onCancel={() => handleModalVisible(false)}
-                  modalVisible={createModalVisible}>
-        <ProTable
+      {createModalVisible && <CreateForm
           onSubmit={async (value) => {
-            const success = await handleAdd({...value, parentId});
+          const success = await handleAdd(value);
 
             if (success) {
               handleModalVisible(false);
@@ -442,11 +442,16 @@ const ResourceList = () => {
               }
             }
           }}
-          rowKey="id"
-          type="form"
-          columns={columns}
-        />
-      </CreateForm>
+        onCancel={() => {
+          handleModalVisible(false);
+          setParentId('0');
+        }}
+        modalVisible={createModalVisible}
+        apps={apps}
+        menus={menus}
+        resTypeOptions={resTypeOptions}
+        parentId={parentId}
+      />}
       {stepFormValues && Object.keys(stepFormValues).length ? (
         <UpdateForm
           onSubmit={async (value) => {
@@ -468,7 +473,8 @@ const ResourceList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           apps={apps}
-          reses={reses}
+          menus={menus}
+          resTypeOptions={resTypeOptions}
         />
       ) : null}
 

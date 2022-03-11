@@ -36,7 +36,7 @@ const NoticeList = ({
         renderItem={(item, i) => {
           const itemCls = classNames(styles.item, {
             [styles.read]: item.read,
-          });
+          }); // eslint-disable-next-line no-nested-ternary
 
           // eslint-disable-next-line no-nested-ternary
           const leftIcon = item.avatar ? (

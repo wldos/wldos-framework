@@ -9,11 +9,22 @@ import * as CryptoJS from "crypto-js/crypto-js";
 const reg = /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
 export const isUrl = (path) => reg.test(path);
 
+/* 判断请求者是否网络爬虫 */
+export const isBot = () =>
+  (window.navigator.userAgent.match(/(googlebot|bingbot|yandex|baiduspider|sogou.*|soso.*|360.*|youdaobot|msnbot|yahoo.*|twitterbot|facebookexternalhit|rogerbot|linkedinbot|embedly|quora|showyoubot|outbrain|pinterest|slackbot|vkShare|W3C_Validator)/i));
+
+
 export const getPageQuery = () => parse(window.location.href.split('?')[1]);
-export const getHome = () => {
+export const getHome = () => { // 退出返回首页
     return '/';
 };
 
+/**
+ * 判断是否首页
+ *
+ * @param pathname 当前url路径
+ * @returns {boolean} 是否首页
+ */
 export const isHome = (pathname) => {
   return pathname === getHome();
 };
@@ -36,7 +47,7 @@ export function isServer() {
   return typeof window === 'undefined';
 }
 
-export const redirectReq = (path) => {
+export const redirectReq = (path) => { // 请求后重定向回来
     const {redirect} = getPageQuery();
 
     if (!isServer() && window.location.pathname !== path && !redirect) {
@@ -53,9 +64,18 @@ export function getDomain() {
   if (!isServer()) {
     return window.location.hostname;
   }
-  return '';
+  return ''; // 仅对于web端，对于app请用app_key实现
 }
 
+/**
+ * 字符串截取 包含对中文处理,str需截取字符串,start开始截取位置,n截取长度
+ *
+ * @param str
+ * @param start
+ * @param n
+ * @returns {string|*}
+ * @constructor
+ */
 export function subStr(str, start, n) {
   if (!str) {
     return '';
@@ -65,8 +85,8 @@ export function subStr(str, start, n) {
   }
   let len = 0;
   let tmpStr = '';
-  for (let i = start; i < str.length; i += 1) {
-    if (/[\u4e00-\u9fa5]/.test(str[i])) {
+  for (let i = start; i < str.length; i += 1) { // 遍历字符串
+    if (/[\u4e00-\u9fa5]/.test(str[i])) { // 中文 长度为两字节
       len += 2;
     } else {
       len += 1;
@@ -80,6 +100,13 @@ export function subStr(str, start, n) {
   return tmpStr;
 }
 
+/**
+ * 生成自定义面包屑
+ *
+ * @param crumbs 面包屑数据，数据格式必须为: [{path: '', breadcrumbName: ''},]
+ * @param tailName 正文面包屑名称（面包屑结尾pattern）
+ * @returns {[]} 面包屑
+ */
 export function genCrumbs(crumbs = [], tailName='') {
   const bcs = [];
   const page = tailName && {path: '#', breadcrumbName: tailName,};
@@ -90,10 +117,18 @@ export function genCrumbs(crumbs = [], tailName='') {
   return bcs;
 }
 
+/**
+ * 创建tdk和面包屑数据
+ *
+ * @param data 数据
+ * @param tailName 末尾面包屑名称
+ * @param titlePrefix 标题前缀
+ * @param dispatch 转发
+ */
 export function genTdkCrumbs(data = {seoCrumbs: {title: '', keywords: '', description: '', crumbs: []}}, dispatch, tailName = '', titlePrefix = '') {
   const { seoCrumbs: {title = '', keywords = '', description = '', crumbs = []} } = data;
   const bcs = genCrumbs(crumbs, tailName);
-  if (dispatch) {
+  if (dispatch) { // 创建seo tdk信息
     dispatch({
       type: 'user/saveTdk',
       payload: {title: `${titlePrefix}${title}`, keywords, description, crumbs: bcs}
@@ -101,6 +136,13 @@ export function genTdkCrumbs(data = {seoCrumbs: {title: '', keywords: '', descri
   }
 }
 
+/**
+ * 生成头像列表
+ *
+ * @param id 记录id
+ * @param members 成员数组
+ * @returns {[]} 头像列表组件
+ */
 export const genAvatars = (id = '', members = []) => {
   const temp = [];
   for (let i = 0, len = members.length; i < len; i += 1) {

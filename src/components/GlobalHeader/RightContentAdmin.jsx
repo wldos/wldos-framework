@@ -34,7 +34,7 @@ const GlobalHeaderRightAdmin = (props) => {
             </Tooltip> }
             {
                 currentUser && currentUser.nickname ? (<NoticeIconView/>) : ('')
-
+                // @TODO isManageSide从后端取
             }
             <Avatar menu isManageSide={0}/>
             <SelectLang className={styles.action}/>
@@ -42,7 +42,8 @@ const GlobalHeaderRightAdmin = (props) => {
     )
 }
 
-export default connect(({ settings }) => ({
+export default connect(({ user, settings }) => ({
+  currentUser: user.currentUser,
 theme: settings.navTheme,
 layout: settings.layout,
 }))(GlobalHeaderRightAdmin);
