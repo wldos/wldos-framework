@@ -1,5 +1,6 @@
-import React from 'react';
-import {Button, Form, Input, Modal, Select} from 'antd';
+import React, {useEffect, useState} from 'react';
+import {Button, Form, Input, message, Modal, Select} from 'antd';
+import {UploadView, upParams} from "@/components/FileUpload";
 
 const FormItem = Form.Item;
 const {Option} = Select;
@@ -20,8 +21,41 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
-    platDomain
+    platDomain,
+    ossUrl
   } = props;
+
+  const [logoUrl, setLogoUrl] = useState(values?.siteLogo);
+
+  useEffect(async () => {
+    const {siteLogo} = values;
+    if (!siteLogo)
+      setLogoUrl(siteLogo);
+  }, []);
+
+  const beforeUp = (file) => {
+    const isGt50K = file.size / 1024 > 50;
+    if (isGt50K) {
+      return message.error('logo大小不能超过50k').then(() => false);
+    }
+
+    return true;
+  };
+
+  const handleChange = (info) => {
+    const {file: {status, response}} = info;
+
+    if (status === 'done') {
+      message.success(`上传成功！`, 1).then(() => {
+        const {data: {url, path}} = response;
+        setLogoUrl(url ?? undefined);
+        if (path)
+          form.setFieldsValue({siteLogo: path ?? ''});
+      });
+    } else if (status === 'error') {
+      message.error(`上传失败！`, 2).then(()=>{});
+    }
+  };
 
   const handleNext = async () => {
     const fieldsValue = await form.validateFields();
@@ -99,6 +133,23 @@ const UpdateForm = (props) => {
             .{platDomain}</span>
           </Input.Group>
         </Form.Item>
+        <FormItem label="logo">
+          <Input.Group compact>
+            <span>
+            <Form.Item
+              style={{
+                width: 'calc(100% - 100px)',
+              }}
+              name="siteLogo"
+            >
+              <Input hidden/>
+            </Form.Item>
+            <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+                        beforeUp={(file) => beforeUp(file)}
+                        onChange={(info) => handleChange(info)} />
+            </span>
+          </Input.Group>
+        </FormItem>
         <FormItem
           name="siteUrl"
           label="主页地址"
@@ -208,6 +259,24 @@ const UpdateForm = (props) => {
         >
           <Input placeholder="多个别名，以半角逗号间隔"/>
         </FormItem>
+        <FormItem
+          name="foot"
+          label="底部栏目"
+        >
+          <Input.TextArea rows={4} />
+        </FormItem>
+        <FormItem
+          name="flink"
+          label="友情链接"
+        >
+          <Input.TextArea rows={4} />
+        </FormItem>
+        <FormItem
+          name="copy"
+          label="版权信息"
+        >
+          <Input.TextArea rows={4} />
+        </FormItem>
       </>
     );
   };
@@ -238,6 +307,7 @@ const UpdateForm = (props) => {
         initialValues={{
           siteName: props.values.siteName,
           siteDomain: props.values.siteDomain,
+          siteLogo: props.values.siteLogo?.indexOf(ossUrl) > -1 ? props.values.siteLogo.substring(ossUrl.length, props.values.siteLogo.length) : '',
           secondDomain: props.values.secondDomain,
           siteUrl: props.values.siteUrl,
           siteTitle: props.values.siteTitle,
@@ -246,6 +316,9 @@ const UpdateForm = (props) => {
           isValid: props.values.isValid,
           displayOrder: props.values.displayOrder,
           cnameDomain: props.values.cnameDomain,
+          foot: props.values.foot,
+          flink: props.values.flink,
+          copy: props.values.copy
         }}
       >
         {renderContent()}

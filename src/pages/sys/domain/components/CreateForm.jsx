@@ -5,6 +5,7 @@ const CreateForm = (props) => {
   const { modalVisible, onCancel } = props;
   return (
     <Modal
+      width={640}
       destroyOnClose
       title="新增域名"
       visible={modalVisible}

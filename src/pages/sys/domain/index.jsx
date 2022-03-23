@@ -18,6 +18,8 @@ import {
 import AddAppForm from "@/pages/sys/domain/components/AddAppForm";
 import AddResForm from "@/pages/sys/domain/components/AddResForm";
 import {getComList} from "@/pages/sys/com/service";
+import {fetchOssUrl} from "@/services/constant";
+import {UploadView, upParams} from "@/components/FileUpload";
 
 /**
  * 添加节点
@@ -49,6 +51,7 @@ const handleUpdate = async (fields) => {
     await updateEntity({
       siteName: fields.siteName,
       siteDomain: fields.siteDomain,
+      siteLogo: fields.siteLogo,
       secondDomain: fields.secondDomain,
       siteUrl:fields.siteUrl,
       siteTitle: fields.siteTitle,
@@ -58,6 +61,9 @@ const handleUpdate = async (fields) => {
       isValid: fields.isValid,
       displayOrder: fields.displayOrder,
       cnameDomain: fields.cnameDomain,
+      foot: fields.foot,
+      flink: fields.flink,
+      copy: fields.copy,
       id: fields.id,
     });
     hide();
@@ -188,6 +194,33 @@ const DomainList = () => {
   const [addResModalVisible, handleAddResModalVisible] = useState(false);
   const [addResValues, setAddResValues] = useState({});
   const [platDomain, setPlatDomain] = useState('');
+  const [ossUrl, setOssUrl] = useState('');
+  const [logoUrl, setLogoUrl] = useState('');
+  const [logoPath, setPath] = useState('');
+
+  const beforeUp = (file) => {
+    const isGt50K = file.size / 1024 > 50;
+    if (isGt50K) {
+      return message.error('logo大小不能超过50k').then(() => false);
+    }
+
+    return true;
+  };
+
+  const handleChange = (info) => {
+    const {file: {status, response}} = info;
+
+    if (status === 'done') {
+      message.success(`上传成功！`, 1).then(() => {
+        const {data: {url, path}} = response;
+        setLogoUrl(url ?? undefined);
+        if (path)
+          setPath(path);
+      });
+    } else if (status === 'error') {
+      message.error(`上传失败！`, 2).then(()=>{});
+    }
+  };
 
   useEffect(async () => {
     const comData = await getComList();
@@ -206,7 +239,110 @@ const DomainList = () => {
     if (domain && domain.data) {
       setPlatDomain(domain.data.platDomain);
     }
+
+    const oss = await fetchOssUrl();
+    if (oss?.data)
+      setOssUrl(oss.data.ossUrl);
   }, []);
+
+  const foot = "<div>\n" +
+    "<h3>关于本站</h3>\n" +
+    "<div>\n" +
+    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\n" +
+    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\n" +
+    "</p>\n" +
+    "</div>\n" +
+    "</div>\n" +
+    "<div>\n" +
+    "<h3>会员通道</h3>\n" +
+    "<div>\n" +
+    "<p>\n" +
+    "<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\n" +
+    "<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\n" +
+    "</p>\n" +
+    "<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\n" +
+    "<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\n" +
+    "</div>\n" +
+    "</div>\n" +
+    "<div><h3>服务领域</h3>\n" +
+    "<div>\n" +
+    "<p>\n" +
+    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\n" +
+    "</p>\n" +
+    "<p>\n" +
+    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\n" +
+    "</p>\n" +
+    "<p>\n" +
+    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\n" +
+    "</p>\n" +
+    "<p><a\n" +
+    "  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\n" +
+    "</p>\n" +
+    "<p><a\n" +
+    "  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\n" +
+    "</p>\n" +
+    "</div>\n" +
+    "</div>\n" +
+    "<div>\n" +
+    "<h3>官方微信</h3>\n" +
+    "<div>\n" +
+    "<p>\n" +
+    "  <img loading=\"lazy\" style=\"float: none; margin-left: auto;margin-right: auto; clear: both; border: 0;  vertical-align: middle;  max-width: 100%;  height: auto;\"\n" +
+    "       src=\"http://localhost:8088/store/zltcode.jpg\" alt=\"wx\" width=\"150\" height=\"165\"/>\n" +
+    "</p>\n" +
+    "</div>\n" +
+    "</div>\n" +
+    "<div style=\"padding:0; width:28%;\">\n" +
+    "<h3>联系方式</h3>\n" +
+    "<div>\n" +
+    "<p>\n" +
+    "  <span><strong>1566-ABCD-EFG</strong></span>\n" +
+    "</p>\n" +
+    "<p>Q Q： 583ABC365 30DEFQ142</p>\n" +
+    "<p>邮箱： support#abcdefg.com</p>\n" +
+    "<p>服务： 周一至周六 9:00~17:30</p>\n" +
+    "<p>&nbsp;</p>\n" +
+    "<p>\n" +
+    "  <a href=\"https://weibo.com/u/5810954456?is_all=1\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\n" +
+    "    <img src=\"http://localhost:8088/store/weibo.svg\" style=\"margin-right: 4px\" alt=\"官方微博\"/>\n" +
+    "  </a>\n" +
+    "  <a href=\"http://localhost:8088/store/zltcode.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">\n" +
+    "    <img src=\"http://localhost:8088/store/weixin.svg\" style=\"margin-right: 4px\" alt=\"官方微信\"/>\n" +
+    "  </a>\n" +
+    "  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\n" +
+    "    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\n" +
+    "  </a>\n" +
+    "  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\n" +
+    "    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\n" +
+    "  </a>\n" +
+    "  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\n" +
+    "    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\n" +
+    "  </a>\n" +
+    "</p>\n" +
+    "</div>\n" +
+    "</div>";
+
+  const flink = "<strong>友情链接：</strong>\n" +
+    "<a href=\"https://www.xiupu.net\" target=\"_blank\" rel=\"noopener noreferrer\">嗅谱网</a>\n" +
+    "<a href=\"http://www.wldos.com\" target=\"_blank\" rel=\"noopener noreferrer\">WLDOS</a>";
+
+  const copy = "<p>\n" +
+    "<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37xxxx20xxxxx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\n" +
+    "<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> 鲁公网安备 3701xxx20xxxxx号</a>&nbsp;\n" +
+    "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备2xx1xxxx号</a>\n" +
+    "<a href=\"https://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n" +
+    "<a href=\"https://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n" +
+    "</p>";
 
   const columns = [
     {
@@ -258,11 +394,21 @@ const DomainList = () => {
       dataIndex: 'siteLogo',
       valueType: 'image',
       width: 80,
+      hideInSearch: true,
       render: (dom,) => (
         <Space>
           <span>{dom}</span>
         </Space>
       ),
+      renderFormItem: () => (
+        <Input.Group compact>
+            <span>
+            <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+                        beforeUp={(file) => beforeUp(file)}
+                        onChange={(info) => handleChange(info)} />
+            </span>
+        </Input.Group>
+      )
     },
     {
       title: '个性域名',
@@ -420,19 +566,36 @@ const DomainList = () => {
     {
       title: '别名',
       dataIndex: 'cnameDomain',
-      formItemProps: {
-        rules: [
+    },
           {
-            required: true,
-            message: '别名域名为必填项',
+      title: '底部栏目',
+      dataIndex: 'foot',
+      hideInSearch: true,
+      hideInTable: true,
+      tooltip: foot,
+      renderFormItem: () => (<Input.TextArea
+        rows={4}
+      />)
           },
           {
-            max: 50,
-            type: 'string',
-            message: '最多50个字符',
+      title: '友情链接',
+      dataIndex: 'flink',
+      hideInSearch: true,
+      hideInTable: true,
+      tooltip: `${flink}`,
+      renderFormItem: () => (<Input.TextArea
+        rows={4}
+      />)
           },
-        ],
-      },
+    {
+      title: '版权信息',
+      dataIndex: 'copy',
+      hideInSearch: true,
+      hideInTable: true,
+      tooltip: `${copy}`,
+      renderFormItem: () => (<Input.TextArea
+        rows={4}
+      />)
     },
     {
       title: '操作',
@@ -543,15 +706,20 @@ const DomainList = () => {
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
-      <CreateForm onCancel={() => handleModalVisible(false)}
+      <CreateForm onCancel={() => {
+        handleModalVisible(false);
+        setPath('');
+        setLogoUrl('');
+      }}
                   modalVisible={createModalVisible}>
         <ProTable
           onSubmit={async (value) => {
-            const success = await handleAdd({...value});
+            const success = await handleAdd({...value, siteLogo: logoPath});
 
             if (success) {
               handleModalVisible(false);
-
+              setPath('');
+              setLogoUrl('');
               if (actionRef.current) {
                 actionRef.current.reload();
               }
@@ -583,6 +751,7 @@ const DomainList = () => {
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
           platDomain={platDomain}
+          ossUrl={ossUrl}
         />
       ) : null}
       {addAppValues && Object.keys(addAppValues).length ?

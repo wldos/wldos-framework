@@ -16,16 +16,14 @@ import styles from './index.less';
 import GeographicView from "@/pages/account/settings/components/GeographicView";
 import config from "@/utils/config";
 import {UploadOutlined} from "@ant-design/icons";
-import wldosStorage from "@/utils/wldostorage";
 import {
   fetchEnumMap,
 } from "@/pages/book/create/service";
 import Cropper from 'react-cropper';
 import 'cropperjs/dist/cropper.css';
-import {guest} from "@/utils/request";
-import {getDomain} from "@/utils/utils";
 import {queryLayerCategory} from "@/pages/sys/category/service";
 import {queryTagSelect} from "@/pages/sys/tag/service";
+import {upParams} from "@/components/FileUpload";
 
 const RadioGroup = Radio.Group;
 
@@ -55,7 +53,11 @@ export const AvatarView = ({
     </div>
     <Upload name="file"
             showUploadList={false}
-            beforeUpload={beforeUp}
+            beforeUpload={(file) => { // @todo 其他全局前置约束，由后台同一配置驱动，前台获取结果
+              if (params.accept.indexOf(`.${file.type.substring(file.type.indexOf('/')+1, file.type.length)}`) === -1)
+                return message.error('不允许的文件类型').then(() => false)
+              return beforeUp(file);
+            }}
             onChange={onChange}
             action={`${prefix}/info/upload`}
             {...params}
@@ -74,7 +76,11 @@ export const AvatarView = ({
     </div>
     <Upload name="file"
             showUploadList={false}
-            beforeUpload={beforeUp}
+            beforeUpload={(file) => { // @todo 其他全局前置约束，由后台同一配置驱动，前台获取结果
+              if (params.accept.indexOf(`.${file.type.substring(file.type.indexOf('/')+1, file.type.length)}`) === -1)
+                return message.error('不允许的文件类型').then(() => false)
+              return beforeUp(file);
+            }}
             onChange={onChange}
             action={`${prefix}/info/upload`}
             {...params}
@@ -177,18 +183,6 @@ export const validatorGeographic = (_, value, callback) => {
   }
 
   callback();
-};
-
-export const upParams = (width, height) => {
-  return {
-    // multiple: true,
-    accept: '.jpg,.png,.gif,.jpeg,.bmp',
-    headers: {
-      'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
-      'domain-wldos': getDomain(),
-    },
-    params: {width, height},
-  };
 };
 
 export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagProps) => (

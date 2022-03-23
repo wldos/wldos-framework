@@ -27,7 +27,11 @@ const AvatarView = ({avatar, params = {}, beforeUp, onChange}) => (
     </div>
     <Upload name="avatar"
             showUploadList={false}
-            beforeUpload={beforeUp}
+            beforeUpload={(file) => { // @todo 其他全局前置约束，由后台同一配置驱动，前台获取结果
+              if (params.accept.indexOf(`.${file.type.substring(file.type.indexOf('/')+1, file.type.length)}`) === -1)
+                return message.error('不允许的文件类型').then(() => false)
+              return beforeUp(file);
+            }}
             onChange={onChange}
             action={`${prefix}/user/uploadAvatar`}
             {...params}
@@ -419,7 +423,7 @@ class BaseView extends Component {
                   src={cropSrc}
                   style={{ height: 320, width: '100%' }}
                   preview=".preview"
-                  viewMode={1}
+                  viewMode={0}
                   zoomable={true}
                   guides={true}
                   background={true}

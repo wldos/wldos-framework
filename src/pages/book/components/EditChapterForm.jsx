@@ -10,9 +10,9 @@ import styles from "@/pages/book/create/components/Step2/index.less";
 import {fetchEnumMap} from "@/pages/book/create/service";
 import {
   AvatarView,
-  picModal, upParams,
+  picModal,
 } from "@/pages/book/create/components/Step2";
-import {number} from "prop-types";
+import {upParams} from "@/components/FileUpload";
 
 const RadioGroup = Radio.Group;
 

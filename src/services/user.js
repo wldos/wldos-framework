@@ -22,5 +22,5 @@ export async function querySiteSlogan() {
   return request(`${prefix}/user/slogan`);
 }
 export async function queryNotices() { // @Todo 消息提醒下一步实现
-  return {};
+  return [];
 }
