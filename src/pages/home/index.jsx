@@ -5,11 +5,11 @@ import Archives from "@/pages/home/components/Archives";
 import Category from "@/pages/home/components/Category";
 
 const Index = (props) => {
-  const {match: {params: {slugCategory}, url, path}, route,} = props;
+  const {match: {params: {slugCategory, page}, url : pageUrl, }, route,} = props;
 
-  const {category, content, module} = route && route[path] || {}; // 取出路由信息：模板名称、内容类型、分类目录
+  const {category, content, module} = route && route['/'] || {}; // 取出路由信息：模板名称、内容类型、分类目录
 
-  const state = {contentType: content, slugTerm: category?? slugCategory, url};
+  const state = {contentType: content, slugTerm: category?? slugCategory, url: '/', pageUrl, page};
 
   // 首页模板组件库，不同域绑定不同首页模板，首页模板必须支持零参数访问
   // 变通动态路由：原来的路由配置中，对于前端有动态路由需求的所有路由都映射到本组件，然后在本组件建立真实组件库，并把match动态参数传递给他们(保证动态路由是绑定url的),
@@ -19,7 +19,7 @@ const Index = (props) => {
   const moduleMap = {
     'product': <Product {...state} />, // 产品门户
     'category': <Category {...state} />,  // 分类门户
-    'archives': <Archives {...state} count={16} pageName="product" />, // 内容门户
+    'archives': <Archives {...state} count={8} pageName="product" />, // 内容门户
   };
 
   const body = module && moduleMap[module];

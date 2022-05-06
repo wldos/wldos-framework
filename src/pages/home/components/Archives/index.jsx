@@ -1,7 +1,7 @@
-import { Card, Col, Row } from 'antd';
+import {Card, Col, Pagination, Row} from 'antd';
 import React, {useEffect, useState} from 'react';
 import {GridContent, PageContainer} from '@ant-design/pro-layout';
-import { connect } from 'umi';
+import { connect, history, Link } from 'umi';
 import styles from './style.less';
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import SideCar from "@/pages/home/components/SideCar";
@@ -22,6 +22,8 @@ const Archives = (props) => {
     dispatch,
     count, // 初始页内记录数: 16
     url, // location url: ${match.url}
+    page, // 当前页号
+    pageUrl, // 带分页号的url
     pageName, // 侧边栏定位页名称: 'product'|'archive'|'tag'...
     contentType, // 内容类型: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
@@ -34,10 +36,18 @@ const Archives = (props) => {
     path = url;
   } // 只有内容分类时，应该请求分类存档
 
-  const [cur, setCur] = useState(1);
+  const [cur, setCur] = useState(page ? parseInt(page, 10) : 1);
   const [listSide, setList] = useState(undefined);
   const [data, setData] = useState({list: [], total: 0, pageSize: count, current: 1,});
   const [loading, setLoading] = useState(false);
+
+  const onPageChange = (pNum) => {
+    setCur(pNum);
+    if (pNum === 1)
+      history.replace(url);
+    else
+      history.replace(url === '/' ? `/page/${pNum}` : `${url.endsWith('/') ? url : `${url}/`}page/${pNum}`);
+  };
 
   useEffect(async () => {
     const res = await queryListSideCar({
@@ -54,7 +64,7 @@ const Archives = (props) => {
     setLoading(true);
     const res = await queryBookList({
       pageSize: data.pageSize,
-      current: 1,
+      current: page || 1,
       postType: 'chapter',
       contentType,
       sorter: {"updateTime":"descend"},
@@ -64,15 +74,18 @@ const Archives = (props) => {
     if (res && res.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
       setData({list: rows, total, current, pageSize,});
-      setCur(cur+1);
     }
     setLoading(false);
-  }, [url]);
+  }, [url, pageUrl]);
+
+  const hasMore = (curNum) => {
+    return curNum <= 2;
+  };
 
   const fetchMore = async (num) => {
     setLoading(true);
     const totalPageNum = Math.floor( ( parseInt(data.total, 10) - 1 ) / parseInt(data.pageSize, 10) ) + 1;
-    if (num > totalPageNum) {
+    if (num > totalPageNum || !hasMore(num)) {
       setLoading(false);
       return;
     }
@@ -97,7 +110,7 @@ const Archives = (props) => {
       };
 
       setData(state);
-      setCur(num+1);
+      setCur(num);
     }
   };
 
@@ -135,6 +148,17 @@ const Archives = (props) => {
     }
   };
 
+  const itemRender = (current, type, originalElement) => {
+    const target = url === '/' || url.endsWith('/') ? url : `${url  }/`;
+    if (type === 'page')
+      return <Link to={`${target}page/${current}`}>{current}</Link>
+    if (type === 'prev')
+      return <Link to={`${target}page/${current}`}>&lt;</Link>
+    if (type === 'next')
+      return <Link to={`${target}page/${current}`}>&gt;</Link>
+    return originalElement;
+  };
+
   const body = (<GridContent className={styles.listWidth}>
     <Row gutter={24}>
       <Col lg={6} md={24}>
@@ -144,8 +168,12 @@ const Archives = (props) => {
       </Col>
       <Col lg={18} md={24}>
         <Card className={styles.tabsCard} bordered={true} >
-          {data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
-                                  loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>}
+          {data.list && <>
+              <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
+                                  loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>
+              <Pagination current={cur} onChange={(p) => onPageChange(p)} itemRender={itemRender} total={data.total} pageSize={data.pageSize} showQuickJumper showSizeChanger={false}/>
+            </>
+          }
         </Card>
       </Col>
     </Row>

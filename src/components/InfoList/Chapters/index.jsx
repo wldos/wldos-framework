@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Tag, Radio, Select, Space, Divider} from 'antd';
 import ProList from '@ant-design/pro-list';
-import {Link} from 'umi';
+import {history, Link} from 'umi';
 import styles from './index.less';
 import {queryCategoryFromPlug} from "@/pages/sys/category/service";
 import {queryBookList} from "@/pages/home/service";
@@ -11,15 +11,37 @@ import moment from "moment";
 const {Group, Button} = Radio;
 const {Option} = Select;
 const Chapters = (props) => {
-  const {title, slugTerm, contentType, path, postType='info'} = props;
+  const {title, slugTerm, contentType, path, postType='info', url, count, page} = props;
   const [categories, setCategories] = useState([]);
   const [prov, setProv] = useState([]);
   const [city, setCity] = useState([]);
   // eslint-disable-next-line no-unused-vars
-  const [price, setPrice] = useState([{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
+  const [price, setPrice] = useState([{label: '全部', value: '0,0'},{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
     {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000-2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
   const actionRef = useRef();
   const [param, setParam] = useState({});
+
+  const [cur, setCur] = useState(page ? parseInt(page, 10) : 1);
+  const [data, setData] = useState({total: 0, pageSize: count, });
+
+  const onPageChange = (pNum) => {
+    setCur(pNum);
+    if (pNum === 1)
+      history.replace(url);
+    else
+      history.replace(url === '/' ? `/page/${pNum}` : `${url.endsWith('/') ? url : `${url}/`}page/${pNum}`);
+  };
+
+  const itemRender = (current, type, originalElement) => {
+    const target = url === '/' || url.endsWith('/') ? url : `${url  }/`;
+    if (type === 'page')
+      return <Link to={`${target}page/${current}`}>{current}</Link>
+    if (type === 'prev')
+      return <Link to={`${target}page/${current}`}>&lt;</Link>
+    if (type === 'next')
+      return <Link to={`${target}page/${current}`}>&gt;</Link>
+    return originalElement;
+  };
 
   useEffect(async () => {
     const res = await queryCategoryFromPlug({slugTerm});
@@ -54,11 +76,10 @@ const Chapters = (props) => {
     setParam({...param, ...v});
   };
 
+  const checked = {color: 'blue', border: 0};
+
   const rendItem = (term, tId) => term && (
-      term.map(t => {
-        const checked = {color: 'blue', border: 0};
-        return <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{t.title}</Button>;
-      })
+      term.map(t => <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{t.title}</Button>)
   );
   const rendProv = (p) => p && (
     p.map(t => {
@@ -66,16 +87,10 @@ const Chapters = (props) => {
     })
   );
   const rendCity = (c, cId) => c && (
-    c.map(t => {
-      const checked = {color: 'blue', border: 0};
-      return <Button key={t.id} value={t.id} style={cId === t.id ? checked : {border: 0}}>{t.name}</Button>;
-    })
+    c.map(t => <Button key={t.id} value={t.id} style={cId === t.id ? checked : {border: 0}}>{t.name}</Button>)
   );
   const rendPrice = (c, cId) => c && (
-    c.map(t => {
-      const checked = {color: 'blue', border: 0};
-      return <Button key={t.value} value={t.value} style={cId === t.value ? checked : {border: 0}}>{t.label}</Button>;
-    })
+    c.map(t => <Button key={t.value} value={t.value} style={cId === t.value ? checked : {border: 0}}>{t.label}</Button>)
   );
   const formLayout = {
     span: 24,
@@ -99,23 +114,35 @@ const Chapters = (props) => {
             contentType,
             path,
             ...params,
+            pageSize: data.pageSize,
+            current: cur,
             filter,
             sorter: {...sorter, "updateTime":"descend"},
           });
+
+          if (res?.data) {
+            const state = {
+              ...data,
+              total: res.data.total, pageSize: res.data.pageSize,
+            };
+
+            setData(state);
+          }
+
           return Promise.resolve({
             total: res.data.total || 0,
             data: res.data.rows || [],
             success: true,
           });
         }}
-        pagination={{pageSize: 20,}}
+        pagination={{current: cur, onChange: onPageChange, itemRender, total: data.total, pageSize: data.pageSize, showQuickJumper: true, showSizeChanger: false}}
         metas={{
           title: {
             dataIndex: 'postTitle',
             title: '标题',
             search: false,
             render: (dom, entity) => {
-              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener noreferrer">{dom}</Link>;
+              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
             }
           },
           description: {
@@ -129,7 +156,7 @@ const Chapters = (props) => {
           extra: {
             search: false,
             render: (dom, item) => (
-              <Link to={`/info-${item.id}.html`} rel="nofollow noreferrer" target="_blank"><img width={160} alt="cover" src={item.cover} /></Link>
+              <Link to={`/info-${item.id}.html`} rel="nofollow " target="_blank"><img width={160} alt="cover" src={item.cover} /></Link>
             ),
           },
           content: {
@@ -143,8 +170,8 @@ const Chapters = (props) => {
                     <span style={{color: 'red'}}>{`￥${item.ornPrice?? '面议'}元`}</span>
                   </Space>
                 </div>
-              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>` :
-                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>`}} />
+              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
+                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>`}} />
               </>;
             },
           },
@@ -168,7 +195,7 @@ const Chapters = (props) => {
             renderFormItem: () => {
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
-                        onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data);}}}>
+                        onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data); if (v !== "-1") search({province: v, city: "-1"});}}}>
                   <Option key="-1" value="">-选择省分-</Option>
                   {rendProv(prov)}</Select>
                 <Group
@@ -177,7 +204,7 @@ const Chapters = (props) => {
                 >
                   {rendCity(city, param.city)}
                 </Group></>;
-            }
+            },
           },
           price: {
             title: '价位',

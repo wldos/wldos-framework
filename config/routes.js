@@ -241,12 +241,20 @@ const routes = [
             redirect: '/',
           },
           {
+            path: '/index.htm',
+            redirect: '/',
+          },
+          {
             path: '/',
             component: './home/index',
           },
           {
-            path: '/product/:contentType',
+            path: '/page/:page',
             component: './home/index',
+          },
+          {
+            path: '/product/:contentType',
+            component: './home/productCategory',
           },
           { // 因模糊匹配路由涉及前后两端的路由处理，过于复杂，故采用大类+小类的模式确定分类路由，以下以contentType为大类，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
             path: '/product/:contentType/category/:slugCategory',
@@ -261,11 +269,23 @@ const routes = [
             component: './home/archivesCategory',
           },
           {
+            path: '/archives/:contentType/page/:page',
+            component: './home/archivesCategory',
+          },
+          {
             path: '/archives/:contentType/category/:slugCategory',
             component: './home/archivesCategory',
           },
           {
+            path: '/archives/:contentType/category/:slugCategory/page/:page',
+            component: './home/archivesCategory',
+          },
+          {
             path: '/archives/:contentType/tag/:slugTag',
+            component: './home/archivesTag',
+          },
+          {
+            path: '/archives/:contentType/tag/:slugTag/page/:page',
             component: './home/archivesTag',
           },
           {
@@ -281,7 +301,15 @@ const routes = [
             component: './home/infoCategory',
           },
           {
+            path: '/info/:contentType/category/:slugCategory/page/:page',
+            component: './home/infoCategory',
+          },
+          {
             path: '/info/:contentType/tag/:slugTag',
+            component: './home/infoTag',
+          },
+          {
+            path: '/info/:contentType/tag/:slugTag/page/:page',
             component: './home/infoTag',
           },
           {

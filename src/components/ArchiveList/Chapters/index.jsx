@@ -1,5 +1,5 @@
 import {LikeOutlined, MessageFilled, StarTwoTone} from '@ant-design/icons';
-import {List, Pagination, Tag} from 'antd';
+import {List, Tag} from 'antd';
 import React from 'react';
 import {Link} from 'umi';
 import ChapterListContent from '../ChapterListContent';
@@ -29,8 +29,8 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
     <InfiniteScroll
       initialLoad={false}
       pageStart={0}
-      loadMore={() => fetchMore(cur)}
-      hasMore={total > (cur - 1) * pageSize}
+      loadMore={() => fetchMore(cur+1)}
+      hasMore={(total > (cur - 1) * pageSize)}
     >
       <List
         size="large"
@@ -52,7 +52,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
               <List.Item.Meta
                 title={
                   <Link className={styles.listItemMetaTitle}
-                        to={item.postType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`} rel="noreferrer">
+                        to={item.postType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`}>
                     {item.postTitle}
                   </Link>
                 }
@@ -76,8 +76,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                       title={
                         <Link className={styles.listItemMetaTitle}
                               to={`/product-${item.id}.html`}
-                              target="_blank"
-                              rel="noreferrer">
+                              target="_blank">
                           {item.postTitle}
                         </Link>
                       }
@@ -87,8 +86,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                   )
                   : (
                     <Link className={styles.listItemMetaTitle}
-                          to={`/archives-${item.id}.html`}
-                          rel="noreferrer">
+                          to={`/archives-${item.id}.html`}>
                       {`${total - i} ${item.postTitle}`}
                     </Link>
                   )

@@ -16,6 +16,9 @@ const Info = (props) => {
   const {
     dispatch,
     url, // location url: ${match.url}
+    page, // 当前页号
+    pageUrl, // 带分页号的url
+    count,
     contentType, // 内容类型: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
@@ -42,7 +45,7 @@ const Info = (props) => {
     }
   }, [url]);
 
-  const body = (<>{<Chapters title={title} slugTerm={slugTerm} contentType={contentType} path={path} postType={postType}/>}</>);
+  const body = (<Chapters title={title} slugTerm={slugTerm} contentType={contentType} path={path} postType={postType} url={url} count={count} page={page} pageUrl={pageUrl}/>);
 
   return (
     url === '/' ? body : (<PageContainer title={false} >{body}</PageContainer>)

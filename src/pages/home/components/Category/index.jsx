@@ -66,7 +66,7 @@ const Category = (props) => {
         grid={{ gutter: 16, xs: 3, sm: 3, md: 4, lg: 4, xl: 4, xxl: 4, }}
         renderItem={({conType, slug, title}) => (
           <List.Item>
-            <a href={`/info/${conType?? ''}/category/${slug?? ''}`} rel="noopener noreferrer" target="_blank">
+            <a href={`/info/${conType?? ''}/category/${slug?? ''}`} rel="noopener " target="_blank">
               {title}
             </a>
           </List.Item>
@@ -83,25 +83,25 @@ const Category = (props) => {
       >
         <Col key={1} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
         {items1.map((item, i) => (
-          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener noreferrer">{item.title}</a>} >
+          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
             {rendItem(item)}
           </Card>))}
         </Col>
         <Col key={2} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items2.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener noreferrer">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={3} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items3.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener noreferrer">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={4} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items4.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener noreferrer">{item.title}</a>}>
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>}>
               {rendItem(item)}
             </Card>))}
         </Col>

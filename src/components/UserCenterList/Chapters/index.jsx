@@ -126,7 +126,7 @@ const Chapters = (props) => {
             title: '标题',
             search: false,
             render: (dom, entity) => {
-              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener noreferrer">{dom}</Link>;
+              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
             }
           },
           description: {
@@ -164,8 +164,8 @@ const Chapters = (props) => {
                     <span style={{color: 'red'}}>{item.ornPrice ? `￥${item.ornPrice}元` : '面议'}</span>
                   </Space>
                 </div>
-              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>` :
-                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" rel="nofollow noreferrer" target="_blank">>>详情</a>`}} />
+              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
+                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>`}} />
               </>;
             },
           },
