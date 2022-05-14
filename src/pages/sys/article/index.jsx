@@ -101,12 +101,12 @@ const ArticleList = () => {
       }
   }, []);
 
-  const enumTerms = (tags = [], contentType = '') => {
+  const enumTerms = (tags = [], contentType = '', classType = 'tag') => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -139,14 +139,14 @@ const ArticleList = () => {
       title: '分类',
       hideInSearch: true,
       render: (_, {terms, contentType}) => {
-        return (<span>{terms && enumTerms(terms, contentType)}</span>);
+        return (<span>{terms && enumTerms(terms, contentType, 'category')}</span>);
       },
     },
     {
       title: '标签',
       hideInSearch: true,
       render: (_, {tags, contentType}) => {
-        return (<span>{tags && enumTerms(tags, contentType)}</span>);
+        return (<span>{tags && enumTerms(tags, contentType, 'tag')}</span>);
       },
     },
     {

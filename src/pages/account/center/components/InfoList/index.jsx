@@ -21,14 +21,13 @@ const InfoList = (props) => {
     id,
     postType,
     categoryList, tagData,
-    match
   } = props;
 
   let path;
   if (id) {
     path = contentType ? `/info/${contentType}/author/${id}.html` : `/info-author/${id}.html`;
   } else {
-    path = url?? (match?.url?? '');
+    path = url;
   } // 只有内容分类时，应该请求分类存档
 
   useEffect(async () => {
@@ -44,7 +43,7 @@ const InfoList = (props) => {
                              categoryList={categoryList} tagData={tagData}/>}</>);
 
   return (
-    match?.url ? (<PageContainer title={false} >{body}</PageContainer>) : body
+    url ? (<PageContainer title={false} >{body}</PageContainer>) : body
   );
 };
 

@@ -199,7 +199,15 @@ const routes = [
                     path: '/admin/cms/post/book',
                     component: './sys/book',
                   },
+                  {
+                    path: '/admin/cms/post/info',
+                    component: './sys/info',
+                  },
                 ],
+              },
+              {
+                path: '/admin/cms/comment',
+                component: './sys/comment',
               },
               {
                 path: '/admin/cms/media',
@@ -314,11 +322,11 @@ const routes = [
           },
           {
             path: '/info-author/:userId.html',
-            component: './account/center/components/InfoList'
+            component: './account/center/components/InfoAuthor'
           },
           {
-            path: '/info-author/:contentType/:userId.html',
-            component: './account/center/components/InfoList'
+            path: '/info/:contentType/author/:userId.html',
+            component: './account/center/components/InfoAuthor'
           },
           {
             path: '/search',

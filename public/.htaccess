@@ -6,7 +6,12 @@ RewriteRule ^(.*)$ https://www.wldos.com$1 [L,R=301]
 </IfModule>
 <IfModule mod_rewrite.c>
    RewriteCond %{HTTP_HOST} ^xiupu.net [NC]
-   RewriteRule ^(.*)$ https://www.xiupu.net$1 [L,R=301]
+   RewriteRule ^(.*)$ https://www.xiupu.cc$1 [L,R=301]
+</IfModule>
+
+<IfModule mod_rewrite.c>
+   RewriteCond %{HTTP_HOST} ^xiupu.cc [NC]
+   RewriteRule ^(.*)$ https://www.xiupu.cc$1 [L,R=301]
 </IfModule>
 <IfModule mod_rewrite.c>
 RewriteCond %{HTTP_HOST} ^xynp.com [NC]
@@ -18,6 +23,7 @@ RewriteCond %{HTTP_REFERER} !^$
 RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?zhiletu.com [NC]
 RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?xynp.com [NC]
 RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?xiupu.net [NC]
+RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?xiupu.cc [NC]
 RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?flpw.com [NC]
 RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?wldos.com [NC]
 RewriteRule \.(jpe?g?|png|gif|ico|pdf|flv|swf|gz)$ - [NC,F,L]
