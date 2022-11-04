@@ -145,7 +145,7 @@ const UpdateForm = (props) => {
               message: '请设置上级菜单'
             },
           ]}
-          >
+        >
           <TreeSelect {...typeProps} />
         </FormItem>
         <FormItem
@@ -205,7 +205,7 @@ const UpdateForm = (props) => {
   const renderFooter = () =>
     (
       <>
-        <Button onClick={() => handleUpdateModalVisible()}>取消</Button>
+        <Button onClick={() => handleUpdateModalVisible(false, values)}>取消</Button>
         <Button type="primary" onClick={() => handleNext()}>提交</Button>
       </>
     );

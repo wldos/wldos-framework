@@ -1,11 +1,8 @@
 import {
-  AlipayCircleOutlined,
   LockTwoTone,
   MailTwoTone,
   MobileTwoTone,
-  TaobaoCircleOutlined,
   UserOutlined,
-  WeiboCircleOutlined,
 } from '@ant-design/icons';
 import {Alert, message, Space, Tabs} from 'antd';
 import React, {useEffect, useState} from 'react';
@@ -14,11 +11,15 @@ import ProForm, {
   ProFormCheckbox,
   ProFormText
 } from '@ant-design/pro-form';
-import {connect, FormattedMessage, useIntl} from 'umi';
+import {connect, FormattedMessage, history, useIntl, Link} from 'umi';
 import styles from './index.less';
 import {encryptByAES, getPageQuery} from "@/utils/utils";
 import VerifyCode from "@/pages/user/components/VerifyCode";
 import {queryCurrent} from "@/services/user";
+import {checkCaptcha, queryCaptchaMobile} from "@/services/login";
+import qq from "@/assets/qq-icon.svg";
+import wb from "@/assets/weibo-icon.svg";
+import wx from "@/assets/weixin-icon.svg";
 
 const LoginMessage = ({content}) => {
   return (<Alert
@@ -38,11 +39,21 @@ const Login = (props) => {
   const [verify, setVerify] = useState('');
   const [refresh, setRefresh] = useState(1);
   const [code, setCode] = useState(undefined);
+  const [mobileIsNull, setMobileStatus] = useState(true);
+  const [uuid, setUuid] = useState('');
   const intl = useIntl();
 
   useEffect(async () => { // 用于登录后再次访问登录页
     const query = await queryCurrent();
     if (query?.data?.userInfo?.id) {
+
+      if (status === 'notActive') {
+        message.warn(userLogin.news).then(
+          () => {
+            history.replace(`/user/active/verify=${query.data.userInfo.id}`);
+          });
+        return;
+      }
 
       message.success('当前用户已登录！').then(
         () => {
@@ -64,7 +75,9 @@ const Login = (props) => {
               window.location.href = '/';
             }
           }
-        });
+
+          history.replace(redirect || '/');
+      });
     }
   }, []);
 
@@ -79,13 +92,40 @@ const Login = (props) => {
       return;
     }
     const {dispatch} = props;
-    const {username, password, verifyCode} = values;
-    const aesPassword = encryptByAES(username, password);
+    const {username, password, verifyCode, mobile, captcha} = values;
+    if (loginType === 'mobile') {
+      const aesPassword = encryptByAES(mobile, captcha);
+      dispatch({
+        type: 'login/mobile',
+        payload: {...values, password: aesPassword, type, mobile, captcha},
+      });
+    } else {
+      const aesPassword = encryptByAES(username, password);
+      dispatch({
+        type: 'login/login',
+        payload: {...values, password: aesPassword, type, verifyCode: `${verifyCode}${code}`},
+      });
+    }
+  };
 
-    dispatch({
-      type: 'login/login',
-      payload: {...values, password: aesPassword, type, verifyCode: `${verifyCode}${code}`},
-    });
+  const validateCaptcha = async (rule, value) => {
+    if (value === undefined || value.length < 4) {
+      return Promise.reject();
+    }
+    const res = await checkCaptcha({captcha: value, uuid});
+    if (res === undefined || res.data === undefined || res.data.status === undefined) {
+      return Promise.reject(new Error('校验超时请重试!'));
+    }
+    if (res.data.status === 'error') {
+      setVerify('error');
+      return Promise.reject(new Error('验证码错误或过期，请重新输入或获取!'));
+    }
+
+    if (res.data.status === 'ok') {
+      setCode(uuid);
+      setVerify('ok');
+    }
+    return Promise.resolve();
   };
 
   return (
@@ -227,6 +267,12 @@ const Login = (props) => {
               })}
               captchaTextRender={(timing, count) => {
                 if (timing) {
+                  if (mobileIsNull) {
+                    return intl.formatMessage({
+                      id: 'pages.login.phoneLogin.getVerificationCode',
+                      defaultMessage: '获取验证码',
+                    });
+                  }
                   return `${count} ${intl.formatMessage({
                     id: 'pages.getCaptchaSecondText',
                     defaultMessage: '获取验证码',
@@ -238,6 +284,7 @@ const Login = (props) => {
                   defaultMessage: '获取验证码',
                 });
               }}
+              phoneName="mobile"
               name="captcha"
               rules={[
                 {
@@ -249,9 +296,25 @@ const Login = (props) => {
                     />
                   ),
                 },
+                {
+                  validator: async (rule, value) => validateCaptcha(rule, value)
+                },
               ]}
               /* eslint-disable-next-line no-unused-vars */
               onGetCaptcha={async (mobile) => {
+                if (mobileIsNull) {
+                  setVerify('error');
+                  message.error('请输入手机号！');
+                  return;
+                }
+
+                const res = await queryCaptchaMobile({mobile}); // 查询验证码，并在后台发送给手机
+
+                const {uuid : cuid} = res?.data?? {};
+                if (cuid) {
+                  setUuid(cuid);
+                }
+
                 message.success('获取验证码成功！');
               }}
             />
@@ -265,7 +328,7 @@ const Login = (props) => {
           <ProFormCheckbox noStyle name="autoLogin" checked={false} defaultChecked={false}>
             <FormattedMessage id="pages.login.rememberMe" defaultMessage="自动登录"/>
           </ProFormCheckbox>
-          <a
+          <a href={"/user/forget"}
             style={{
               float: 'right',
             }}
@@ -284,9 +347,9 @@ const Login = (props) => {
       </ProForm>
       <Space className={styles.other}>
         <FormattedMessage id="pages.login.loginWith" defaultMessage="快捷登录"/>
-        <AlipayCircleOutlined className={styles.icon}/>
-        <TaobaoCircleOutlined className={styles.icon}/>
-        <WeiboCircleOutlined className={styles.icon}/>
+        <Link to='/user/auth/wechat'><img src={wx} className={styles.icon} title={'微信扫码登录'} alt={'wechat'}/></Link>
+        <Link to='/user/auth/qq'><img src={qq} className={styles.icon} alt={'qq'}/></Link>
+        <Link to='/user/auth/weibo'><img src={wb} className={styles.icon} alt={'weibo'}/></Link>
       </Space>
     </div>
   );

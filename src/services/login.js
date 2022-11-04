@@ -31,6 +31,32 @@ export async function checkCaptcha(params) {
     });
 }
 
+export async function queryCaptchaMobile(params) {
+  return request(`${prefix}/authcode/code4mobile`, {
+    params
+  });
+}
+
+export async function queryCaptchaEmail(params) {
+  return request(`${prefix}/authcode/code4email`, {
+    params
+  });
+}
+
+export async function checkEmail(params) {
+  return request(`${prefix}/authcode/checkEmail`, {
+    method: 'POST',
+    data: params,
+  });
+}
+
+export async function resetPassword(params) {
+  return request(`${prefix}/login/reset`, {
+    method: 'POST',
+    data: params,
+  });
+}
+
 export async function refreshTokenService() {
   return request(`${prefix}/login/refresh`);
 }

@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {PageContainer} from '@ant-design/pro-layout';
-import { connect } from 'umi';
+import {connect} from 'umi';
 import {genTdkCrumbs} from "@/utils/utils";
 import Chapters from "@/components/InfoList/Chapters";
 import {fetchSeoCrumbs} from "@/pages/home/service";
@@ -19,7 +19,7 @@ const Info = (props) => {
     page, // 当前页号
     pageUrl, // 带分页号的url
     count,
-    contentType, // 内容类型: ${match.contentType}
+    contentType, // 行业门类: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
     postType,

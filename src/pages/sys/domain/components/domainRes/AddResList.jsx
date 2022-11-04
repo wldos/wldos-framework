@@ -76,8 +76,8 @@ const AddResList = (props) => {
           if (!res?.data?.total)
             message.warn('无资源可添加，请确认是否已定制应用');
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }

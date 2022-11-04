@@ -14,7 +14,7 @@ export async function removeEntity(params) {
     data: params,
   });
 }
-export async function removeEntitys(params) {
+export async function removeEntities(params) {
   return request(`${prefix}/admin/cms/category/deletes`, {
     method: 'DELETE',
     data: params,
@@ -50,4 +50,10 @@ export async function queryCategoryFromPlug(params) {
 }
 export async function queryTopCategory() {
   return request(`${prefix}/category/select`);
+}
+export async function infoFlag(params) {
+  return request(`${prefix}/admin/cms/term/infoFlags`, {
+    method: 'POST',
+    data: params,
+  });
 }

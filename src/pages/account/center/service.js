@@ -7,3 +7,10 @@ export async function queryFakeList(params) {
     params,
   });
 }
+
+export async function saveTags(tags) {
+  return request(`${prefix}/user/conf/tags`, {
+    method: 'POST',
+    data: tags,
+  });
+}

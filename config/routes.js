@@ -16,6 +16,14 @@ const routes = [
             redirect: '/user/login',
           },
           {
+            path: '/user/auth/:authType',
+            component: './user/login/authcode',
+          },
+          {
+            path: '/user/auth/login/:authType',
+            component: './user/login/auth2'
+          },
+          {
             //   name: 'register-result',
             //   icon: 'smile',
             path: '/user/register-result',
@@ -26,6 +34,14 @@ const routes = [
             //   icon: 'smile',
             path: '/user/register',
             component: './user/register',
+          },
+          {
+            path: '/user/active/verify=:verify',
+            component: './user/active'
+          },
+          {
+            path: '/user/forget',
+            component: './user/forget',
           },
           {
             component: '404',
@@ -76,6 +92,10 @@ const routes = [
               {
                 path: '/admin/sys/options',
                 component: './sys/config',
+              },
+              {
+                path: '/admin/sys/reg',
+                component: './sys/reg',
               },
             ],
           },

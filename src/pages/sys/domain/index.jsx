@@ -338,8 +338,8 @@ const DomainList = () => {
 
   const copy = "<p>\n" +
     "<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37xxxx20xxxxx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\n" +
-    "<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> 鲁公网安备 3701xxx20xxxxx号</a>&nbsp;\n" +
-    "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">鲁ICP备2xx1xxxx号</a>\n" +
+    "<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> X公网安备 3701xxx20xxxxx号</a>&nbsp;\n" +
+    "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">XICP备2xx1xxxx号</a>\n" +
     "<a href=\"https://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n" +
     "<a href=\"https://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n" +
     "</p>";
@@ -539,6 +539,21 @@ const DomainList = () => {
       width: '12%'
     },
     {
+      title: '网站口号',
+      dataIndex: 'slogan',
+      hideInSearch: true,
+      hideInTable: true,
+      formItemProps: {
+        rules: [
+          {
+            max: 25,
+            type: 'string',
+            message: '最多25个字',
+          },
+        ],
+      },
+    },
+    {
       title: '公司',
       dataIndex: 'comId',
       filters: true,
@@ -567,7 +582,7 @@ const DomainList = () => {
       title: '别名',
       dataIndex: 'cnameDomain',
     },
-          {
+    {
       title: '底部栏目',
       dataIndex: 'foot',
       hideInSearch: true,
@@ -576,8 +591,8 @@ const DomainList = () => {
       renderFormItem: () => (<Input.TextArea
         rows={4}
       />)
-          },
-          {
+    },
+    {
       title: '友情链接',
       dataIndex: 'flink',
       hideInSearch: true,
@@ -586,7 +601,7 @@ const DomainList = () => {
       renderFormItem: () => (<Input.TextArea
         rows={4}
       />)
-          },
+    },
     {
       title: '版权信息',
       dataIndex: 'copy',
@@ -666,8 +681,8 @@ const DomainList = () => {
           });
 
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
@@ -711,7 +726,7 @@ const DomainList = () => {
         setPath('');
         setLogoUrl('');
       }}
-                  modalVisible={createModalVisible}>
+        modalVisible={createModalVisible}>
         <ProTable
           onSubmit={async (value) => {
             const success = await handleAdd({...value, siteLogo: logoPath});

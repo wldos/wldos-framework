@@ -25,7 +25,7 @@ const Archives = (props) => {
     page, // 当前页号
     pageUrl, // 带分页号的url
     pageName, // 侧边栏定位页名称: 'product'|'archive'|'tag'...
-    contentType, // 内容类型: ${match.contentType}
+    contentType, // 行业门类: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
   } = props;
 
@@ -62,6 +62,7 @@ const Archives = (props) => {
 
   useEffect(async () => {
     setLoading(true);
+
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: page || 1,

@@ -445,8 +445,8 @@ const ResourceList = () => {
             filter: {...filter, "resourceType":["button","menu"]}
           });
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
@@ -486,18 +486,17 @@ const ResourceList = () => {
         </FooterToolbar>
       )}
       {createModalVisible && <CreateForm
-          onSubmit={async (value) => {
+        onSubmit={async (value) => {
         const success = await handleAdd(value);
 
-            if (success) {
-              handleModalVisible(false);
-              setParentId('0');
-
-              if (actionRef.current) {
-                actionRef.current.reload();
-              }
+        if (success) {
+            handleModalVisible(false);
+            setParentId('0');
+            if (actionRef.current) {
+              actionRef.current.reload();
             }
-          }}
+          }
+        }}
         onCancel={() => {
           handleModalVisible(false);
           setParentId('0');
@@ -509,26 +508,26 @@ const ResourceList = () => {
         parentId={parentId}
       />}
       {createSimpleVisible && <SimpleForm
-          onSubmit={async (value) => {
+        onSubmit={async (value) => {
           const success = await handleSimpleAdd(value);
 
-            if (success) {
-              handleSimpleVisible(false);
-            setParentId('0');
-              if (actionRef.current) {
-                actionRef.current.reload();
-              }
-            }
-          }}
-          onCancel={() => {
+          if (success) {
             handleSimpleVisible(false);
+            setParentId('0');
+            if (actionRef.current) {
+              actionRef.current.reload();
+            }
+          }
+        }}
+        onCancel={() => {
+          handleSimpleVisible(false);
           setParentId('0');
-          }}
-          modalVisible={createSimpleVisible}
-          apps={apps}
-          templates={templates}
-          contTypes={contTypes}
-          categories={categories}
+        }}
+        modalVisible={createSimpleVisible}
+        apps={apps}
+        templates={templates}
+        contTypes={contTypes}
+        categories={categories}
         menus={menus}
         parentId={parentId}
       />}

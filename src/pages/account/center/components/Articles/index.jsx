@@ -19,7 +19,7 @@ const Articles = (props) => {
     dispatch,
     count = 16, // 初始页内记录数: 16
     url, // location url: ${match.url}
-    contentType, // 内容类型: ${match.contentType}
+    contentType, // 行业门类: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
     postType = 'chapter', // 默认查询作品

@@ -14,12 +14,6 @@ export async function removeEntity(params) {
     data: params,
   });
 }
-export async function removeEntitys(params) {
-  return request(`${prefix}/admin/cms/category/deletes`, {
-    method: 'DELETE',
-    data: params,
-  });
-}
 export async function addEntity(params) {
   return request(`${prefix}/admin/cms/tag/add`, {
     method: 'POST',

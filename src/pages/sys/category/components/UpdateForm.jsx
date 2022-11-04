@@ -3,6 +3,7 @@ import {Button, Form, Input, Modal, Select, TreeSelect} from 'antd';
 
 const FormItem = Form.Item;
 const {TextArea} = Input;
+const {Option} = Select;
 
 const formLayout = {
   labelCol: {
@@ -51,6 +52,20 @@ const UpdateForm = (props) => {
           <Input placeholder="请输入,最多50个字！"/>
         </FormItem>
         <FormItem
+          name="displayOrder"
+          label="展示顺序"
+          rules={[
+            {
+              required: true,
+              message: '展示顺序1~100！',
+              pattern: '^([1-9]|[1-9]\\d|100)$',
+              max: 3,
+            },
+          ]}
+        >
+          <Input placeholder="请输入数字"/>
+        </FormItem>
+        <FormItem
           name="slug"
           label="分类别名"
           rules={[
@@ -67,7 +82,7 @@ const UpdateForm = (props) => {
         >
           <Input placeholder="请输入,最多200个字符！"/>
         </FormItem>
-        <FormItem name="contentId" label="内容类型">
+        <FormItem name="contentId" label="行业门类">
           <Select
             style={{
               width: '100%',
@@ -91,6 +106,16 @@ const UpdateForm = (props) => {
             treeNodeFilterProp="title"
           />
         </FormItem>
+        <FormItem name="isValid" label="分类状态">
+          <Select
+            style={{
+              width: '100%',
+            }}
+          >
+            <Option value="1">有效</Option>
+            <Option value="0">无效</Option>
+          </Select>
+        </FormItem>
         <FormItem
           name="description"
           label="分类描述"
@@ -103,6 +128,16 @@ const UpdateForm = (props) => {
           ]}
         >
           <TextArea rows={4} placeholder="请输入描述"/>
+        </FormItem>
+        <FormItem name="infoFlag" label="信息发布状态">
+          <Select
+            style={{
+              width: '100%',
+            }}
+          >
+            <Option value="1">开</Option>
+            <Option value="0">关</Option>
+          </Select>
         </FormItem>
       </>
     );
@@ -133,10 +168,13 @@ const UpdateForm = (props) => {
         form={form}
         initialValues={{
           name: props.values.name,
+          displayOrder: props.values.displayOrder,
           slug: props.values.slug,
           contentId: props.values.contentId,
+          isValid: props.values.isValid,
           description: props.values.description,
           parentId: props.values.parentId,
+          infoFlag: props.values.infoFlag,
           id: props.values.id,
         }}
       >

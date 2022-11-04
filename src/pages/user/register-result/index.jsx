@@ -7,10 +7,10 @@ import {mailist} from "@/pages/user/register-result/maillist";
 const actions = (location) => {
     const account = location.state ? location.state.account : 'support@zhiletu.com';
     const mail = account.indexOf('@') > -1 ? account.substring(account.indexOf('@') + 1) : 'zhiletu.com';
-    const target = mailist[mail] || 'https://www.zhiletu.com'
+    const target = mailist[mail] || 'https://www.zhiletu.com';
     return (
         <div className={styles.actions}>
-            <a href={target} target="_blank">
+            <a href={target} target="_blank" rel="noreferrer">
                 <Button size="large" type="primary">
                     <FormattedMessage
                         id="userRegister-result.register-result.view-mailbox"/>
@@ -24,7 +24,7 @@ const actions = (location) => {
             </Link>
         </div>
     );
-}
+};
 
 const RegisterResult = ({location}) => {
     const intl = useIntl();
@@ -48,6 +48,6 @@ const RegisterResult = ({location}) => {
             extra={actions(location)}
         />
     );
-}
+};
 
 export default RegisterResult;

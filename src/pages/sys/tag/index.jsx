@@ -1,5 +1,5 @@
 import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
-import {Button, Divider, Drawer, message, Popconfirm} from 'antd';
+import {Button, Divider, Drawer, Popconfirm} from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
@@ -7,107 +7,16 @@ import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
-  addEntity,
   queryPage,
-  removeEntity,
-  removeEntitys,
-  updateEntity
 } from './service';
-import {fetchEnumContType, fetchSelectContId} from "@/services/content";
-
-/**
- * 添加节点
- * @param fields
- */
-const handleAdd = async (fields) => {
-  const hide = message.loading('正在添加');
-
-  try {
-    await addEntity({...fields});
-    hide();
-    message.success('添加成功');
-    return true;
-  } catch (error) {
-    hide();
-    message.error('添加失败请重试！');
-    return false;
-  }
-};
-
-/**
- * 更新节点
- * @param fields
- */
-const handleUpdate = async (fields) => {
-  const hide = message.loading('正在配置');
-
-  try {
-    await updateEntity({
-      name: fields.name,
-      contentId: fields.contentId,
-      slug: fields.slug,
-      id: fields.id,
-      parentId: fields.parentId,
-      termTypeId: fields.termTypeId,
-      description: fields.description,
-    });
-    hide();
-    message.success('配置成功');
-    return true;
-  } catch (error) {
-    hide();
-    message.error('配置失败请重试！');
-    return false;
-  }
-};
-
-/**
- *  批量删除
- * @param selectedRows
- */
-const handleRemove = async (selectedRows) => {
-  const hide = message.loading('正在删除');
-  if (!selectedRows) return true;
-  try {
-    await removeEntitys({
-      ids: selectedRows.map((row) => {
-        return {id: row.id, termTypeId: row.termTypeId,};
-      }),
-    });
-    hide();
-    message.success('删除成功，即将刷新');
-    return true;
-  } catch (error) {
-    hide();
-    message.error('删除失败，请重试');
-    return false;
-  }
-};
-/**
- *  删除节点
- */
-const handleRemoveOne = async (fields) => {
-  if (!fields) return true;
-
-  if (fields.children) {
-    message.info("存在子节点，请先删除子节点");
-    return true;
-  }
-  const hide = message.loading('正在删除');
-  try {
-    await removeEntity({
-      id: fields.id,
-      termTypeId: fields.termTypeId,
-    });
-    hide();
-    message.success('删除成功，即将刷新');
-    return true;
-  } catch (error) {
-    hide();
-    message.error('删除失败，请重试');
-    return false;
-  }
-};
+import {fetchEnumContId, fetchSelectContId} from "@/services/content";
+import {
+  handleAdd,
+  handleInfoFlag,
+  handleRemove,
+  handleRemoveOne,
+  handleUpdate
+} from "@/pages/sys/category";
 
 const CategoryList = () => {
   const [createModalVisible, handleModalVisible] = useState(false);
@@ -121,11 +30,11 @@ const CategoryList = () => {
   const [contents, setContents] = useState({});
 
   useEffect(async () => {
-    const res = await fetchEnumContType();
+    const res = await fetchEnumContId();
 
     if (res?.data) {
       setContents(res.data);
-        }
+    }
 
     const resSel = await fetchSelectContId();
 
@@ -137,7 +46,6 @@ const CategoryList = () => {
     {
       title: '标签名称',
       dataIndex: 'name',
-      tip: '内容类型不同，标签体系不同，一类标签体系称为一套标签法，比如文章标签、年谱标签、小说标签、教程标签',
       formItemProps: {
         rules: [
           {
@@ -156,7 +64,7 @@ const CategoryList = () => {
       },
     },
     {
-      title: '内容类型',
+      title: '行业分类',
       dataIndex: 'contentId',
       filters: true,
       onFilter: false,
@@ -180,6 +88,23 @@ const CategoryList = () => {
       },
     },
     {
+      title: '状态',
+      dataIndex: 'isValid',
+      hideInForm: true,
+      filters: true,
+      onFilter: false,
+      valueEnum: {
+        '0': {
+          text: '无效',
+          status: 'invalid',
+        },
+        '1': {
+          text: '有效',
+          status: 'valid',
+        },
+      },
+    },
+    {
       title: '标签描述',
       dataIndex: 'description',
       valueType: 'textarea',
@@ -193,6 +118,28 @@ const CategoryList = () => {
         ],
       },
       width: '20%'
+    },
+    {
+      title: '关联内容数',
+      dataIndex: 'count',
+      hideInForm: true,
+      hideInSearch: true
+    },
+    {
+      title: '信息发布状态',
+      dataIndex: 'infoFlag',
+      filters: true,
+      onFilter: false,
+      valueEnum: {
+        '0': {
+          text: '关',
+          status: 'invalid',
+        },
+        '1': {
+          text: '开',
+          status: 'valid',
+        },
+      },
     },
     {
       title: '操作',
@@ -209,7 +156,7 @@ const CategoryList = () => {
             配置
           </a>
           <Divider type="vertical"/>
-          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+          <Popconfirm title={`您确定要删除[${record.count > 0 ? '标签下存在内容' : ''}]？`} icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
                         await handleRemoveOne(record);
                         actionRef.current?.reloadAndRest?.();
@@ -238,12 +185,12 @@ const CategoryList = () => {
         request={async (params, sorter, filter) => {
           const res = await queryPage({
             ...params,
-            sorter: {...sorter, 'id': 'ascend',},
+            sorter: {...sorter, 'displayOrder': 'ascend',},
             filter
           });
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
@@ -272,36 +219,43 @@ const CategoryList = () => {
             </div>
           }
         >
-          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+          <Popconfirm title="您确定要删除[已关联内容的标签将被释放]？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
                         await handleRemove(selectedRowsState);
                         actionRef.current?.reloadAndRest?.();
                       }}>
             <Button>批量删除</Button>
           </Popconfirm>
+          <Popconfirm title="您确定取反信息发布状态[开、关状态互换]？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleInfoFlag(selectedRowsState);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量取反信息发布状态</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
-      <CreateForm onCancel={() => handleModalVisible(false)}
-                  modalVisible={createModalVisible}>
-        <ProTable
-          onSubmit={async (value) => {
-            const success = await handleAdd({...value, parentId});
+      {createModalVisible && <CreateForm
+        onSubmit={async (value) => {
+          const success = await handleAdd(value);
 
-            if (success) {
-              handleModalVisible(false);
-              setParentId('0');
-
-              if (actionRef.current) {
-                actionRef.current.reload();
-              }
+          if (success) {
+            handleModalVisible(false);
+            setParentId('0');
+            if (actionRef.current) {
+              actionRef.current.reload();
             }
-          }}
-          rowKey="id"
-          type="form"
-          columns={columns}
-        />
-      </CreateForm>
+          }
+        }}
+        onCancel={() => {
+          handleModalVisible(false);
+          setParentId('0');
+        }}
+        modalVisible={createModalVisible}
+        contentList={contentList}
+        parentId={parentId}
+      />}
       {stepFormValues && Object.keys(stepFormValues).length ? (
         <UpdateForm
           onSubmit={async (value) => {

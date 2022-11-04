@@ -67,55 +67,55 @@ const SimpleForm = (props) => {
           <Input placeholder="请输入，不能为空，最多25个字！"/>
         </FormItem>
         <FormItem name="tempType" label="模板"
-         rules={[
-           {
-             required: true,
-             message: '请设置模板'
-           },
-         ]}
+                  rules={[
+                    {
+                      required: true,
+                      message: '请设置模板'
+                    },
+                  ]}
         >
-            <Select
-              style={{
-                width: '100%',
-              }}
-              filterOption={(input, option) =>
-                option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-              }
+          <Select
+            style={{
+              width: '100%',
+            }}
+            filterOption={(input, option) =>
+              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
 
-              options={templates}
-            >
-            </Select>
-          </FormItem>
-          <FormItem name="contType" label="内容类型"
-            rules={[
-              {
-                required: true,
-                message: '请设置内容类型'
-              },
-            ]}
+            options={templates}
           >
-            <Select
-              style={{
-                width: '100%',
-              }}
-              filterOption={(input, option) =>
-                option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-              }
+          </Select>
+        </FormItem>
+        <FormItem name="contType" label="行业门类"
+                  rules={[
+                    {
+                      required: true,
+                      message: '请设置行业门类'
+                    },
+                  ]}
+        >
+          <Select
+            style={{
+              width: '100%',
+            }}
+            filterOption={(input, option) =>
+              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+            }
 
-              options={contTypes}
-            >
-            </Select>
-          </FormItem>
-          <FormItem name="termTypeId" label="分类目录"
-            rules={[
-              {
+            options={contTypes}
+          >
+          </Select>
+        </FormItem>
+        <FormItem name="termTypeId" label="分类目录"
+                  rules={[
+                    {
                       required: false,
                       message: '请设置分类目录'
-              },
-            ]}
-          >
-            <TreeSelect {...typeProps} />
-          </FormItem>
+                    },
+                  ]}
+        >
+          <TreeSelect {...typeProps} />
+        </FormItem>
         <FormItem
           name="icon"
           label="icon名称"

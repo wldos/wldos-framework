@@ -33,7 +33,7 @@ const AdminLayout = (props) => {
     loading,
   } = props;
 
-  const [site, setSite] = useState({title: '', keywords: '', description: '', logo: '',});
+  const [site, setSite] = useState({title: '', keywords: '', description: '', logo: '', version: ''});
   const [collapsed, setCollapsed] = useState(false);
 
   /**
@@ -64,9 +64,9 @@ const AdminLayout = (props) => {
     const res =  await querySiteSeo();
 
     if (res && res.data) {
-      const {siteTitle, siteDescription, siteLogo} = res.data;
+      const {siteTitle, siteDescription, siteLogo, version} = res.data;
 
-      setSite({title: `${siteTitle}_${siteDescription}`, logo: siteLogo});
+      setSite({title: `${siteTitle}_${siteDescription}`, logo: siteLogo, version});
     }
   }, []);
 
@@ -122,7 +122,7 @@ const AdminLayout = (props) => {
           return lgo;
         }}
         // pageTitleRender={(props) => { console.log('pageTitleRender>>>', props); return 'wldos'; }}
-        footerRender={() => wldosFooterDom}
+        footerRender={() => wldosFooterDom(site.version)}
         rightContentRender={() => <RightContent/>}
         postMenuData={(menu) => { // 在显示前对菜单数据进行查看，修改不会触发重新渲染
           menuDataRef.current = menu || [];

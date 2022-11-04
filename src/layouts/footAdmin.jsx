@@ -2,9 +2,9 @@ import { DefaultFooter } from '@ant-design/pro-layout';
 import { GithubOutlined } from '@ant-design/icons';
 import React from 'react';
 
-const wldosFooterDom = (
+const wldosFooterDom = (version) => (
   <DefaultFooter
-    copyright={`${new Date().getFullYear()} WLDOS 云管端解决方案 V1.0.1`}
+    copyright={`${new Date().getFullYear()} WLDOS 云管端解决方案 ${version?? 'V1.0.1'}`}
     links={[
       {
         key: 'wldos',

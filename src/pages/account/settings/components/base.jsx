@@ -293,6 +293,40 @@ class BaseView extends Component {
               />
             </Form.Item>
             <Form.Item
+              name="title"
+              label={
+                <FormattedMessage id="account.basic.title"
+                                  defaultMessage="Title"/>
+              }
+              rules={[
+                {
+                  required: false,
+                  message: <FormattedMessage
+                    id="account.basic.title-message"
+                    defaultMessage="Please input your Title!"/>
+                },
+              ]}
+            >
+              <Input/>
+            </Form.Item>
+            <Form.Item
+              name="company"
+              label={
+                <FormattedMessage id="account.basic.group"
+                                  defaultMessage="Group"/>
+              }
+              rules={[
+                {
+                  required: false,
+                  message: <FormattedMessage
+                    id="account.basic.group-message"
+                    defaultMessage="Please input your Group!"/>
+                },
+              ]}
+            >
+              <Input/>
+            </Form.Item>
+            <Form.Item
               name="country"
               label={
                 <FormattedMessage id="account.basic.country"

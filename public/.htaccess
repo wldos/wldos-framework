@@ -13,6 +13,7 @@ RewriteRule ^(.*)$ https://www.wldos.com$1 [L,R=301]
    RewriteCond %{HTTP_HOST} ^xiupu.cc [NC]
    RewriteRule ^(.*)$ https://www.xiupu.cc$1 [L,R=301]
 </IfModule>
+
 <IfModule mod_rewrite.c>
 RewriteCond %{HTTP_HOST} ^xynp.com [NC]
 RewriteRule ^(.*)$ https://www.xynp.com$1 [L,R=301]

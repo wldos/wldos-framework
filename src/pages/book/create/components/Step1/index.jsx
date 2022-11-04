@@ -36,15 +36,15 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
 
   return item.children && <List
     className={styles.itemList}
-        dataSource={item.children || []}
+    dataSource={item.children || []}
     grid={{ gutter: 16, xs: mLen, sm: mLen, md: len, lg: len, xl: len, xxl: len, }}
-        renderItem={(it) => (
-          <List.Item>
-            <a onClick={async () => finishCategory(it.key, it.title)}>
-              {it.title}
-            </a>
-          </List.Item>
-        )}
+    renderItem={(it) => (
+      <List.Item>
+        <a onClick={async () => finishCategory(it.key, it.title)}>
+          {it.title}
+        </a>
+      </List.Item>
+    )}
   />;
   };
 

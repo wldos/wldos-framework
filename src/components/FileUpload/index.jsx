@@ -19,15 +19,15 @@ export const UploadView = ({uploadTitle, buttonTitle, src, params = {}, beforeUp
       {src && <img src={src} alt="file"/>}
     </div>
     <Upload name="file"
-            showUploadList={false}
+      showUploadList={false}
       beforeUpload={(file) => { // @todo 其他全局前置约束，由后台同一配置驱动，前台获取结果
         if (params.accept.indexOf(`.${file.type.substring(file.type.indexOf('/')+1, file.type.length)}`) === -1)
           return message.error('不允许的文件类型').then(() => false)
         return beforeUp(file);
       }}
-            onChange={onChange}
+      onChange={onChange}
       action={`${prefix}/file/store`}
-            {...params}
+      {...params}
     >
       <div className={styles.button_view}>
         <Button>
@@ -48,14 +48,14 @@ export const upParams = (width, height) => {
     // multiple: true,
     accept: '.jpg,.png,.gif,.jpeg,.bmp', // @todo 后期从后台配置获取，由后台驱动
     headers: {
-      'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
+      'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
       'domain-wldos': getDomain(),
     },
   } : {
     // multiple: true,
     accept: '.jpg,.png,.gif,.jpeg,.bmp',
     headers: {
-      'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
+      'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
       'domain-wldos': getDomain(),
     },
     params: {width, height},

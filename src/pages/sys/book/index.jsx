@@ -99,7 +99,7 @@ const BookList = () => {
 
     if (res?.data) {
       setContTypes(res.data);
-      }
+    }
   }, []);
 
   const enumTerms = (tags = [], contentType = '', classType = 'tag') => {
@@ -129,7 +129,7 @@ const BookList = () => {
       },
     },
     {
-      title: '内容类型',
+      title: '行业门类',
       dataIndex: 'contentType',
       hideInForm: true,
       filters: true,
@@ -265,8 +265,8 @@ const BookList = () => {
             sorter,
             filter});
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }

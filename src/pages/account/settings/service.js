@@ -30,3 +30,21 @@ export async function updateMobile(params) {
     data: params,
   });
 }
+export async function updateSecQuest(params) {
+  return request(`${prefix}/login/secQuest`, {
+    method: 'POST',
+    data: params,
+  });
+}
+export async function updateBakEmail(params) {
+  return request(`${prefix}/login/bakEmail`, {
+    method: 'POST',
+    data: params,
+  });
+}
+export async function updateMFA(params) {
+  return request(`${prefix}/login/mfa`, {
+    method: 'POST',
+    data: params,
+  });
+}

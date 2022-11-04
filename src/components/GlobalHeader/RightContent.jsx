@@ -92,6 +92,6 @@ const GlobalHeaderRight = (props) => {
 export default connect(({ user, settings }) => ({
   currentUser: user.currentUser,
   route: user.route,
-theme: settings.navTheme,
-layout: settings.layout,
+  theme: settings.navTheme,
+  layout: settings.layout,
 }))(GlobalHeaderRight);

@@ -3,8 +3,14 @@ import React, { Component } from 'react';
 import {List, message} from 'antd';
 import Passwd from "@/pages/account/settings/components/Passwd";
 import {encryptByAES} from "@/utils/utils";
-import {updateMobile, updatePasswd} from "@/pages/account/settings/service";
+import {
+  updateBakEmail,
+  updateMobile,
+  updatePasswd, updateSecQuest
+} from "@/pages/account/settings/service";
 import Mobile from "@/pages/account/settings/components/Mobile";
+import Email from "@/pages/account/settings/components/Email";
+import SecQuest from "@/pages/account/settings/components/SecQuest";
 
 const passwordStrength = {
   strong: (
@@ -71,6 +77,52 @@ const changeMobile = async (values) => {
   }
 };
 
+const changeSecQuest = async (values) => {
+  const {oldSecQuest, id, secQuest} = values;
+
+  try {
+    const res = await updateSecQuest({
+      oldSecQuest, id, secQuest
+    });
+
+    if (res && res.data) {
+      const {status, news} = res.data;
+      if (status === 'error'){
+        message.error(news);
+        return false;
+      }
+    }
+    message.info("修改成功！");
+    return true;
+  } catch (error) {
+    message.error('修改失败请重试！');
+    return false;
+  }
+};
+
+const changeEmail = async (values) => {
+  const {oldBakEmail, id, bakEmail} = values;
+
+  try {
+    const res = await updateBakEmail({
+      oldBakEmail, id, bakEmail
+    });
+
+    if (res && res.data) {
+      const {status, news} = res.data;
+      if (status === 'error'){
+        message.error(news);
+        return false;
+      }
+    }
+    message.info("修改成功！");
+    return true;
+  } catch (error) {
+    message.error('修改失败请重试！');
+    return false;
+  }
+};
+
 class SecurityView extends Component {
   constructor(props) {
     super(props);
@@ -78,6 +130,8 @@ class SecurityView extends Component {
       modalVisible: false,
       formValues: {},
       mobileVisible: false,
+      questVisible: false,
+      emailVisible: false
     };
   }
 
@@ -88,16 +142,9 @@ class SecurityView extends Component {
     });
   };
 
-  setPasswd = (visible, u) => {
+  setVisible = (visible, u) => {
     this.setState({
-      modalVisible: visible,
-      formValues: u,
-    });
-  };
-
-  setMobile = (visible, u) => {
-    this.setState({
-      mobileVisible: visible,
+      ...visible,
       formValues: u,
     });
   };
@@ -112,7 +159,7 @@ class SecurityView extends Component {
         </>
       ),
       actions: [
-        <a key="Modify" onClick={() => this.setPasswd(true, u)} >
+        <a key="Modify" onClick={() => this.setVisible({modalVisible: true}, u)} >
           <FormattedMessage id="account.security.modify" defaultMessage="Modify" />
         </a>,
       ],
@@ -121,32 +168,32 @@ class SecurityView extends Component {
       title: <FormattedMessage id="account.security.phone" />,
       description: <><FormattedMessage id="account.security.phone-description" />{u.sec?.mobile?? '未设置'}</>,
       actions: [
-        <a key="Modify" onClick={() => this.setMobile(true, u)}>
+        <a key="Modify" onClick={() => this.setVisible({mobileVisible: true}, u)}>
           <FormattedMessage id="account.security.modify" defaultMessage="Modify" />
         </a>,
       ],
     },
     {
       title: <FormattedMessage id="account.security.question" />,
-      description: <FormattedMessage id="account.security.question-description" />,
+      description: <><FormattedMessage id="account.security.question-description" />{u.sec?.secQuest?? '未设置'}</>,
       actions: [
-        <a key="Set" onClick={() => alert('暂未实现')}>
+        <a key="Set" onClick={() => this.setVisible({questVisible: true}, u)}>
           <FormattedMessage id="account.security.set" defaultMessage="Set" />
         </a>,
       ],
     },
     {
       title: <FormattedMessage id="account.security.email" />,
-      description: <><FormattedMessage id="account.security.email-description" />{'c***wldos.com'}</>,
+      description: <><FormattedMessage id="account.security.email-description" />{u.sec?.bakEmail?? '未设置'}</>,
       actions: [
-        <a key="Modify" onClick={() => alert('暂未实现')}>
+        <a key="Modify" onClick={() => this.setVisible({emailVisible: true}, u)}>
           <FormattedMessage id="account.security.modify" defaultMessage="Modify" />
         </a>,
       ],
     },
     {
       title:  <FormattedMessage id="account.security.mfa" />,
-      description: <FormattedMessage id="account.security.mfa-description" />,
+      description: <><FormattedMessage id="account.security.mfa-description" />{u.sec?.mfa?? '未设置'}</>,
       actions: [
         <a key="bind" onClick={() => alert('暂未实现')}>
           <FormattedMessage id="account.security.bind" defaultMessage="Bind" />
@@ -163,7 +210,7 @@ class SecurityView extends Component {
 
     const data = this.getData(currentUser);
 
-    const {modalVisible, formValues, mobileVisible} = this.state;
+    const {modalVisible, formValues, mobileVisible, questVisible, emailVisible} = this.state;
 
     return (
       <>
@@ -182,13 +229,13 @@ class SecurityView extends Component {
               const success = await changePasswd(value);
 
               if (success) {
-                this.setPasswd(false, {});
+                this.setVisible({modalVisible: false}, {});
 
                 this.updateCurrent();
               }
             }}
             onCancel={() => {
-              this.setPasswd(false, {});
+              this.setVisible({modalVisible: false}, {});
             }}
             modalVisible={modalVisible}
             values={formValues}
@@ -200,15 +247,51 @@ class SecurityView extends Component {
               const success = await changeMobile(value);
 
               if (success) {
-                this.setMobile(false, {});
+                this.setVisible({mobileVisible: true}, {});
 
                 this.updateCurrent();
               }
             }}
             onCancel={() => {
-              this.setMobile(false, {});
+              this.setVisible({mobileVisible: false}, {});
             }}
             modalVisible={mobileVisible}
+            values={formValues}
+          />
+        ) : null}
+        {formValues && Object.keys(formValues).length ? (
+          <SecQuest
+            onSubmit={async (value) => {
+              const success = await changeSecQuest(value);
+
+              if (success) {
+                this.setVisible({questVisible: false}, {});
+
+                this.updateCurrent();
+              }
+            }}
+            onCancel={() => {
+              this.setVisible({questVisible: false}, {});
+            }}
+            modalVisible={questVisible}
+            values={formValues}
+          />
+        ) : null}
+        {formValues && Object.keys(formValues).length ? (
+          <Email
+            onSubmit={async (value) => {
+              const success = await changeEmail(value);
+
+              if (success) {
+                this.setVisible({emailVisible: false}, {});
+
+                this.updateCurrent();
+              }
+            }}
+            onCancel={() => {
+              this.setVisible({emailVisible: false}, {});
+            }}
+            modalVisible={emailVisible}
             values={formValues}
           />
         ) : null}

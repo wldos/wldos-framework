@@ -7,7 +7,7 @@ import Category from "@/pages/home/components/Category";
 const Index = (props) => {
   const {match: {params: {slugCategory, page}, url : pageUrl, }, route,} = props;
 
-  const {category, content, module} = route && route['/'] || {}; // 取出路由信息：模板名称、内容类型、分类目录
+  const {category, content, module} = route && route['/'] || {}; // 取出路由信息：模板名称、行业门类、分类目录
 
   const state = {contentType: content, slugTerm: category?? slugCategory, url: '/', pageUrl, page};
 

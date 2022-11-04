@@ -9,7 +9,7 @@ const UserLayout = (props) => {
   const {
     dispatch,
     children,
-    site = {siteTitle: '', siteDescription: '', siteLogo: ''},
+    site = {siteTitle: '', siteDescription: '', siteLogo: '', version: 'V1.0.1'},
   } = props;
   const [slogan, setSlogan] = useState('');
 
@@ -54,7 +54,7 @@ const UserLayout = (props) => {
           </div>
           {children}
         </div>
-        {wldosFooterDom}
+        {wldosFooterDom(site.version)}
       </div>
     </HelmetProvider>
   );

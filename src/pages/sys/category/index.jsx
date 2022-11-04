@@ -7,15 +7,15 @@ import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {
-  addEntity,
+  addEntity, infoFlag,
   queryLayerCategory,
   queryPage,
   removeEntity,
-  removeEntitys,
+  removeEntities,
   updateEntity
 } from './service';
 import {
-  fetchEnumContType,
+  fetchEnumContId,
   fetchSelectContId
 } from "@/services/content";
 
@@ -23,12 +23,16 @@ import {
  * 添加节点
  * @param fields
  */
-const handleAdd = async (fields) => {
+export const handleAdd = async (fields) => {
   const hide = message.loading('正在添加');
 
   try {
-    await addEntity({...fields});
+    const res = await addEntity({...fields});
     hide();
+    if (res?.data !== 'ok'){
+      message.error(res.data);
+      return false;
+    }
     message.success('添加成功');
     return true;
   } catch (error) {
@@ -42,18 +46,21 @@ const handleAdd = async (fields) => {
  * 更新节点
  * @param fields
  */
-const handleUpdate = async (fields) => {
+export const handleUpdate = async (fields) => {
   const hide = message.loading('正在配置');
 
   try {
     await updateEntity({
       name: fields.name,
+      displayOrder: fields.displayOrder,
       contentId: fields.contentId,
       slug: fields.slug,
       id: fields.id,
       parentId: fields.parentId,
       termTypeId: fields.termTypeId,
+      isValid: fields.isValid,
       description: fields.description,
+      infoFlag: fields.infoFlag
     });
     hide();
     message.success('配置成功');
@@ -69,15 +76,15 @@ const handleUpdate = async (fields) => {
  *  批量删除
  * @param selectedRows
  */
-const handleRemove = async (selectedRows) => {
+export const handleRemove = async (selectedRows) => {
   const hide = message.loading('正在删除');
   if (!selectedRows) return true;
   try {
-    await removeEntitys({
-      ids: selectedRows.map((row) => {
+    await removeEntities(
+      selectedRows.map((row) => {
         return {id: row.id, termTypeId: row.termTypeId,};
       }),
-    });
+    );
     hide();
     message.success('删除成功，即将刷新');
     return true;
@@ -90,7 +97,7 @@ const handleRemove = async (selectedRows) => {
 /**
  *  删除节点
  */
-const handleRemoveOne = async (fields) => {
+export const handleRemoveOne = async (fields) => {
   if (!fields) return true;
 
   if (fields.children) {
@@ -112,6 +119,28 @@ const handleRemoveOne = async (fields) => {
     return false;
   }
 };
+/**
+ *  批量取反信息发布状态
+ * @param selectedRows
+ */
+export const handleInfoFlag = async (selectedRows) => {
+  const hide = message.loading('正在取反');
+  if (!selectedRows) return true;
+  try {
+    await infoFlag(
+      selectedRows.map((row) => {
+        return row.id;
+      }),
+    );
+    hide();
+    message.success('取反成功，即将刷新');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('取反失败，请重试');
+    return false;
+  }
+};
 
 const CategoryList = () => {
   const [createModalVisible, handleModalVisible] = useState(false);
@@ -126,11 +155,11 @@ const CategoryList = () => {
   const [contents, setContents] = useState({});
 
   useEffect(async () => {
-    const res = await fetchEnumContType();
+    const res = await fetchEnumContId();
 
     if (res?.data) {
       setContents(res.data);
-        }
+    }
 
     const resSel = await fetchSelectContId();
 
@@ -146,7 +175,6 @@ const CategoryList = () => {
     {
       title: '分类名称',
       dataIndex: 'name',
-      tip: '内容类型不同，分类体系不同，一类分类体系称为一套分类法，比如文章分类、年谱分类、小说分类、教程分类',
       formItemProps: {
         rules: [
           {
@@ -165,7 +193,14 @@ const CategoryList = () => {
       },
     },
     {
-      title: '内容类型',
+      title: '展示顺序',
+      dataIndex: 'displayOrder',
+      hideInSearch: true,
+      hideInForm: true,
+      sorter: true,
+    },
+    {
+      title: '行业门类',
       dataIndex: 'contentId',
       filters: true,
       onFilter: false,
@@ -189,6 +224,23 @@ const CategoryList = () => {
       },
     },
     {
+      title: '状态',
+      dataIndex: 'isValid',
+      hideInForm: true,
+      filters: true,
+      onFilter: false,
+      valueEnum: {
+        '0': {
+          text: '无效',
+          status: 'invalid',
+        },
+        '1': {
+          text: '有效',
+          status: 'valid',
+        },
+      },
+    },
+    {
       title: '分类描述',
       dataIndex: 'description',
       valueType: 'textarea',
@@ -202,6 +254,28 @@ const CategoryList = () => {
         ],
       },
       width: '20%'
+    },
+    {
+      title: '关联内容数',
+      dataIndex: 'count',
+      hideInForm: true,
+      hideInSearch: true
+    },
+    {
+      title: '信息发布状态',
+      dataIndex: 'infoFlag',
+      filters: true,
+      onFilter: false,
+      valueEnum: {
+        '0': {
+          text: '关',
+          status: 'invalid',
+        },
+        '1': {
+          text: '开',
+          status: 'valid',
+        },
+      },
     },
     {
       title: '操作',
@@ -232,7 +306,7 @@ const CategoryList = () => {
             配置
           </a>
           <Divider type="vertical"/>
-          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+          <Popconfirm title={`您确定要删除[${record.count > 0 ? '分类下存在内容' : ''}]？`} icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
                         await handleRemoveOne(record);
                         actionRef.current?.reloadAndRest?.();
@@ -261,12 +335,12 @@ const CategoryList = () => {
         request={async (params, sorter, filter) => {
           const res = await queryPage({
             ...params,
-            sorter: {...sorter, 'id': 'ascend',},
+            sorter: {...sorter, 'displayOrder': 'ascend',},
             filter
           });
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
@@ -295,36 +369,44 @@ const CategoryList = () => {
             </div>
           }
         >
-          <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+          <Popconfirm title="您确定要删除[包含内容的分类将被释放]？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
                         await handleRemove(selectedRowsState);
                         actionRef.current?.reloadAndRest?.();
                       }}>
             <Button>批量删除</Button>
           </Popconfirm>
+          <Popconfirm title="您确定取反信息发布状态[开、关状态互换]？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handleInfoFlag(selectedRowsState);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <Button>批量取反信息发布状态</Button>
+          </Popconfirm>
           <Button type="primary">批量导出</Button>
         </FooterToolbar>
       )}
-      <CreateForm onCancel={() => handleModalVisible(false)}
-                  modalVisible={createModalVisible}>
-        <ProTable
-          onSubmit={async (value) => {
-            const success = await handleAdd({...value, parentId});
+      {createModalVisible && <CreateForm
+        onSubmit={async (value) => {
+          const success = await handleAdd(value);
 
-            if (success) {
-              handleModalVisible(false);
-              setParentId('0');
-
-              if (actionRef.current) {
-                actionRef.current.reload();
-              }
+          if (success) {
+            handleModalVisible(false);
+            setParentId('0');
+            if (actionRef.current) {
+              actionRef.current.reload();
             }
-          }}
-          rowKey="id"
-          type="form"
-          columns={columns}
-        />
-      </CreateForm>
+          }
+        }}
+        onCancel={() => {
+          handleModalVisible(false);
+          setParentId('0');
+        }}
+        modalVisible={createModalVisible}
+        contentList={contentList}
+        categoryList={categoryList}
+        parentId={parentId}
+      />}
       {stepFormValues && Object.keys(stepFormValues).length ? (
         <UpdateForm
           onSubmit={async (value) => {

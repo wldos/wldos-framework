@@ -16,7 +16,7 @@ const InfoList = (props) => {
   const {
     dispatch,
     url, // location url: ${match.url}
-    contentType, // 内容类型: ${match.contentType}
+    contentType, // 行业门类: ${match.contentType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
     postType,

@@ -6,6 +6,7 @@ import { Link, connect } from 'umi';
 import InfoList from './components/InfoList';
 import styles from './Center.less';
 import Articles from "@/pages/account/center/components/Articles";
+import {saveTags} from "@/pages/account/center/service";
 
 const operationTabList = [
   {
@@ -81,24 +82,44 @@ const TagList = ({ tags }) => {
     }
   };
 
-  const handleInputChange = (e) => {
-    setInputValue(e.target.value);
+  const handleInputChange = (e) => { // 限制标签最大8个字符长度
+    setInputValue(e.target.value.slice(0, 8));
   };
 
-  const handleInputConfirm = () => {
-    let tempsTags = [...newTags];
+  const delTag = async (key) => {
+    let tempsTags = [];
 
-    if (inputValue && tempsTags.filter((tag) => tag.label === inputValue).length === 0) {
-      tempsTags = [
-        ...tempsTags,
-        {
-          key: `new-${tempsTags.length}`,
-          label: inputValue,
-        },
-      ];
+    const newTag = newTags.filter(tag => tag.key !== key);
+    const oldTag = tags.filter(tag => tag.key !== key);
+
+    if (newTag.length > 0) {
+      setNewTags(newTag);
+      tempsTags = [...tags, ...newTag];
+    } else {
+      tempsTags = [...oldTag, ...newTags];
     }
 
-    setNewTags(tempsTags);
+    // 后台保存
+    await saveTags(tempsTags);
+  };
+
+  const handleInputConfirm = async () => {
+    const tempsTags = [...tags, ...newTags];
+
+    if (inputValue && tempsTags.filter((tag) => tag.label === inputValue).length === 0) {
+
+      const newTag = {
+        key: `tag-${tempsTags.length}`,
+          label: inputValue,
+      };
+      tempsTags.push(newTag);
+
+      // 后台保存
+      await saveTags(tempsTags);
+
+      setNewTags([...newTags, newTag]);
+    }
+
     setInputVisible(false);
     setInputValue('');
   };
@@ -107,7 +128,7 @@ const TagList = ({ tags }) => {
     <div className={styles.tags}>
       <div className={styles.tagsTitle}>标签</div>
       {(tags || []).concat(newTags).map((item) => (
-        <Tag key={item.key}>{item.label}</Tag>
+        <Tag closable onClose={() => delTag(item.key)} key={item.key}>{item.label}</Tag>
       ))}
       {inputVisible && (
         <Input
@@ -210,7 +231,7 @@ class Center extends Component {
             marginRight: 8,
           }}
         />
-        {currentUser.group}
+        {currentUser.company}
       </p>
       <p>
         <HomeOutlined
@@ -263,7 +284,7 @@ class Center extends Component {
                   <div className={styles.avatarHolder}>
                     <img alt="" src={currentUser.avatar} />
                     <div className={styles.name}>{currentUser.nickname}</div>
-                    <div>{currentUser.signature}</div>
+                    <div>{currentUser.remark}</div>
                   </div>
                   {this.renderUserInfo(currentUser)}
                   <Divider dashed />
@@ -275,14 +296,14 @@ class Center extends Component {
                     dashed
                   />
                   <div className={styles.team}>
-                    <div className={styles.teamTitle}>团队</div>
+                    <div className={styles.teamTitle}>类别</div>
                     <Row gutter={36}>
-                      {currentUser.notice &&
-                        currentUser.notice.map((item) => (
+                      {currentUser.group &&
+                        currentUser.group.map((item) => (
                           <Col key={item.id} lg={24} xl={12}>
-                            <Link to={item.href}>
-                              <Avatar size="small" src={item.logo} />
-                              {item.member}
+                            <Link to={'#'}>
+                              <Avatar size="small" src={item.orgLogo} />
+                              {item.orgName}
                             </Link>
                           </Col>
                         ))}

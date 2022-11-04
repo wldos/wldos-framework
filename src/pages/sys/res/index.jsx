@@ -389,8 +389,8 @@ const ResourceList = () => {
             filter
           });
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
@@ -430,18 +430,17 @@ const ResourceList = () => {
         </FooterToolbar>
       )}
       {createModalVisible && <CreateForm
-          onSubmit={async (value) => {
+        onSubmit={async (value) => {
           const success = await handleAdd(value);
 
-            if (success) {
-              handleModalVisible(false);
-              setParentId('0');
-
-              if (actionRef.current) {
-                actionRef.current.reload();
-              }
+          if (success) {
+            handleModalVisible(false);
+            setParentId('0');
+            if (actionRef.current) {
+              actionRef.current.reload();
             }
-          }}
+          }
+        }}
         onCancel={() => {
           handleModalVisible(false);
           setParentId('0');

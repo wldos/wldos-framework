@@ -9,6 +9,9 @@ export async function getContentList() {
 export async function fetchEnumContType() {
   return request(`${prefix}/content/enum`);
 }
+export async function fetchEnumContId() {
+  return request(`${prefix}/content/enumId`);
+}
 export async function fetchSelectContCode() {
   return request(`${prefix}/content/select/code`);
 }

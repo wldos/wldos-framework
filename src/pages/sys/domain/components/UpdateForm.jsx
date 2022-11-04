@@ -210,13 +210,26 @@ const UpdateForm = (props) => {
               message: '网站描述为必填项',
             },
             {
-              max: 50,
+              max: 125,
               type: 'string',
               message: '最多125个字',
             },
           ]}
         >
           <Input placeholder="请输入网站描述！"/>
+        </FormItem>
+        <FormItem
+          name="slogan"
+          label="网站口号"
+          rules={[
+            {
+              max: 25,
+              type: 'string',
+              message: '最多25个字',
+            },
+          ]}
+        >
+          <Input placeholder="请输入网站口号！"/>
         </FormItem>
         <FormItem
           name="displayOrder"

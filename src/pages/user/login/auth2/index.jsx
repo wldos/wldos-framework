@@ -1,0 +1,72 @@
+import React, {useEffect, useState} from 'react';
+import {connect, history} from 'umi';
+import {message} from "antd";
+import {queryCurrent} from "@/services/user";
+import {getPageQuery} from "@/utils/utils";
+
+const Auth2Login = (props) => {
+  const {userLogin = {}, submitting, match: {params = {},},
+    location: {query: {code, state}}, dispatch } = props;
+  const {status, type: loginType} = userLogin;
+
+  useEffect(async () => {
+    const query = await queryCurrent();
+    if (query?.data?.userInfo?.id) {
+
+      if (status === 'notActive') {
+        message.warn(userLogin.news).then(
+          () => {
+            history.replace(`/user/active/verify=${query.data.userInfo.id}`);
+          });
+        return;
+      }
+
+      message.success('当前用户已登录！').then(
+        () => {
+          const urlParams = new URL(window.location.href);
+          const queryParams = getPageQuery();
+
+          let {redirect} = queryParams;
+
+          if (redirect) {
+            const redirectUrlParams = new URL(redirect);
+
+            if (redirectUrlParams.origin === urlParams.origin) {
+              redirect = redirect.substr(urlParams.origin.length);
+
+              if (redirect.match(/^\/.*#/)) {
+                redirect = redirect.substr(redirect.indexOf('#') + 1);
+              }
+            } else {
+              window.location.href = '/';
+            }
+          }
+
+          history.replace(redirect || '/');
+        });
+      return;
+    }
+
+    if (dispatch) {
+      dispatch({
+        type: 'login/loginOAuth',
+        payload: {code, state, authType: params.authType},
+      });
+      if (submitting)
+        message.loading('正在登录');
+    }
+  }, []);
+
+  useEffect(() => { // 登录失败时
+    if (status === 'error' && userLogin.news) {
+      message.error(userLogin.news).then(() => {});
+    }
+  }, [submitting]);
+
+  return (<></>);
+};
+
+export default connect(({login, loading}) => ({
+  userLogin: login,
+  submitting: loading.effects['login/loginOAuth'],
+}))(Auth2Login);

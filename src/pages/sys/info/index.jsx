@@ -129,7 +129,7 @@ const InfoList = () => {
       },
     },
     {
-      title: '内容类型',
+      title: '行业门类',
       dataIndex: 'contentType',
       hideInForm: true,
       filters: true,
@@ -265,8 +265,8 @@ const InfoList = () => {
             sorter,
             filter});
           return Promise.resolve({
-            total: res.data.total || 0,
-            data: res.data.rows || [],
+            total: res?.data?.total || 0,
+            data: res?.data?.rows || [],
             success: true,
           });
         }
