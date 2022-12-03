@@ -30,8 +30,6 @@ const routes = [
             component: './user/register-result',
           },
           {
-            //   name: 'register',
-            //   icon: 'smile',
             path: '/user/register',
             component: './user/register',
           },
@@ -96,6 +94,10 @@ const routes = [
               {
                 path: '/admin/sys/reg',
                 component: './sys/reg',
+              },
+              {
+                path: '/admin/sys/oauth',
+                component: './sys/oauth'
               },
             ],
           },

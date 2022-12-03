@@ -5,7 +5,10 @@ const AuthCode = (props) => {
   const {match: {params={}, }, } = props;
 
   useEffect(async () => {
-    const query = await queryCodeUrl(params?.authType?? '');
+    const query = await queryCodeUrl({authType: params?.authType?? '',
+      redirectPrefix: encodeURIComponent(`${window.location.protocol}//${window.location.hostname}${(window.location.port === '80' || window.location.port === '443') ? '' : `:${window.location.port}`}`)
+    });
+
     if (query?.data?.url) {
       window.location.href=query.data.url;
     }

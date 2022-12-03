@@ -6,7 +6,7 @@ import {getPageQuery} from "@/utils/utils";
 
 const Auth2Login = (props) => {
   const {userLogin = {}, submitting, match: {params = {},},
-    location: {query: {code, state}}, dispatch } = props;
+    location: {query: {code, state,}}, dispatch } = props;
   const {status, type: loginType} = userLogin;
 
   useEffect(async () => {
@@ -48,10 +48,21 @@ const Auth2Login = (props) => {
     }
 
     if (dispatch) {
+      // 判断state中的domain，如何与当前domain相同则不跳转，否则跳转到state中的domain（三级跳）
+      const index = state.indexOf("_");
+      if (index > -1) {
+        const newState = state.substr(0, index);
+        const realDomain = state.substr(index+1);
+
+        window.location.href = `${realDomain}?code=${code}&state=${newState}`;
+        return;
+      }
+
       dispatch({
         type: 'login/loginOAuth',
         payload: {code, state, authType: params.authType},
       });
+      
       if (submitting)
         message.loading('正在登录');
     }

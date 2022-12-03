@@ -25,7 +25,7 @@ const GlobalHeaderRightAdmin = (props) => {
                         color: 'inherit',
                     }}
                     target="_blank"
-                    href="https://www.xynp.com/help"
+                    href="https://www.wldos.com/archives-109766247429357571.html"
                     rel="noopener noreferrer"
                     className={styles.action}
                 >

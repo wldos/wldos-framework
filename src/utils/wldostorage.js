@@ -57,7 +57,7 @@ class wldostorage {
         source[key] = JSON.stringify(value);
         if (expired){
             source[`${key}${expirefix}`] = Date.now() + 1000*60*expired
-        };
+        }
         return value;
     }
 }
