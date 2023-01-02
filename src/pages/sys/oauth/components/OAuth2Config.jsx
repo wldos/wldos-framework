@@ -55,9 +55,12 @@ class OAuth2Config extends Component {
           <Form
             layout="vertical"
             onFinish={this.handleFinish}
-            initialValues={initValues}
+            initialValues={{...initValues, oauthType}}
             hideRequiredMark
           >
+            <Form.Item name="oauthType" noStyle>
+              <Input type="hidden" />
+            </Form.Item>
             <Form.Item
               name="appId"
               label={

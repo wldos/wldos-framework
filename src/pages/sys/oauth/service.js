@@ -3,7 +3,7 @@ import config from '@/utils/config';
 
 const { prefix } = config;
 
-export async function saveConfig(params, oauthType) {
+export async function saveConfig({oauthType, ...params}) {
   return request(`${prefix}/oauth/config/${oauthType}`, {
     method: 'POST',
     data: params,
