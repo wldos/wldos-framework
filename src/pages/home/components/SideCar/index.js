@@ -14,13 +14,13 @@ const SideCar = ({listSide}) => listSide && (
       gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
     }}
     dataSource={listSide}
-    renderItem={({cover, id, members, postTitle, subTitle, updateTime}) => (
+    renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
       <List.Item>
         <Link to={`/product-${id}.html`}>
           <Card className={styles.card} hoverable
-                cover={<img alt={postTitle} src={cover}/>}>
+                cover={<img alt={pubTitle} src={cover}/>}>
             <Card.Meta
-              title={postTitle}
+              title={pubTitle}
               description={
                 <Paragraph
                   ellipsis={{

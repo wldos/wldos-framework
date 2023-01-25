@@ -3,14 +3,14 @@ import Products from "@/pages/home/components/Product";
 
 const ProductCategory = (props) => {
   const {
-    match: {params: {contentType, slugCategory}, url}
+    match: {params: {industryType, slugCategory}, url}
   } = props;
 
   return (
-    contentType &&
+    industryType &&
     <Products
       url={url}
-      contentType={contentType}
+      industryType={industryType}
       slugTerm={slugCategory}
     />
   );

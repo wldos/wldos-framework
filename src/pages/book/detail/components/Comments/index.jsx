@@ -99,7 +99,7 @@ const Comments = (props) => {
     setSubmitting(true);
 
     const params = {
-      postId: id, // 文章id
+      pubId: id, // 文章id
       author: currentUser?.nickname,
       content: value,
     };
@@ -131,7 +131,7 @@ const Comments = (props) => {
 
   const delReply = (cid) => {
     setTimeout(async () => {
-      const res = await delComment({id: cid, postId: id});
+      const res = await delComment({id: cid, pubId: id});
 
       if (!res?.data)
         return;

@@ -17,8 +17,8 @@ const updateChapter = async (contInfo) => {
   try {
     const res = await updateInfo({
       id: contInfo.id,
-      postName: contInfo.postName,
-      postExcerpt: contInfo.postExcerpt,
+      pubName: contInfo.pubName,
+      pubExcerpt: contInfo.pubExcerpt,
       privacyLevel: contInfo.privacyLevel,
       cover: contInfo.cover,
       tagIds: contInfo.tagIds,
@@ -118,8 +118,8 @@ const Chapter = (props) => {
   );
 
   const getMenuChapter = (chapterList, curCont) => {
-    return chapterList?.length ? chapterList.map(({id, postTitle}) =>
-        <Item key={id} title={postTitle} onClick={(e) => {
+    return chapterList?.length ? chapterList.map(({id, pubTitle}) =>
+        <Item key={id} title={pubTitle} onClick={(e) => {
           e.domEvent.stopPropagation();
           const config = document.getElementById("subConf");
           if (!config) {
@@ -138,7 +138,7 @@ const Chapter = (props) => {
               <SettingOutlined id="subConf" onClick={(e) => {e.stopPropagation();}}/>
             </Popover>
           </div>}
-          <Link to={`/space/book/${bookId}/chapter/${id}`}>{postTitle}</Link>
+          <Link to={`/space/book/${bookId}/chapter/${id}`}>{pubTitle}</Link>
         </Item>)
       : "";
   };

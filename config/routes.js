@@ -211,18 +211,18 @@ const routes = [
             path: '/admin/cms',
             routes: [
               {
-                path: '/admin/cms/post',
+                path: '/admin/cms/pub',
                 routes: [
                   {
-                    path: '/admin/cms/post/chapter',
+                    path: '/admin/cms/pub/chapter',
                     component: './sys/article',
                   },
                   {
-                    path: '/admin/cms/post/book',
+                    path: '/admin/cms/pub/book',
                     component: './sys/book',
                   },
                   {
-                    path: '/admin/cms/post/info',
+                    path: '/admin/cms/pub/info',
                     component: './sys/info',
                   },
                 ],
@@ -283,39 +283,39 @@ const routes = [
             component: './home/index',
           },
           {
-            path: '/product/:contentType',
+            path: '/product/:industryType',
             component: './home/productCategory',
           },
-          { // 因模糊匹配路由涉及前后两端的路由处理，过于复杂，故采用大类+小类的模式确定分类路由，以下以contentType为大类，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
-            path: '/product/:contentType/category/:slugCategory',
+          { // 因模糊匹配路由涉及前后两端的路由处理，过于复杂，故采用大类+小类的模式确定分类路由，以下以industryType为大类，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
+            path: '/product/:industryType/category/:slugCategory',
             component: './home/productCategory',
           },
           {
-            path: '/product/:contentType/tag/:slugTag',
+            path: '/product/:industryType/tag/:slugTag',
             component: './home/productTag',
           },
           {
-            path: '/archives/:contentType',
+            path: '/archives/:industryType',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:contentType/page/:page',
+            path: '/archives/:industryType/page/:page',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:contentType/category/:slugCategory',
+            path: '/archives/:industryType/category/:slugCategory',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:contentType/category/:slugCategory/page/:page',
+            path: '/archives/:industryType/category/:slugCategory/page/:page',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:contentType/tag/:slugTag',
+            path: '/archives/:industryType/tag/:slugTag',
             component: './home/archivesTag',
           },
           {
-            path: '/archives/:contentType/tag/:slugTag/page/:page',
+            path: '/archives/:industryType/tag/:slugTag/page/:page',
             component: './home/archivesTag',
           },
           {
@@ -323,23 +323,23 @@ const routes = [
             component: './account/center/components/Articles'
           },
           {
-            path: '/archives/:contentType/author/:userId.html',
+            path: '/archives/:industryType/author/:userId.html',
             component: './account/center/components/Articles'
           },
           {
-            path: '/info/:contentType/category/:slugCategory',
+            path: '/info/:industryType/category/:slugCategory',
             component: './home/infoCategory',
           },
           {
-            path: '/info/:contentType/category/:slugCategory/page/:page',
+            path: '/info/:industryType/category/:slugCategory/page/:page',
             component: './home/infoCategory',
           },
           {
-            path: '/info/:contentType/tag/:slugTag',
+            path: '/info/:industryType/tag/:slugTag',
             component: './home/infoTag',
           },
           {
-            path: '/info/:contentType/tag/:slugTag/page/:page',
+            path: '/info/:industryType/tag/:slugTag/page/:page',
             component: './home/infoTag',
           },
           {
@@ -347,7 +347,7 @@ const routes = [
             component: './account/center/components/InfoAuthor'
           },
           {
-            path: '/info/:contentType/author/:userId.html',
+            path: '/info/:industryType/author/:userId.html',
             component: './account/center/components/InfoAuthor'
           },
           {
@@ -355,7 +355,7 @@ const routes = [
             component: './search',
           },
           {
-            path: '/info/post/create',
+            path: '/info/pub/create',
             component: './book/create',
           },
           {
@@ -363,7 +363,7 @@ const routes = [
             component: './book/detail',
           },
           {
-            path: '/book/:contentType/:bookId.html',
+            path: '/book/:industryType/:bookId.html',
             component: './book/read',
           },
           {

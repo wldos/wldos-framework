@@ -53,7 +53,7 @@ export const handleUpdate = async (fields) => {
     await updateEntity({
       name: fields.name,
       displayOrder: fields.displayOrder,
-      contentId: fields.contentId,
+      industryId: fields.industryId,
       slug: fields.slug,
       id: fields.id,
       parentId: fields.parentId,
@@ -201,7 +201,7 @@ const CategoryList = () => {
     },
     {
       title: '行业门类',
-      dataIndex: 'contentId',
+      dataIndex: 'industryId',
       filters: true,
       onFilter: false,
       valueEnum: contents,

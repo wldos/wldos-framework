@@ -4,7 +4,7 @@ import config from '@/utils/config';
 const { prefix } = config;
 
 export async function queryPage(params) {
-  return request(`${prefix}/admin/cms/post/book`, {
+  return request(`${prefix}/admin/cms/pub/book`, {
     params,
   });
 }

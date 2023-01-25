@@ -105,7 +105,7 @@ const Model = {
     },
 
     updateCurBook(state, { payload: {data = {}}}) {
-      const {postTitle, id} = data;
+      const {pubTitle, id} = data;
 
       const {book} = state;
       const books = [];
@@ -113,12 +113,12 @@ const Model = {
         const b = book[i];
         let newBook = { ...b };
         if (b.id === id) {
-          newBook = {...newBook, postTitle};
+          newBook = {...newBook, pubTitle};
         }
         books.push(newBook);
       }
 
-      return {...state, book: books, currentBook: {...state.currentBook, postTitle}}
+      return {...state, book: books, currentBook: {...state.currentBook, pubTitle}}
     },
 
     delCurBook(state, { payload: {data = {}}}) {

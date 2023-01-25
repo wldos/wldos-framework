@@ -197,11 +197,11 @@ class Center extends Component {
 
   renderChildrenByTabKey = (tabKey, u, categories, tagData) => {
     if (tabKey === 'info') { // 展现发布的信息列表
-      return <InfoList count={16} id={u.id} postType="info" categoryList={categories} tagData={tagData}/>;
+      return <InfoList count={16} id={u.id} pubType="info" categoryList={categories} tagData={tagData}/>;
     }
 
     if (tabKey === 'book') {
-      return <InfoList count={16} id={u.id} postType="book" categoryList={categories} tagData={tagData}/>;
+      return <InfoList count={16} id={u.id} pubType="book" categoryList={categories} tagData={tagData}/>;
     }
 
     if (tabKey === 'projects') {

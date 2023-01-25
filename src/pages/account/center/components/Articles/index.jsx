@@ -19,17 +19,17 @@ const Articles = (props) => {
     dispatch,
     count = 16, // 初始页内记录数: 16
     url, // location url: ${match.url}
-    contentType, // 行业门类: ${match.contentType}
+    industryType, // 行业门类: ${match.industryType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
-    postType = 'chapter', // 默认查询作品
+    pubType = 'chapter', // 默认查询作品
     isBook, // isBook=product表示是合集列表，否则是合集的章节列表，如果为空是独立文章作品列表
     match
   } = props;
 
   let path;
   if (id) {
-    path = contentType ? `/archives/${contentType}/author/${id}.html` : `/archives-author/${id}.html`;
+    path = industryType ? `/archives/${industryType}/author/${id}.html` : `/archives-author/${id}.html`;
   } else {
     path = url?? (match?.url?? '');
   } // 只有内容分类时，应该请求分类存档
@@ -43,8 +43,8 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: 1,
-      postType,
-      contentType,
+      pubType,
+      industryType,
       sorter: {"updateTime":"descend"},
       path
     });
@@ -67,8 +67,8 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      postType,
-      contentType,
+      pubType,
+      industryType,
       sorter: {"updateTime":"descend"},
       path
     });
@@ -91,7 +91,7 @@ const Articles = (props) => {
 
   useEffect(async () => {
 
-    const res = await fetchSeoCrumbs({contentType, slugTerm, tempType: 'archives'});
+    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'archives'});
     if (res && res.data) {
       // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '存档列表', '作者存档 - ');
@@ -107,24 +107,24 @@ const Articles = (props) => {
       const {list} = data;
 
       for (let i = 0, len = list.length; i < len; i += 1) {
-        let post = list[i];
-        if (post.id === p.id) {
+        let pub = list[i];
+        if (pub.id === p.id) {
           if (p.path === '/cms/star') {
-            const c = post.starCount + res.data;
-            post = {...post, starCount: c + 1 === 0 ? 0 : c};
+            const c = pub.starCount + res.data;
+            pub = {...pub, starCount: c + 1 === 0 ? 0 : c};
           } else {
-            const c = post.likeCount + res.data;
-            post = {...post, likeCount: c + 1 === 0 ? 0 : c};
+            const c = pub.likeCount + res.data;
+            pub = {...pub, likeCount: c + 1 === 0 ? 0 : c};
           }
         }
-        listData.push(post);
+        listData.push(pub);
       }
       setData({...data, list: listData});
     }
   };
 
   const body = (<>{data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
-                                          loading={loading} total={data.total} cur={cur} contentType={contentType}
+                                          loading={loading} total={data.total} cur={cur} industryType={industryType}
                                           star={star} isBook={isBook}/>}</>);
 
   return (

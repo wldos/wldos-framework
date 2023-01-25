@@ -64,11 +64,11 @@ const Product = (props) => {
       setProduct(res.data);
     }
 
-    const { termTypeIds, contentType } = temp || {};
+    const { termTypeIds, industryType } = temp || {};
 
     res = await queryListSideCar({
       pageName: 'product',
-      contentType
+      industryType
     });
 
     if (res?.data) {
@@ -77,7 +77,7 @@ const Product = (props) => {
 
     res = await queryListSideCar({
       pageName: 'productRight',
-      contentType
+      industryType
     });
 
     if (res?.data) {
@@ -87,8 +87,8 @@ const Product = (props) => {
     res = await queryBookList({
       pageSize: 8,
       current: 1,
-      postType: 'book',
-      contentType, // 在一个大类内相关
+      pubType: 'book',
+      industryType, // 在一个大类内相关
       sorter: {"createTime":"descend"},
       filter: termTypeIds ? {termTypeId: termTypeIds} : {},
       path: '/'
@@ -99,10 +99,10 @@ const Product = (props) => {
     }
   }, [url]);
 
-  const proDesc = product.postTitle && (
+  const proDesc = product.pubTitle && (
     <>
       <ProDescriptions
-        title={product.postTitle}
+        title={product.pubTitle}
         className={styles.proDesc}
         column={4}
         dataSource={{
@@ -170,7 +170,7 @@ const Product = (props) => {
       <div className={styles.proButton}>
         <Tooltip title="推广期 限时全系列免费试读！" color="orange">
           <Button size="small" type="primary" >
-          <Link to={`/book/${product.contentType}/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
+          <Link to={`/book/${product.industryType}/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
         </Button>
         </Tooltip>
         <Tooltip title="推广期 免费试读，无需购买！" color="orange">
@@ -185,7 +185,7 @@ const Product = (props) => {
       </div>
       <Divider
         style={{margin: '40px 0 24px',}}/>
-      <Share className={styles.proShare} title={product.postTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
+      <Share className={styles.proShare} title={product.pubTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
     </>);
 
   const cardList = list && (
@@ -195,13 +195,13 @@ const Product = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={list}
-      renderItem={({cover, id, members, postTitle, subTitle, updateTime}) => (
+      renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
           <Link to={`/product-${id}.html`} >
             <Card className={styles.card} hoverable
-                  cover={<img alt={postTitle} src={cover}/>}>
+                  cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={postTitle}
+                title={pubTitle}
                 description={
                   <Paragraph
                     className={styles.item}
@@ -237,8 +237,8 @@ const Product = (props) => {
         <List.Item>
           <Link to={`/product-${item.id}.html`} >
             <Card className={styles.card} hoverable size="small"
-                  cover={<img alt={item.postTitle} src={item.cover}/>}>
-              <Card.Meta title={item.postTitle}/>
+                  cover={<img alt={item.pubTitle} src={item.cover}/>}>
+              <Card.Meta title={item.pubTitle}/>
             </Card>
           </Link>
         </List.Item>
@@ -257,8 +257,8 @@ const Product = (props) => {
         <List.Item>
           <Link to={`/product-${item.id}.html`} >
             <Card className={styles.card} hoverable size="small"
-                  cover={<img alt={item.postTitle} src={item.cover}/>}>
-              <Card.Meta title={item.postTitle}/>
+                  cover={<img alt={item.pubTitle} src={item.cover}/>}>
+              <Card.Meta title={item.pubTitle}/>
             </Card>
           </Link>
         </List.Item>
@@ -266,14 +266,14 @@ const Product = (props) => {
     />
   );
 
-  const rowBody = product.postTitle && (
+  const rowBody = product.pubTitle && (
     <Row gutter={24}>
       <Col lg={6} md={24}>
         <Card bordered={false} style={{ marginBottom: 24, }} >
           {product.mainPic && (
             <div>
               <div className={styles.avatarHolder}>
-                {product.mainPic[0] && <img alt={product.postTitle} src={mainPic?? product.mainPic[0].url}/>}
+                {product.mainPic[0] && <img alt={product.pubTitle} src={mainPic?? product.mainPic[0].url}/>}
               </div>
               <div className={styles.team}>
                 <Row gutter={2}>
@@ -314,7 +314,7 @@ const Product = (props) => {
                   activeTabKey={tabKey}
                   onTabChange={(a) => setTabKey(a)}
             >
-              {tabKey === 'info' ? (<>{product?.postContent || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
+              {tabKey === 'info' ? (<>{product?.pubContent || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
             </Card>
           </Col>
         </Row>

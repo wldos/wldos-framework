@@ -25,13 +25,13 @@ const Archives = (props) => {
     page, // 当前页号
     pageUrl, // 带分页号的url
     pageName, // 侧边栏定位页名称: 'product'|'archive'|'tag'...
-    contentType, // 行业门类: ${match.contentType}
+    industryType, // 行业门类: ${match.industryType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
   } = props;
 
   let path;
-  if (contentType) {
-    path = slugTerm ? `/archives/${contentType}/category/${slugTerm}` : `/archives/${contentType}`;
+  if (industryType) {
+    path = slugTerm ? `/archives/${industryType}/category/${slugTerm}` : `/archives/${industryType}`;
   } else {
     path = url;
   } // 只有内容分类时，应该请求分类存档
@@ -52,7 +52,7 @@ const Archives = (props) => {
   useEffect(async () => {
     const res = await queryListSideCar({
       pageName,
-      contentType,
+      industryType,
     });
 
     if (res?.data) {
@@ -66,8 +66,8 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: page || 1,
-      postType: 'chapter',
-      contentType,
+      pubType: 'chapter',
+      industryType,
       sorter: {"updateTime":"descend"},
       path
     });
@@ -93,8 +93,8 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      postType: 'chapter',
-      contentType,
+      pubType: 'chapter',
+      industryType,
       sorter: {"updateTime":"descend"},
       path
     });
@@ -117,7 +117,7 @@ const Archives = (props) => {
 
   useEffect(async () => {
 
-    const res = await fetchSeoCrumbs({contentType, slugTerm, tempType: 'archives'});
+    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'archives'});
     if (res && res.data) {
       // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '存档列表', '');
@@ -133,17 +133,17 @@ const Archives = (props) => {
       const {list} = data;
 
       for (let i = 0, len = list.length; i < len; i += 1) {
-        let post = list[i];
-        if (post.id === p.id) {
+        let pub = list[i];
+        if (pub.id === p.id) {
           if (p.path === '/cms/star') {
-            const c = post.starCount + res.data;
-            post = {...post, starCount: c + 1 === 0 ? 0 : c};
+            const c = pub.starCount + res.data;
+            pub = {...pub, starCount: c + 1 === 0 ? 0 : c};
           } else {
-            const c = post.likeCount + res.data;
-            post = {...post, likeCount: c + 1 === 0 ? 0 : c};
+            const c = pub.likeCount + res.data;
+            pub = {...pub, likeCount: c + 1 === 0 ? 0 : c};
           }
         }
-        listData.push(post);
+        listData.push(pub);
       }
       setData({...data, list: listData});
     }
@@ -171,7 +171,7 @@ const Archives = (props) => {
         <Card className={styles.tabsCard} bordered={true} >
           {data.list && <>
               <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
-                                  loading={loading} total={data.total} cur={cur} contentType={contentType} star={star}/>
+                                  loading={loading} total={data.total} cur={cur} industryType={industryType} star={star}/>
               <Pagination current={cur} onChange={(p) => onPageChange(p)} itemRender={itemRender} total={data.total} pageSize={data.pageSize} showQuickJumper showSizeChanger={false}/>
             </>
           }

@@ -30,10 +30,10 @@ const Page = (props) => {
       await genTdkCrumbs(temp, dispatch, '正文', '');
       setArticle(res.data);
     }
-    const { contentType } = temp || {};
+    const { industryType } = temp || {};
     res = await queryListSideCar({
       pageName: 'product',
-      contentType,
+      industryType,
     });
 
     if (res?.data) {
@@ -47,13 +47,13 @@ const Page = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={listSide}
-      renderItem={({cover, id, members, postTitle, subTitle, updateTime}, index) => (
+      renderItem={({cover, id, members, pubTitle, subTitle, updateTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
           <Link to={`/product-${id}.html`} >
             <Card className={styles.card} hoverable
-                  cover={<img alt={postTitle} src={cover}/>}>
+                  cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={postTitle}
+                title={pubTitle}
                 description={
                   <Paragraph
                     className={styles.item}
@@ -91,42 +91,42 @@ const Page = (props) => {
     borderBottom: '2px solid #f4f4f4'
   };
 
-  const enumTags = (tags = [], contentType = '') => {
+  const enumTags = (tags = [], industryType = '') => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-      temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${contentType}/tag/${tag.slug}`}>{`${tag.name} `}</Link>));
+      temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${industryType}/tag/${tag.slug}`}>{`${tag.name} `}</Link>));
     }
     return temp;
   };
 
   const articleBody = article && (
     <Typography>
-      <Title level={2} style={titleStyle}>{article.postTitle}</Title>
-      <div className={styles.postMeta}>
+      <Title level={2} style={titleStyle}>{article.pubTitle}</Title>
+      <div className={styles.pubMeta}>
         <Avatar
           key={1}
           src={article.member.avatar}
           tips={article.member.name}
         />{' '}
-        <Link to={`/archives/${article.contentType}/author/${article.id}.html`}>{article.member.name}</Link>
+        <Link to={`/archives/${article.industryType}/author/${article.id}.html`}>{article.member.name}</Link>
         <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
-      <div className={styles.entry} dangerouslySetInnerHTML={{ __html: article.postContent}}>
+      <div className={styles.entry} dangerouslySetInnerHTML={{ __html: article.pubContent}}>
       </div>
-      <Share style={styles.share} title={article.postTitle || '无标题'} src={'@/assets/log.svg'}/>
-      <div className={styles.postMetaBottom}>
+      <Share style={styles.share} title={article.pubTitle || '无标题'} src={'@/assets/log.svg'}/>
+      <div className={styles.pubMetaBottom}>
         <div className={styles.tags}>
         <span>
-          {article.tags && 'tags：' && enumTags(article.tags, article.contentType)}
+          {article.tags && 'tags：' && enumTags(article.tags, article.industryType)}
         </span>
         </div>
       </div>
-      <div className={styles.postPrevNext}>
-        {article.prev && (<><strong>上一篇</strong>：<Link to={`/archives-${article.prev.id}.html`} rel="prev">{article.prev.postTitle}</Link><br/></>)}
-        {article.next && (<><strong>下一篇</strong>：<Link to={`/archives-${article.next.id}.html`} rel="next">{article.next.postTitle}</Link></>)}
+      <div className={styles.pubPrevNext}>
+        {article.prev && (<><strong>上一篇</strong>：<Link to={`/archives-${article.prev.id}.html`} rel="prev">{article.prev.pubTitle}</Link><br/></>)}
+        {article.next && (<><strong>下一篇</strong>：<Link to={`/archives-${article.next.id}.html`} rel="next">{article.next.pubTitle}</Link></>)}
       </div>
         <div className={styles.relatedPost}>
           <h2>相关内容</h2>
@@ -140,7 +140,7 @@ const Page = (props) => {
                 renderItem={(item, index) => (
                   <List.Item key={`${item.id}-rel-${index}`}>
                     <Link to={`/archives-${item.id}.html`} >
-                      {item.postTitle}
+                      {item.pubTitle}
                     </Link>
                   </List.Item>
                 )}

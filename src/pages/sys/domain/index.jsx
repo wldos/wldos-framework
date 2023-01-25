@@ -57,6 +57,7 @@ const handleUpdate = async (fields) => {
       siteTitle: fields.siteTitle,
       siteKeyword: fields.siteKeyword,
       siteDescription: fields.siteDescription,
+      slogan: fields.slogan,
       comId: fields.comId,
       isValid: fields.isValid,
       displayOrder: fields.displayOrder,
@@ -542,7 +543,6 @@ const DomainList = () => {
       title: '网站口号',
       dataIndex: 'slogan',
       hideInSearch: true,
-      hideInTable: true,
       formItemProps: {
         rules: [
           {

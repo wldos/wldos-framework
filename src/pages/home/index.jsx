@@ -7,9 +7,9 @@ import Category from "@/pages/home/components/Category";
 const Index = (props) => {
   const {match: {params: {slugCategory, page}, url : pageUrl, }, route,} = props;
 
-  const {category, content, module} = route && route['/'] || {}; // 取出路由信息：模板名称、行业门类、分类目录
+  const {category, industry, module} = route && route['/'] || {}; // 取出路由信息：模板名称、行业门类、分类目录
 
-  const state = {contentType: content, slugTerm: category?? slugCategory, url: '/', pageUrl, page};
+  const state = {industryType: industry, slugTerm: category?? slugCategory, url: '/', pageUrl, page};
 
   // 首页模板组件库，不同域绑定不同首页模板，首页模板必须支持零参数访问
   // 变通动态路由：原来的路由配置中，对于前端有动态路由需求的所有路由都映射到本组件，然后在本组件建立真实组件库，并把match动态参数传递给他们(保证动态路由是绑定url的),

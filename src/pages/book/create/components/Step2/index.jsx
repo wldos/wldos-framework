@@ -204,7 +204,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
     </Form.Item>
     <Form.Item
       label="封面标题"
-      name="postTitle"
+      name="pubTitle"
       rules={[
         {
           required: true,
@@ -268,7 +268,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       <GeographicView/>
     </Form.Item>
     <Form.Item
-      name="postContent"
+      name="pubContent"
       label="简介"
       rules={[
         {

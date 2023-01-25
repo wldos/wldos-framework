@@ -146,7 +146,7 @@ const CommentList = () => {
     },
     {
       title: '评论主题',
-      dataIndex: 'postTitle',
+      dataIndex: 'pubTitle',
       hideInForm: true,
     },
     {

@@ -52,17 +52,17 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
               <List.Item.Meta
                 title={
                   <Link className={styles.listItemMetaTitle}
-                        to={item.postType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`}>
-                    {item.postTitle}
+                        to={item.pubType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`}>
+                    {item.pubTitle}
                   </Link>
                 }
                 description={
                   <span>
-                  {item.tags && enumTags(item.tags, item.contentType)}
+                  {item.tags && enumTags(item.tags, item.industryType)}
               </span>
                 }
               />
-              {item && <ChapterListContent data={item} contentType={item.contentType}/>}
+              {item && <ChapterListContent data={item} industryType={item.industryType}/>}
             </List.Item>
           ) :
           (
@@ -77,17 +77,17 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                         <Link className={styles.listItemMetaTitle}
                               to={`/product-${item.id}.html`}
                               target="_blank">
-                          {item.postTitle}
+                          {item.pubTitle}
                         </Link>
                       }
                   />
-                  {item && <ChapterListContent data={item} contentType={item.contentType} isBook={isBook}/>}
+                  {item && <ChapterListContent data={item} industryType={item.industryType} isBook={isBook}/>}
                     </>
                   )
                   : (
                     <Link className={styles.listItemMetaTitle}
                           to={`/archives-${item.id}.html`}>
-                      {`${total - i} ${item.postTitle}`}
+                      {`${total - i} ${item.pubTitle}`}
                     </Link>
                   )
               }

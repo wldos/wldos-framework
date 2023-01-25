@@ -82,7 +82,7 @@ const GlobalHeaderRight = (props) => {
                     type="primary"
                     shape="round"
                     size="small"
-                    href="/info/post/create"
+                    href="/info/pub/create"
                 >发布信息</Button>
             </span>}
         </div>

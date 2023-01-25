@@ -10,7 +10,7 @@ const Step3 = (props) => {
     return null;
   }
 
-  const {postTitle, subTitle, ornPrice, telephone, contact, postContent, privacyLevel, reward, id} = data;
+  const {pubTitle, subTitle, ornPrice, telephone, contact, pubContent, privacyLevel, reward, id} = data;
 
   const onFinish = () => {
     if (dispatch) {
@@ -24,7 +24,7 @@ const Step3 = (props) => {
   const information = (
     <div className={styles.information}>
       <Descriptions column={1}>
-        <Descriptions.Item label="封面标题"> {postTitle}</Descriptions.Item>
+        <Descriptions.Item label="封面标题"> {pubTitle}</Descriptions.Item>
         <Descriptions.Item label="标榜短语"> {subTitle}</Descriptions.Item>
         <Descriptions.Item label="联系人姓名"> {contact}</Descriptions.Item>
         <Descriptions.Item label="联系人电话"> {telephone}</Descriptions.Item>
@@ -34,7 +34,7 @@ const Step3 = (props) => {
         </Descriptions.Item>
         <Descriptions.Item label="查看方式"> {privacyEnum?.find(e => e.value === privacyLevel)?.label || ''}</Descriptions.Item>
         {reward && <Descriptions.Item label="打赏金额"> {reward}</Descriptions.Item>}
-        <Descriptions.Item label="详情描述"> {postContent}</Descriptions.Item>
+        <Descriptions.Item label="详情描述"> {pubContent}</Descriptions.Item>
       </Descriptions>
     </div>
   );

@@ -34,14 +34,14 @@ export const updateBook = async (bookInfo) => {
   try {
     const res = await updateInfo({
       id: bookInfo.id,
-      postTitle: bookInfo.postTitle,
+      pubTitle: bookInfo.pubTitle,
       subTitle: bookInfo.subTitle,
       province: bookInfo.province,
       city: bookInfo.city,
       ornPrice: bookInfo.ornPrice,
       contact: bookInfo.contact,
       telephone: bookInfo.telephone,
-      postContent: bookInfo.postContent,
+      pubContent: bookInfo.pubContent,
       privacyLevel: bookInfo.privacyLevel,
       cover: bookInfo.cover,
       mainPic1: bookInfo.mainPic1,
@@ -154,8 +154,8 @@ const BookList = (props) => {
 
   const getMenu = (bookList, curBook) => {
     // Link中对链接处理，如果当前章存在，并且属于当前作品，没必要再切换作品路由，保持章节路由不变，路由不变则页面不刷新，作品的配置控件就能生效
-    return bookList?.length ? bookList.map(({id, postTitle}) =>
-        <Item key={id} title={postTitle} onClick={(e) => {
+    return bookList?.length ? bookList.map(({id, pubTitle}) =>
+        <Item key={id} title={pubTitle} onClick={(e) => {
           e.domEvent.stopPropagation();
           const config = document.getElementById("config");
           if (!config)
@@ -176,7 +176,7 @@ const BookList = (props) => {
             </Popover>
           </div>}
           <Link
-            to={`/space/book/${id}`}>{postTitle}</Link>
+            to={`/space/book/${id}`}>{pubTitle}</Link>
         </Item>)
       : "";
   };

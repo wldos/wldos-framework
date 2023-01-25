@@ -7,8 +7,8 @@ import config from "@/utils/config";
 
 const {prefix} = config;
 
-const handleSave = async (fields, chapter = {postTitle: '', postContent: '',}) => {
-  if (chapter.postContent === fields.postContent && chapter.postTitle === fields.postTitle) {
+const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => {
+  if (chapter.pubContent === fields.pubContent && chapter.pubTitle === fields.pubTitle) {
     return false;
   }
 
@@ -29,12 +29,12 @@ const handleSave = async (fields, chapter = {postTitle: '', postContent: '',}) =
 };
 
 const FormItem = Form.Item;
-const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: '', postContent: ''} }) => {
+const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '', pubContent: ''} }) => {
 
   const [form] = Form.useForm();
   const timerId = useRef(null);
   const editorRef = useRef(null);
-  const [data, setData] = useState(currentChapter?.postContent?? '');
+  const [data, setData] = useState(currentChapter?.pubContent?? '');
 
 
   const wait3s = () => {
@@ -50,15 +50,15 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
       form.setFieldsValue({
         id: currentChapter.id,
         parentId: currentChapter.parentId,
-        postTitle: currentChapter.postTitle,
-        postContent: currentChapter.postContent,
+        pubTitle: currentChapter.pubTitle,
+        pubContent: currentChapter.pubContent,
       });
-      setData(currentChapter.postContent);
+      setData(currentChapter.pubContent);
     }
   }, [currentChapter]);
 
   useEffect(() => {
-    form.setFieldsValue({postContent: data});
+    form.setFieldsValue({pubContent: data});
     wait3s();
   }, [data]);
 
@@ -147,10 +147,10 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
         <FormItem name="id" noStyle>
           <Input type="hidden"/>
         </FormItem>
-        <FormItem name="postStatus" noStyle>
+        <FormItem name="pubStatus" noStyle>
           <Input type="hidden"/>
         </FormItem>
-        <FormItem name="postTitle"
+        <FormItem name="pubTitle"
           rules={[
             {
               required: true,
@@ -169,7 +169,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
             bordered={false}
           />
         </FormItem>
-        <FormItem name="postContent" noStyle>
+        <FormItem name="pubContent" noStyle>
           <textarea hidden
                     value={data} onChange={(e) => setData(e.target.value)}/>
         </FormItem>
@@ -211,10 +211,10 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
               text: '发布',
               tooltip: '申请发布',
               onAction: () => {
-                if ((form.getFieldValue('postStatus') ?? '') === 'in_review') {
+                if ((form.getFieldValue('pubStatus') ?? '') === 'in_review') {
                   message.warn('已申请，请等待').then(() => {});
                 } else {
-                  form.setFieldsValue({postStatus: 'in_review'});
+                  form.setFieldsValue({pubStatus: 'in_review'});
                   form.submit();
                   if (timerId.current)
                     clearTimeout(timerId.current);
@@ -230,7 +230,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', postTitle: ''
         onEditorChange={(e) => setData(e)}
         // onKeyUp={handleEditorChange}
         value={data}
-        initialValue={currentChapter?.postContent?? ''}
+        initialValue={currentChapter?.pubContent?? ''}
       />
     </>
   );

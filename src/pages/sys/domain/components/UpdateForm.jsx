@@ -318,20 +318,21 @@ const UpdateForm = (props) => {
         {...formLayout}
         form={form}
         initialValues={{
-          siteName: props.values.siteName,
-          siteDomain: props.values.siteDomain,
-          siteLogo: props.values.siteLogo?.indexOf(ossUrl) > -1 ? props.values.siteLogo.substring(ossUrl.length, props.values.siteLogo.length) : '',
-          secondDomain: props.values.secondDomain,
-          siteUrl: props.values.siteUrl,
-          siteTitle: props.values.siteTitle,
-          siteKeyword: props.values.siteKeyword,
-          siteDescription: props.values.siteDescription,
-          isValid: props.values.isValid,
-          displayOrder: props.values.displayOrder,
-          cnameDomain: props.values.cnameDomain,
-          foot: props.values.foot,
-          flink: props.values.flink,
-          copy: props.values.copy
+          siteName: values.siteName,
+          siteDomain: values.siteDomain,
+          siteLogo: values.siteLogo?.indexOf(ossUrl) > -1 ? values.siteLogo.substring(ossUrl.length, values.siteLogo.length) : '',
+          secondDomain: values.secondDomain,
+          siteUrl: values.siteUrl,
+          siteTitle: values.siteTitle,
+          siteKeyword: values.siteKeyword,
+          siteDescription: values.siteDescription,
+          slogan: values.slogan,
+          isValid: values.isValid,
+          displayOrder: values.displayOrder,
+          cnameDomain: values.cnameDomain,
+          foot: values.foot,
+          flink: values.flink,
+          copy: values.copy
         }}
       >
         {renderContent()}

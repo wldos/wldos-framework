@@ -3,14 +3,14 @@ import Articles from "@/pages/account/center/components/Articles";
 
 const BookAuthor = (props) => {
   const {
-    match: {url, params: {contentType}}
+    match: {url, params: {industryType}}
   } = props;
 
   return (
     <Articles
       url={url}
-      contentType={contentType}
-      postType={'book'}
+      industryType={industryType}
+      pubType={'book'}
     />
   );
 };

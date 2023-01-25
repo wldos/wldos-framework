@@ -81,7 +81,7 @@ class Book extends Component {
     dispatch({
       type: 'bookSpace/fetchBook',
       payload: {
-        postType: 'book', // 完整系统应该有菜单传递
+        pubType: 'book', // 完整系统应该有菜单传递
         current: 1,
         pageSize: 50, // 普通会员最多50个作品
         sorter: {"createTime":"descend"}
@@ -153,7 +153,7 @@ class Book extends Component {
 
   addChapter = (currentBook) => {
     const {dispatch} = this.props;
-    const { id, contentType } = currentBook;
+    const { id, industryType } = currentBook;
     if (!id) {
       message.info('请先创建作品');
       return;
@@ -163,7 +163,7 @@ class Book extends Component {
       type: 'bookSpace/addChapter',
       payload: {
         parentId: id,
-        contentType,
+        industryType,
       },
     });
   };
@@ -173,14 +173,14 @@ class Book extends Component {
 
     try {
       const res = await addBook({
-        postTitle: bookInfo.postTitle,
+        pubTitle: bookInfo.pubTitle,
         subTitle: bookInfo.subTitle,
         province: bookInfo.province,
         city: bookInfo.city,
         ornPrice: bookInfo.ornPrice,
         contact: bookInfo.contact,
         telephone: bookInfo.telephone,
-        postContent: bookInfo.postContent,
+        pubContent: bookInfo.pubContent,
         privacyLevel: bookInfo.privacyLevel,
         cover: bookInfo.cover,
         mainPic1: bookInfo.mainPic1,

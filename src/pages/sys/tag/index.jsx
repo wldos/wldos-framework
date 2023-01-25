@@ -65,7 +65,7 @@ const CategoryList = () => {
     },
     {
       title: '行业分类',
-      dataIndex: 'contentId',
+      dataIndex: 'industryId',
       filters: true,
       onFilter: false,
       valueEnum: contents,

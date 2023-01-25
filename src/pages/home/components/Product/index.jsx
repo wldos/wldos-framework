@@ -19,7 +19,7 @@ const Products = (props) => {
     pageSize,
     loading,
     url,
-    contentType,
+    industryType,
     slugTerm,
   } = props;
 
@@ -30,8 +30,8 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: 1,
-        postType: 'book',
-        contentType,
+        pubType: 'book',
+        industryType,
         sorter: {"updateTime":"descend"},
         path: url
       },
@@ -46,8 +46,8 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: num,
-        postType: 'book',
-        contentType,
+        pubType: 'book',
+        industryType,
         sorter: {"updateTime":"descend"},
         path: url
       },
@@ -57,7 +57,7 @@ const Products = (props) => {
   };
 
   useEffect(async () => {
-    const res = await fetchSeoCrumbs({contentType, slugTerm, tempType: 'product'});
+    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'product'});
     if (res && res.data) {
       // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '', '');
@@ -82,7 +82,7 @@ const Products = (props) => {
               <Card className={styles.card} hoverable
                     cover={<img alt={`prod-${item.id}`} src={item.cover}/>}>
                 <Card.Meta
-                  title={item.postTitle}
+                  title={item.pubTitle}
                   description={
                     <Paragraph
                       className={styles.item}

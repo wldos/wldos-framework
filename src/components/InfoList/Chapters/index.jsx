@@ -11,7 +11,7 @@ import moment from "moment";
 const {Group, Button} = Radio;
 const {Option} = Select;
 const Chapters = (props) => {
-  const {title, slugTerm, contentType, path, postType='info', url, count, page} = props;
+  const {title, slugTerm, industryType, path, pubType='info', url, count, page} = props;
   const [categories, setCategories] = useState([]);
   const [prov, setProv] = useState([]);
   const [city, setCity] = useState([]);
@@ -61,7 +61,7 @@ const Chapters = (props) => {
   }, []);
 
   const enumTags = (tags = [], c) => {
-    const prefix = postType === 'info' ? 'info' : 'product';
+    const prefix = pubType === 'info' ? 'info' : 'product';
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
@@ -110,8 +110,8 @@ const Chapters = (props) => {
         params={param}
         request={async (params, sorter, filter) => {
           const res = await queryBookList({
-            postType,
-            contentType,
+            pubType,
+            industryType,
             path,
             ...params,
             pageSize: data.pageSize,
@@ -138,18 +138,18 @@ const Chapters = (props) => {
         pagination={{current: cur, onChange: onPageChange, itemRender, total: data.total, pageSize: data.pageSize, showQuickJumper: true, showSizeChanger: false}}
         metas={{
           title: {
-            dataIndex: 'postTitle',
+            dataIndex: 'pubTitle',
             title: '标题',
             search: false,
             render: (dom, entity) => {
-              return <Link to={postType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
+              return <Link to={pubType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
             }
           },
           description: {
             search: false,
             render: (dom, item) => (
               <>
-                {item.tags && enumTags(item.tags, item.contentType)}
+                {item.tags && enumTags(item.tags, item.industryType)}
               </>
             ),
           },
@@ -170,8 +170,8 @@ const Chapters = (props) => {
                     <span style={{color: 'red'}}>{`￥${item.ornPrice?? '面议'}元`}</span>
                   </Space>
                 </div>
-              <div dangerouslySetInnerHTML={{__html: postType === 'info' ? `${item.postExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
-                  `${item.postExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>`}} />
+              <div dangerouslySetInnerHTML={{__html: pubType === 'info' ? `${item.pubExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
+                  `${item.pubExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>`}} />
               </>;
             },
           },

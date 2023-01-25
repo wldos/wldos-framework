@@ -66,7 +66,7 @@ const UpdateForm = (props) => {
         >
           <Input placeholder="请输入,最多200个字符！"/>
         </FormItem>
-        <FormItem name="contentId" label="行业门类">
+        <FormItem name="industryId" label="行业门类">
           <Select
             style={{
               width: '100%',
@@ -122,7 +122,7 @@ const UpdateForm = (props) => {
         initialValues={{
           name: props.values.name,
           slug: props.values.slug,
-          contentId: props.values.contentId,
+          industryId: props.values.industryId,
           description: props.values.description,
           id: props.values.id,
         }}

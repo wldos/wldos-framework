@@ -102,12 +102,12 @@ const InfoList = () => {
     }
   }, []);
 
-  const enumTerms = (tags = [], contentType = '', classType = 'tag') => {
+  const enumTerms = (tags = [], industryType = '', classType = 'tag') => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/info/${contentType}/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/info/${industryType}/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -115,7 +115,7 @@ const InfoList = () => {
   const columns = [
     {
       title: '标题',
-      dataIndex: 'postTitle',
+      dataIndex: 'pubTitle',
       render: (dom, entity) => {
         return <Link to={`/info-${entity.id}.html`} target="_blank">{dom}</Link>;
       },
@@ -124,13 +124,13 @@ const InfoList = () => {
     {
       title: '发布人',
       hideInSearch: true,
-      render: (_, {member, contentType, createBy}) => {
-        return member && <Link to={`/info/${contentType}/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+      render: (_, {member, industryType, createBy}) => {
+        return member && <Link to={`/info/${industryType}/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
     },
     {
       title: '行业门类',
-      dataIndex: 'contentType',
+      dataIndex: 'industryType',
       hideInForm: true,
       filters: true,
       onFilter: false,
@@ -139,15 +139,15 @@ const InfoList = () => {
     {
       title: '分类',
       hideInSearch: true,
-      render: (_, {terms, contentType}) => {
-        return (<span>{terms && enumTerms(terms, contentType, 'category')}</span>);
+      render: (_, {terms, industryType}) => {
+        return (<span>{terms && enumTerms(terms, industryType, 'category')}</span>);
       },
     },
     {
       title: '标签',
       hideInSearch: true,
-      render: (_, {tags, contentType}) => {
-        return (<span>{tags && enumTerms(tags, contentType, 'tag')}</span>);
+      render: (_, {tags, industryType}) => {
+        return (<span>{tags && enumTerms(tags, industryType, 'tag')}</span>);
       },
     },
     {
@@ -182,7 +182,7 @@ const InfoList = () => {
     },
     {
       title: '状态',
-      dataIndex: 'postStatus',
+      dataIndex: 'pubStatus',
       hideInForm: true,
       filters: true,
       onFilter: false,
@@ -223,7 +223,7 @@ const InfoList = () => {
       valueType: 'option',
       render: (_, record) => (
         <>
-          {record.postStatus === 'publish' &&
+          {record.pubStatus === 'publish' &&
             <Popconfirm title="您确定要下线？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
             onConfirm={async () => {
             await doOffline(record);
@@ -231,7 +231,7 @@ const InfoList = () => {
             }}>
             <a>下线</a>
             </Popconfirm>}
-          {record.postStatus !== 'publish' &&
+          {record.pubStatus !== 'publish' &&
             <Popconfirm title="您确定要发布？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                         onConfirm={async () => {
                           await handlePublish(record);

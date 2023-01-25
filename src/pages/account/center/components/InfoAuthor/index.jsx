@@ -3,14 +3,14 @@ import InfoList from "@/pages/account/center/components/InfoList";
 
 const InfoAuthor = (props) => {
   const {
-    match: {url, params: {contentType}}
+    match: {url, params: {industryType}}
   } = props;
 
   return (
     <InfoList
       url={url}
-      contentType={contentType}
-      postType={'info'}
+      industryType={industryType}
+      pubType={'info'}
     />
   );
 };

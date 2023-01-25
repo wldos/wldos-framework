@@ -3,18 +3,18 @@ import config from '@/utils/config';
 
 const { prefix } = config;
 
-export async function getContentList() {
-  return request(`${prefix}/content/all`);
+export async function getIndustryList() {
+  return request(`${prefix}/industry/all`);
 }
 export async function fetchEnumContType() {
-  return request(`${prefix}/content/enum`);
+  return request(`${prefix}/industry/enum`);
 }
 export async function fetchEnumContId() {
-  return request(`${prefix}/content/enumId`);
+  return request(`${prefix}/industry/enumId`);
 }
 export async function fetchSelectContCode() {
-  return request(`${prefix}/content/select/code`);
+  return request(`${prefix}/industry/select/code`);
 }
 export async function fetchSelectContId() {
-  return request(`${prefix}/content/select/id`);
+  return request(`${prefix}/industry/select/id`);
 }

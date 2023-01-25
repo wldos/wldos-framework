@@ -18,7 +18,7 @@ const Category = (props) => {
   const {
     url,
     dispatch,
-    contentType,
+    industryType,
     slugTerm,
   } = props;
 
@@ -52,7 +52,7 @@ const Category = (props) => {
   }, [url]);
 
   useEffect(async () => {
-    const res = await fetchSeoCrumbs({contentType, slugTerm, tempType: 'category'});
+    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'category'});
     if (res && res.data) {
       // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '', '');

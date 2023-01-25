@@ -26,7 +26,7 @@ const Read = (props) => {
     match,
   } = props;
   const { params = {} } = match;
-  const path = `/book/${params.contentType}/${params.bookId}.html`;
+  const path = `/book/${params.industryType}/${params.bookId}.html`;
 
   const [cur, setCur] = useState(1);
   const [listSide, setList] = useState(undefined);
@@ -36,7 +36,7 @@ const Read = (props) => {
   useEffect(async () => {
     const res = await queryListSideCar({
       pageName: 'product',
-      contentType: params.contentType,
+      industryType: params.industryType,
     });
 
     if (res?.data) {
@@ -49,7 +49,7 @@ const Read = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: 1,
-      postType: 'chapter',
+      pubType: 'chapter',
       sorter: {"createTime":"descend"},
       path
     });
@@ -72,7 +72,7 @@ const Read = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      postType: 'chapter',
+      pubType: 'chapter',
       sorter: {"createTime":"descend"},
       path
     });
@@ -111,17 +111,17 @@ const Read = (props) => {
       const {list} = data;
 
       for (let i = 0, len = list.length; i < len; i += 1) {
-        let post = list[i];
-        if (post.id === p.id) {
+        let pub = list[i];
+        if (pub.id === p.id) {
           if (p.path === '/cms/star') {
-            const c = post.starCount + res.data;
-            post = {...post, starCount: c + 1 === 0 ? 0 : c};
+            const c = pub.starCount + res.data;
+            pub = {...pub, starCount: c + 1 === 0 ? 0 : c};
           } else {
-            const c = post.likeCount + res.data;
-            post = {...post, likeCount: c + 1 === 0 ? 0 : c};
+            const c = pub.likeCount + res.data;
+            pub = {...pub, likeCount: c + 1 === 0 ? 0 : c};
           }
         }
-        listData.push(post);
+        listData.push(pub);
       }
       setData({...data, list: listData});
     }
@@ -134,13 +134,13 @@ const Read = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={listSide}
-      renderItem={({cover, id, members, postTitle, subTitle, updateTime}) => (
+      renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
           <Link to={`/product-${id}.html`} >
             <Card className={styles.card} hoverable
-                  cover={<img alt={postTitle} src={cover}/>}>
+                  cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={postTitle}
+                title={pubTitle}
                 description={
                   <Paragraph
                     className={styles.item}

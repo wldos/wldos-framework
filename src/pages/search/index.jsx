@@ -4,10 +4,10 @@ import {PageContainer} from "@ant-design/pro-layout";
 import {Link} from "umi";
 import {search} from "@/pages/search/service";
 
-const getUrl = ({postType, id}) => {
-  if (postType === 'info')
+const getUrl = ({pubType, id}) => {
+  if (pubType === 'info')
     return `/info-${id}.html`;
-  if (postType === 'book')
+  if (pubType === 'book')
     return `/product-${id}.html`;
 
   return `/archives-${id}.html`;
@@ -68,7 +68,7 @@ const Search = (props) => {
       pagination={{pageSize: 5,}}
       metas={{
         title: {
-          dataIndex: 'postTitle',
+          dataIndex: 'pubTitle',
           title: '标题',
           search: false,
           render: (dom, entity) => {

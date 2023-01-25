@@ -186,12 +186,12 @@ const UpdateForm = (props) => {
               </Form.Item>
               <Form.Item
                 label="别名"
-                name="postName"
+                name="pubName"
               >
                 <Input placeholder="设置有意义的别名"/>
               </Form.Item>
               <Form.Item
-                name="postExcerpt"
+                name="pubExcerpt"
                 label="摘要"
                 rules={[
                   {
