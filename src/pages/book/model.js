@@ -5,11 +5,11 @@ import {queryLayerCategory} from "@/pages/sys/category/service";
 const Model = {
   namespace: 'bookSpace',
   state: {
-    book: [], // 用户的年谱信息列表，后续功能：系统会根据起始年份和系统时间自动创建对应年数的章节，作者可以后续增加章节
+    book: [],
     currentBook: {
-      chapter: [], // 年谱编年列表，即章节列表
-    }, // 当前年谱
-    currentChapter: {}, // 当前篇章
+      chapter: [],
+    },
+    currentChapter: {},
     categories: [],
     tagData: []
   },

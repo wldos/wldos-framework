@@ -50,7 +50,7 @@ export const handleUpdate = async (fields) => {
   const hide = message.loading('正在配置');
 
   try {
-    await updateEntity({
+    const res = await updateEntity({
       name: fields.name,
       displayOrder: fields.displayOrder,
       industryId: fields.industryId,
@@ -63,6 +63,10 @@ export const handleUpdate = async (fields) => {
       infoFlag: fields.infoFlag
     });
     hide();
+    if (res?.data !== 'ok'){
+      message.error(res.data);
+      return false;
+    }
     message.success('配置成功');
     return true;
   } catch (error) {

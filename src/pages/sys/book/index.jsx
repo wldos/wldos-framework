@@ -7,6 +7,8 @@ import {Link} from "umi";
 import {publishEntity, offlineEntity, removeEntity, removeEntities} from "@/pages/sys/article/service";
 import {QuestionCircleOutlined} from "@ant-design/icons";
 import {fetchEnumContType} from "@/services/content";
+import {fetchEnumPubStatus} from "@/services/enum";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  *  批量删除
@@ -93,13 +95,19 @@ const BookList = () => {
   const actionRef = useRef();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [contTypes, setContTypes] = useState({});
+  const [pubStatusEnum, setPubStatus] = useState({});
 
   useEffect(async () => {
-    const res = await fetchEnumContType();
+    let res = await fetchEnumContType();
 
     if (res?.data) {
       setContTypes(res.data);
     }
+
+    res = await fetchEnumPubStatus();
+
+    if (res?.data)
+      setPubStatus(selectToEnum(res.data));
   }, []);
 
   const enumTerms = (tags = [], industryType = '', classType = 'tag') => {
@@ -186,36 +194,7 @@ const BookList = () => {
       hideInForm: true,
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'publish': {
-          text: '发表',
-          status: 'publish',
-        },
-        'offline': {
-          text: '下线',
-          status: 'offline',
-        },
-        'in_review': {
-          text: '审核',
-          status: 'in_review',
-        },
-        'draft': {
-          text: '草稿',
-          status: 'draft',
-        },
-        'auto-draft': {
-          text: '自动草稿',
-          status: 'auto-draft',
-        },
-        'inherit': {
-          text: '继承',
-          status: 'inherit',
-        },
-        'trash': {
-          text: '回收站',
-          status: 'trash',
-        },
-      },
+      valueEnum: pubStatusEnum,
     },
     {
       title: '操作',

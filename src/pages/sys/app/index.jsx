@@ -9,6 +9,7 @@ import UpdateForm from './components/UpdateForm';
 import {addEntity, fetchAppType, queryPage, queryDomainPage, removeEntity, removeEntities, removeDomainApp, updateEntity} from './service';
 import AddAppList from "@/pages/sys/app/components/AddApp";
 import {getComList} from "@/pages/sys/com/service";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 添加节点
@@ -134,15 +135,8 @@ const AppList = (props) => {
 
   useEffect(async () => {
     const appType = await fetchAppType();
-    const data = {};
     const appData = appType?.data?? [];
-    for (let i = 0, len = appData.length; i < len; i += 1) { // 经测试优化for比forEach快10倍左右
-      const item = appData[i];
-      data[item.value] = {
-        text: item.label,
-      }
-    }
-    setAppType(data);
+    setAppType(selectToEnum(appData));
     setAppTypeList(appType.data);
 
     const comData = await getComList();

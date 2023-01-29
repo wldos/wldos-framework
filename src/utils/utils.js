@@ -169,3 +169,14 @@ export const encryptByAES = (un, ps) => {
   });
   return encrypted.toString();
 };
+// 下拉列表转枚举对象
+export const selectToEnum = (selList = [{label:"", value:""},]) => {
+  const data = {};
+  for (let i = 0, len = selList.length; i < len; i += 1) { // 经测试优化for比forEach快10倍左右
+    const item = selList[i];
+    data[item.value] = {
+      text: item.label,
+    }
+  }
+  return data;
+}

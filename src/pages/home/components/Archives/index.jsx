@@ -66,8 +66,8 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: page || 1,
-      pubType: 'chapter',
       industryType,
+      listStyle: 'archive',
       sorter: {"updateTime":"descend"},
       path
     });
@@ -93,8 +93,8 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      pubType: 'chapter',
       industryType,
+      listStyle: 'archive',
       sorter: {"updateTime":"descend"},
       path
     });

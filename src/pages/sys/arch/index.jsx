@@ -15,6 +15,7 @@ import {
   updateEntity
 } from './service';
 import {getComList} from "@/pages/sys/com/service";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 添加节点
@@ -138,16 +139,9 @@ const ArchList = () => {
   }, []);
   useEffect(async () => {
     const comData = await getComList();
-    const data = {};
 
     const resData = comData?.data?? [];
-    for (let i = 0, len = resData.length; i < len; i += 1) {
-      const item = resData[i];
-      data[item.id] = {
-        text: item.comName,
-      }
-    }
-    setComList(data);
+    setComList(selectToEnum(resData));
   },[]);
 
   const columns = [

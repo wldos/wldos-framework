@@ -9,3 +9,6 @@ export async function queryEnumTemplate() {
 export async function queryEnumResource() {
   return request(`${prefix}/enum/select/resource`);
 }
+export async function fetchEnumPubStatus() {
+  return request(`${prefix}/enum/select/pubStatus`);
+}

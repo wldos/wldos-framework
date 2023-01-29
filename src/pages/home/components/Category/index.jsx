@@ -66,7 +66,7 @@ const Category = (props) => {
         grid={{ gutter: 16, xs: 3, sm: 3, md: 4, lg: 4, xl: 4, xxl: 4, }}
         renderItem={({conType, slug, title}) => (
           <List.Item>
-            <a href={`/info/${conType?? ''}/category/${slug?? ''}`} rel="noopener " target="_blank">
+            <a href={`/info/${conType?? ''}/category/${slug?? ''}`} rel="noopener"  target="_blank">
               {title}
             </a>
           </List.Item>

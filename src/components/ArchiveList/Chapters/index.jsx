@@ -51,9 +51,13 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
             >
               <List.Item.Meta
                 title={
-                  <Link className={styles.listItemMetaTitle}
-                        to={item.pubType === 'book' ? `/product-${item.id}.html` : `/archives-${item.id}.html`}>
-                    {item.pubTitle}
+                  <Link className={styles.listItemMetaTitle} // 此处需要根据发布类型解耦类型模板，暂定信息、产品和存档三种模板
+                        /* eslint-disable-next-line no-nested-ternary */
+                        to={item.pubType === 'info' ? `/info-${item.id}.html` :
+                          (item.pubType === 'book' ? `/product-${item.id}.html`: `/archives-${item.id}.html`)}
+                  target="_blank" rel="noopener">
+                    {/* eslint-disable-next-line no-nested-ternary */}
+                    {item.pubType === 'info' ? `【信息】${item.pubTitle}` : (item.pubType === 'book' ? `【合集】${item.pubTitle}` : `【存档】${item.pubTitle}`)}
                   </Link>
                 }
                 description={

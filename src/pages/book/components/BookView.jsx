@@ -36,7 +36,6 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
   const editorRef = useRef(null);
   const [data, setData] = useState(currentChapter?.pubContent?? '');
 
-
   const wait3s = () => {
     if (timerId.current)
       clearTimeout(timerId.current);

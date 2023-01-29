@@ -20,6 +20,7 @@ import AddResForm from "@/pages/sys/domain/components/AddResForm";
 import {getComList} from "@/pages/sys/com/service";
 import {fetchOssUrl} from "@/services/constant";
 import {UploadView, upParams} from "@/components/FileUpload";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 添加节点
@@ -226,15 +227,8 @@ const DomainList = () => {
   useEffect(async () => {
     const comData = await getComList();
 
-    const data = {};
     const arr = comData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.comName,
-      }
-    }
-    setComList(data);
+    setComList(selectToEnum(arr));
 
     const domain = await getPlatDomain();
     if (domain && domain.data) {

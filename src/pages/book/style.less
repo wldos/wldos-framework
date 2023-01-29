@@ -33,7 +33,7 @@
   .pop {
     :global {
       .ant-popover-inner-content {
-        padding: 0 16px 6px 5px!important;
+        padding: 0 16px 6px 5px !important;
       }
     }
   }
@@ -42,7 +42,7 @@
   }
 
   .itemList {
-    padding: 0!important;
+    padding: 0 !important;
   }
   .right {
     flex: 1;
@@ -59,12 +59,16 @@
       line-height: 28px;
     }
     .flow {
-      margin: 0 auto;
-      width: calc(50% - 296px);
-      top: calc(50% - 150px);
       position: relative;
+      top: calc(50% - 115px);
+      width: 230px;
+      margin: 0 auto;
       img {
-        width: 100%;
+        width: 230px;
+        height: 230px;
+        margin-bottom: 10px;
+        background: deepskyblue;
+        border-radius: 115px;
       }
     }
   }
@@ -84,8 +88,8 @@
     flex-direction: column;
     .leftMenu {
       width: 100%;
-      border: none;
       overflow: hidden;
+      border: none;
       .bookList {
         height: 100%;
         overflow-x: hidden;
@@ -93,8 +97,8 @@
       }
     }
     .right {
-      padding: 2px;
       height: 70%;
+      padding: 2px;
     }
   }
 }

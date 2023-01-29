@@ -85,13 +85,13 @@ const Chapter = (props) => {
   }, []);
 
   const rendItem = (curCont) => (
-    <ul style={{padding: '0'}}>
+    <ul style={{padding: '0', marginLeft: -10}}>
       <li>
         <a onClick={async () => {
           const res = await preUpdate({id: curCont.id});
           if (res?.data) {
-            const {contentExt, ...otherValues} = res.data;
-            const realValues = {...otherValues, ...contentExt};
+            const {pubTypeExt, ...otherValues} = res.data;
+            const realValues = {...otherValues, ...pubTypeExt};
             setContInfo(realValues);
           }
 
@@ -99,7 +99,7 @@ const Chapter = (props) => {
           setVisible(false);
         }}>配置内容</a>
       </li>
-      <li>
+      <li style={{marginTop: 5}}>
         <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
               onConfirm={async () => {
                 const res = await removeOne(curCont.id);

@@ -6,6 +6,8 @@ import {queryPage, publishEntity, offlineEntity, removeEntity, removeEntities} f
 import {Link} from "umi";
 import {QuestionCircleOutlined} from "@ant-design/icons";
 import {fetchEnumContType} from "@/services/content";
+import {fetchEnumPubStatus} from "@/services/enum";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  *  批量删除
@@ -92,13 +94,19 @@ const ArticleList = () => {
   const actionRef = useRef();
   const [selectedRowsState, setSelectedRows] = useState([]);
   const [contTypes, setContTypes] = useState({});
+  const [pubStatusEnum, setPubStatus] = useState({});
 
   useEffect(async () => {
-    const res = await fetchEnumContType();
+    let res = await fetchEnumContType();
 
     if (res?.data) {
       setContTypes(res.data);
     }
+
+    res = await fetchEnumPubStatus();
+
+    if (res?.data)
+      setPubStatus(selectToEnum(res.data));
   }, []);
 
   const enumTerms = (tags = [], industryType = '', classType = 'tag') => {
@@ -185,36 +193,7 @@ const ArticleList = () => {
       hideInForm: true,
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'publish': {
-          text: '发表',
-          status: 'publish',
-        },
-        'offline': {
-          text: '下线',
-          status: 'offline',
-        },
-        'in_review': {
-          text: '审核',
-          status: 'in_review',
-        },
-        'draft': {
-          text: '草稿',
-          status: 'draft',
-        },
-        'auto-draft': {
-          text: '自动草稿',
-          status: 'auto-draft',
-        },
-        'inherit': {
-          text: '继承',
-          status: 'inherit',
-        },
-        'trash': {
-          text: '回收站',
-          status: 'trash',
-        },
-      },
+      valueEnum: pubStatusEnum,
     },
     {
       title: '操作',
@@ -222,7 +201,7 @@ const ArticleList = () => {
       valueType: 'option',
       render: (_, record) => (
         <>
-          {record.pubStatus === 'publish' &&
+          {(record.pubStatus === 'publish' || record.pubStatus === 'inherit') &&
             <Popconfirm title="您确定要下线？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
             onConfirm={async () => {
             await doOffline(record);
@@ -230,7 +209,7 @@ const ArticleList = () => {
             }}>
             <a>下线</a>
             </Popconfirm>}
-          {record.pubStatus !== 'publish' &&
+          {(record.pubStatus !== 'publish' && record.pubStatus !== 'inherit') &&
             <Popconfirm title="您确定要发布？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                         onConfirm={async () => {
                           await handlePublish(record);

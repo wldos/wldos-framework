@@ -120,13 +120,13 @@ const BookList = (props) => {
   }, []);
 
   const rendItem = (curBook) => (
-    <ul style={{padding: '0'}}>
+    <ul style={{padding: '0', marginLeft: -10}}>
         <li>
           <a onClick={async () => {
             const res = await preUpdate({id: curBook.id});
             if (res?.data) {
-              const {contentExt, ...otherValues} = res.data;
-              const realValues = {...otherValues, ...contentExt};
+              const {pubTypeExt, ...otherValues} = res.data;
+              const realValues = {...otherValues, ...pubTypeExt};
               setBookInfo(realValues);
             }
 
@@ -134,7 +134,7 @@ const BookList = (props) => {
             setVisible(false);
           }}>配置作品</a>
         </li>
-        <li>
+        <li style={{marginTop: 5}}>
           <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
               onConfirm={async () => {
                 const res = await removeOne(curBook);

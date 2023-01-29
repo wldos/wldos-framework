@@ -4,10 +4,13 @@ import moment from 'moment';
 import styles from './index.less';
 import {Avatar} from "antd";
 
-const ChapterListContent = ({ data: { id, pubExcerpt, createBy, updateTime, member }, industryType, isBook }) => (
+const ChapterListContent = ({ data: { id, pubExcerpt, pubType, createBy, updateTime, member }, industryType }) => (
   <div className={styles.listContent}>
-    <div className={styles.description} dangerouslySetInnerHTML={{__html: !isBook ? `${pubExcerpt} ... <a href="/archives-${id}.html">>>全文</a>`
-    : `${pubExcerpt} ... <a href="/product-${id}.html" target="_blank">>>详情</a>`}} />
+    {/* eslint-disable-next-line no-nested-ternary */}
+    <div className={styles.description} dangerouslySetInnerHTML={{__html: pubType === 'book' ?
+        `${pubExcerpt} ... <a href="/product-${id}.html" target="_blank">>>详情</a>`
+    : (pubType === 'info' ? `${pubExcerpt} ... <a href="/info-${id}.html" target="_blank">>>详情</a>`:
+          `${pubExcerpt} ... <a href="/archives-${id}.html" target="_blank">>>全文</a>`)}}/>
     {member && (
     <div className={styles.extra}>
       <Avatar

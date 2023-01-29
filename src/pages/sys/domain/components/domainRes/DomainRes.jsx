@@ -14,6 +14,7 @@ import UpdateForm from './UpdateForm';
 import AddResList from "@/pages/sys/domain/components/domainRes/AddResList";
 import {queryLayerCategory} from "@/pages/sys/category/service";
 import {queryEnumTemplate} from "@/services/enum";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 更新节点
@@ -123,14 +124,7 @@ const DomResList = (props) => {
     if (resData?.data)
       setTemplates(resData.data);
 
-    const data = {};
-    for (let i = 0, len = resData.length; i < len; i += 1) {
-      const item = resData[i];
-      data[item.value] = {
-        text: item.label,
-      }
-    }
-    setTempType(data);
+    setTempType(selectToEnum(resData));
   }, []);
 
   const columns = [

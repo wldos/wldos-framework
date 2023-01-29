@@ -44,20 +44,14 @@ export const UploadView = ({uploadTitle, buttonTitle, src, params = {}, beforeUp
 );
 
 export const upParams = (width, height) => {
-  return !width ? {
+  const params = {
     // multiple: true,
     accept: '.jpg,.png,.gif,.jpeg,.bmp', // @todo 后期从后台配置获取，由后台驱动
-    headers: {
-      'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
+      headers: {
+    'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
       'domain-wldos': getDomain(),
-    },
-  } : {
-    // multiple: true,
-    accept: '.jpg,.png,.gif,.jpeg,.bmp',
-    headers: {
-      'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
-      'domain-wldos': getDomain(),
-    },
-    params: {width, height},
+  },
   };
+
+  return !width ? params : {...params, params: {width, height}};
 };
