@@ -6,7 +6,6 @@ import {queryPage} from './service';
 import {Link} from "umi";
 import {publishEntity, offlineEntity, removeEntity, removeEntities} from "@/pages/sys/article/service";
 import {QuestionCircleOutlined} from "@ant-design/icons";
-import {fetchEnumContType} from "@/services/content";
 import {fetchEnumPubStatus} from "@/services/enum";
 import {selectToEnum} from "@/utils/utils";
 
@@ -94,28 +93,22 @@ const handleDelete = async (fields) => {
 const BookList = () => {
   const actionRef = useRef();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [contTypes, setContTypes] = useState({});
+  
   const [pubStatusEnum, setPubStatus] = useState({});
 
   useEffect(async () => {
-    let res = await fetchEnumContType();
-
-    if (res?.data) {
-      setContTypes(res.data);
-    }
-
-    res = await fetchEnumPubStatus();
+    const res = await fetchEnumPubStatus();
 
     if (res?.data)
       setPubStatus(selectToEnum(res.data));
   }, []);
 
-  const enumTerms = (tags = [], industryType = '', classType = 'tag') => {
+  const enumTerms = (tags = [], classType = 'tag') => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${industryType}/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -132,30 +125,22 @@ const BookList = () => {
     {
       title: '作者',
       hideInSearch: true,
-      render: (_, {member, industryType, createBy}) => {
-        return member && <Link to={`/archives/${industryType}/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+      render: (_, {member,  createBy}) => {
+        return member && <Link to={`/archives/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
-    },
-    {
-      title: '行业门类',
-      dataIndex: 'industryType',
-      hideInForm: true,
-      filters: true,
-      onFilter: false,
-      valueEnum: contTypes,
     },
     {
       title: '分类',
       hideInSearch: true,
-      render: (_, {terms, industryType}) => {
-        return (<span>{terms && enumTerms(terms, industryType, 'category')}</span>);
+      render: (_, {terms}) => {
+        return (<span>{terms && enumTerms(terms,  'category')}</span>);
       },
     },
     {
       title: '标签',
       hideInSearch: true,
-      render: (_, {tags, industryType}) => {
-        return (<span>{tags && enumTerms(tags, industryType, 'tag')}</span>);
+      render: (_, {tags}) => {
+        return (<span>{tags && enumTerms(tags,  'tag')}</span>);
       },
     },
     {

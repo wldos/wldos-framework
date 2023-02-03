@@ -22,7 +22,6 @@ const SimpleForm = (props) => {
     modalVisible,
     apps,
     templates,
-    contTypes,
     categories,
     menus,
     parentId
@@ -83,26 +82,6 @@ const SimpleForm = (props) => {
             }
 
             options={templates}
-          >
-          </Select>
-        </FormItem>
-        <FormItem name="contType" label="行业门类"
-                  rules={[
-                    {
-                      required: true,
-                      message: '请设置行业门类'
-                    },
-                  ]}
-        >
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={contTypes}
           >
           </Select>
         </FormItem>

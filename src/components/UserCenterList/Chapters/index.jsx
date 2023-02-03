@@ -14,7 +14,7 @@ import {updateBook} from "@/pages/book/components/booklist";
 const {Group, Button} = Radio;
 const {Option} = Select;
 const Chapters = (props) => {
-  const {title, industryType, path, pubType, dispatch, categoryList, tagData} = props;
+  const {title,  path, pubType, dispatch, categoryList, tagData} = props;
   const [cat, setCat] = useState([]);
   const [categories, setCategories] = useState([]);
   const [prov, setProv] = useState([]);
@@ -51,8 +51,7 @@ const Chapters = (props) => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Tag key={`${tag.id}-${i}`}><Link
-          to={`/${prefix}/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
     }
     return temp;
   };
@@ -107,7 +106,7 @@ const Chapters = (props) => {
         params={param}
         request={async (params, sorter, filter) => {
           const res = await queryBookList({
-            industryType,
+            
             path,
             ...params,
             filter,
@@ -133,7 +132,7 @@ const Chapters = (props) => {
             search: false,
             render: (dom, item) => (
               <>
-                {item.tags && enumTags(item.tags, item.industryType)}
+                {item.tags && enumTags(item.tags)}
               </>
             ),
           },
@@ -196,7 +195,7 @@ const Chapters = (props) => {
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
                         onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data);}}}>
-                  <Option key="-1" value="">-选择省分-</Option>
+                  <Option key="" value="">-选择省分-</Option>
                   {rendProv(prov)}</Select>
                 <Group
                   className={styles.radioButton}

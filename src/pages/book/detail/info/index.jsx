@@ -3,7 +3,7 @@ import React, {useEffect, useState} from 'react';
 import {GridContent, PageContainer} from '@ant-design/pro-layout';
 import ProDescriptions from '@ant-design/pro-descriptions';
 import {Link, connect} from 'umi';
-import styles from './style.less';
+import styles from '../style.less';
 import moment from "moment";
 import {queryInfo} from "@/pages/book/detail/service";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
@@ -57,19 +57,15 @@ const Product = (props) => {
     setMainPic(undefined);
     let res = await queryInfo({id: params.infoId});
     let temp;
-    if (res && res.data) {
+    if (res && res.data) {   
       temp = res.data;
-      // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs(temp, dispatch, '详情',  '详情 - ');
       setProduct(res.data);
     }
 
-    const { termTypeIds, industryType } = temp || {};
+    const { termTypeIds } = temp || {};
 
-    res = await queryListSideCar({
-      pageName: 'info',
-      industryType
-    });
+    res = await queryListSideCar({ pageName: 'info', });
 
     if (res?.data) {
       setList(res.data.rows);
@@ -77,7 +73,6 @@ const Product = (props) => {
 
     res = await queryListSideCar({
       pageName: 'infoRight',
-      industryType
     });
 
     if (res?.data) {
@@ -88,7 +83,6 @@ const Product = (props) => {
       pageSize: 8,
       current: 1,
       pubType: 'info',
-      industryType, // 在一个大类内相关
       sorter: {"createTime":"descend"},
       filter: termTypeIds ? {termTypeId: termTypeIds} : {},
       path: '/'
@@ -327,5 +321,5 @@ const Product = (props) => {
 
 // export default Product;
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Product);

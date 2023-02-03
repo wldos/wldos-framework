@@ -8,7 +8,7 @@ import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
 import {addEntity, fetchAppType, queryPage, queryDomainPage, removeEntity, removeEntities, removeDomainApp, updateEntity} from './service';
 import AddAppList from "@/pages/sys/app/components/AddApp";
-import {getComList} from "@/pages/sys/com/service";
+import {getComList, getComSelectOption} from "@/pages/sys/com/service";
 import {selectToEnum} from "@/utils/utils";
 
 /**
@@ -139,17 +139,10 @@ const AppList = (props) => {
     setAppType(selectToEnum(appData));
     setAppTypeList(appType.data);
 
-    const comData = await getComList();
+    const comData = await getComSelectOption();
 
-    const com = {};
     const resData = comData?.data?? [];
-    for (let i = 0, len = resData.length; i < len; i += 1) {
-      const item = resData[i];
-      com[item.id] = {
-        text: item.comName,
-      }
-    }
-    setComList(com);
+    setComList(selectToEnum(resData));
   }, []);
 
   const columns = [

@@ -8,8 +8,8 @@ import {queryProduct} from "@/pages/book/detail/service";
 import {genAvatars, genTdkCrumbs} from "@/utils/utils";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
-import Chapters from "@/components/ArchiveList/Chapters";
 import {starObject} from "@/components/ArchiveList/Chapters/service";
+import ElementList from "@/pages/book/read/list";
 
 const {Paragraph} = Typography;
 /**
@@ -26,7 +26,7 @@ const Read = (props) => {
     match,
   } = props;
   const { params = {} } = match;
-  const path = `/book/${params.industryType}/${params.bookId}.html`;
+  const path = `/book-${params.bookId}.html`;
 
   const [cur, setCur] = useState(1);
   const [listSide, setList] = useState(undefined);
@@ -36,7 +36,6 @@ const Read = (props) => {
   useEffect(async () => {
     const res = await queryListSideCar({
       pageName: 'product',
-      industryType: params.industryType,
     });
 
     if (res?.data) {
@@ -79,7 +78,7 @@ const Read = (props) => {
     setLoading(false);
     if (res && res.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
-      if (total === 0) { // 结果集为空时
+      if (total === 0) {
         return;
       }
 
@@ -95,9 +94,7 @@ const Read = (props) => {
 
   useEffect(async () => {
     const res = await queryProduct({id: params.bookId});
-
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs(res.data, dispatch, '章节列表', '章节列表 - ');
     }
   }, []);
@@ -178,7 +175,7 @@ const Read = (props) => {
           </Col>
           <Col lg={18} md={24}>
             <Card className={styles.tabsCard} bordered={true} >
-              {data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} star={star} isBook={1}/>}
+              {data.list && <ElementList fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} star={star}/>}
             </Card>
           </Col>
         </Row>
@@ -188,5 +185,5 @@ const Read = (props) => {
 };
 
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Read);

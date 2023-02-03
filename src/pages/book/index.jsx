@@ -7,7 +7,6 @@ import HomeOutlined from "@ant-design/icons/HomeOutlined";
 import Chapter from "@/pages/book/components/chapter";
 import BookList from "@/pages/book/components/booklist";
 import BookView from "@/pages/book/components/BookView";
-import workflow from '@/assets/workflow.png';
 import EditBookForm from "@/pages/book/components/EditBookForm";
 import {addBook} from "@/pages/book/service";
 
@@ -59,18 +58,26 @@ class Book extends Component {
       if (this.props.book.length === 0) {
         this.queryBooks(dispatch, params, null);
       }
-      this.queryCurrentBook(dispatch, params,
-        (res) => this.callback4Chapter(dispatch, res),
-      );
+      this.queryCurrentBook(dispatch, params, (res) => this.callback4Chapter(dispatch, res), );
     }
   }
 
   callback4Chapter = (dispatch, resp) => {
     if (resp.message === 'ok') {
-      const {id: bookId, chapter} = resp.data;
-      if (chapter && chapter.length > 0) {
+      const {id: bookId, isSingle, chapter} = resp.data;
+      if (chapter?.length > 0) {
         const {id: chapterId} = chapter[0];
-        this.queryCurrentChapter(dispatch, {bookId, chapterId});
+        // 单体无需二次查询
+        if (!isSingle) {
+          this.queryCurrentChapter(dispatch, {bookId, chapterId});
+        } else {
+          if (!chapter || !chapter[0])
+            return;
+          dispatch({
+            type: 'bookSpace/saveCurrentChapter',
+            payload: {data: chapter[0]},
+          });
+        }
       } else {
         this.queryCurrentChapter(dispatch, {bookId, chapterId: ''});
       }
@@ -81,7 +88,7 @@ class Book extends Component {
     dispatch({
       type: 'bookSpace/fetchBook',
       payload: {
-        pubType: 'book', // 完整系统应该有菜单传递
+        listStyle: 'archive', // 查询详细属性
         current: 1,
         pageSize: 50, // 普通会员最多50个作品
         sorter: {"createTime":"descend"}
@@ -153,17 +160,16 @@ class Book extends Component {
 
   addChapter = (currentBook) => {
     const {dispatch} = this.props;
-    const { id, industryType } = currentBook;
+    const { id } = currentBook;
     if (!id) {
-      message.info('请先创建作品');
-      return;
+      message.info('请先创建作品').then();
     }
 
     dispatch({
       type: 'bookSpace/addChapter',
       payload: {
         parentId: id,
-        industryType,
+        
       },
     });
   };
@@ -175,6 +181,7 @@ class Book extends Component {
       const res = await addBook({
         pubTitle: bookInfo.pubTitle,
         subTitle: bookInfo.subTitle,
+        pubType: bookInfo.pubType,
         province: bookInfo.province,
         city: bookInfo.city,
         ornPrice: bookInfo.ornPrice,
@@ -210,7 +217,6 @@ class Book extends Component {
   render() {
     const {
       dispatch,
-      // book,
       currentBook,
       currentChapter,
       categories,
@@ -231,12 +237,8 @@ class Book extends Component {
       >
         <div className={`${styles.leftMenu} ${styles.book}`}>
           <div>
-            <Button type="primary" shape="round" style={{
-              marginLeft: 2,
-            }} href="/" target="_parent"><HomeOutlined/>返首页</Button>
-            <Button type="text" style={{
-              marginLeft: 2,
-            }} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
+            <Button type="primary" shape="round" style={{ marginLeft: 2,}} href="/" target="_parent"><HomeOutlined/>返首页</Button>
+            <Button type="text" style={{ marginLeft: 2,}} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
           </div>
           <div>
             <BookList {...{
@@ -247,32 +249,24 @@ class Book extends Component {
           </div>
         </div>
         <div className={styles.right}>
-          <div
-            className={styles.main}
-          >
-            <div className={`${styles.leftMenu} ${styles.chapter}`}>
-              <div>
-                <Button type="text" style={{
-                  marginLeft: 2,
-                }} onClick={() => this.addChapter(currentBook)}
-                ><PlusOutlined/>添加内容</Button>
-              </div>
-              <div>
-                <Chapter {...{
-                  mode,
-                  match,
-                  queryBook: this.query,
-                }}/>
-              </div>
-            </div>
-            <div className={styles.right}>
-              {currentBook?.chapter?.length > 0 ? <BookView {...{dispatch, currentChapter}} /> :
-                <div className={styles.flow}>
-                  <img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg"/>
+          {
+              /* 判断是否复合结构，不是则展示一个编辑区 */
+            !currentBook.isSingle ? (<div className={styles.main}>
+                <div className={`${styles.leftMenu} ${styles.chapter}`}>
+                  <div>
+                    <Button type="text" style={{ marginLeft: 2 }} onClick={() => this.addChapter(currentBook)}><PlusOutlined/>添加内容</Button>
+                  </div>
+                  <div>
+                    <Chapter {...{mode, match, queryBook: this.query, }} />
+                  </div>
                 </div>
-              }
-            </div>
-          </div>
+                <div className={styles.right}>
+                  {currentBook?.chapter?.length > 0 ? <BookView {...{dispatch, currentChapter}} />
+                    : <div className={styles.flow}><img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" /></div>}
+                </div>
+              </div>)
+              : <BookView {...{dispatch, currentChapter}} />
+          }
         </div>
         {modalVisible ? (<EditBookForm
           onSubmit={async (value) => {

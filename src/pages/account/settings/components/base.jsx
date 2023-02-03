@@ -50,7 +50,7 @@ const AvatarView = ({avatar, params = {}, beforeUp, onChange}) => (
 );
 
 const validatorGeographic = (_, value) => {
-  const {province, city} = value;
+  const {province={}, city={}} = value?? {};
 
   if (!province.key)
     return Promise.resolve(); // 用Promise代替callback

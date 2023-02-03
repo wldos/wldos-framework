@@ -126,12 +126,20 @@ export function genCrumbs(crumbs = [], tailName='') {
  * @param dispatch 转发
  */
 export function genTdkCrumbs(data = {seoCrumbs: {title: '', keywords: '', description: '', crumbs: []}}, dispatch, tailName = '', titlePrefix = '') {
-  const { seoCrumbs: {title = '', keywords = '', description = '', crumbs = []} } = data;
+  const { seoCrumbs: {title = '没有内容', keywords = '', description = '', crumbs = []} } = data;
   const bcs = genCrumbs(crumbs, tailName);
-  if (dispatch) { // 创建seo tdk信息
+  if (dispatch) {
     dispatch({
       type: 'user/saveTdk',
       payload: {title: `${titlePrefix}${title}`, keywords, description, crumbs: bcs}
+    });
+  }
+}
+export function genTdkCrumbsFor404(dispatch) {
+  if (dispatch) {
+    dispatch({
+      type: 'user/saveTdk',
+      payload: {title: '404 not found', keywords: '没有内容', description: '找不到内容', crumbs: [{path: '#', breadcrumbName: '404 not found',}]}
     });
   }
 }

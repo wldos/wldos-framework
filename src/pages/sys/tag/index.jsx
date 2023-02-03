@@ -1,6 +1,6 @@
 import {PlusOutlined, QuestionCircleOutlined} from '@ant-design/icons';
 import {Button, Divider, Drawer, Popconfirm} from 'antd';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
@@ -9,7 +9,6 @@ import UpdateForm from './components/UpdateForm';
 import {
   queryPage,
 } from './service';
-import {fetchEnumContId, fetchSelectContId} from "@/services/content";
 import {
   handleAdd,
   handleInfoFlag,
@@ -25,23 +24,8 @@ const CategoryList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
-  const [contentList, setConList] = useState([]);
-  const [contents, setContents] = useState({});
+  const [parentId, setParentId] = useState('0');
 
-  useEffect(async () => {
-    const res = await fetchEnumContId();
-
-    if (res?.data) {
-      setContents(res.data);
-    }
-
-    const resSel = await fetchSelectContId();
-
-    if (resSel?.data) {
-      setConList(resSel.data);
-    }
-  }, []);
   const columns = [
     {
       title: '标签名称',
@@ -62,13 +46,6 @@ const CategoryList = () => {
       render: (dom, entity) => {
         return <a onClick={() => setRow(entity)}>{dom}</a>;
       },
-    },
-    {
-      title: '行业分类',
-      dataIndex: 'industryId',
-      filters: true,
-      onFilter: false,
-      valueEnum: contents,
     },
     {
       title: '标签别名',
@@ -253,7 +230,6 @@ const CategoryList = () => {
           setParentId('0');
         }}
         modalVisible={createModalVisible}
-        contentList={contentList}
         parentId={parentId}
       />}
       {stepFormValues && Object.keys(stepFormValues).length ? (
@@ -276,7 +252,6 @@ const CategoryList = () => {
           }}
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
-          contentList={contentList}
         />
       ) : null}
 

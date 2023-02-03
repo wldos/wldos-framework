@@ -14,7 +14,7 @@ import {
   removeEntitys,
   updateEntity
 } from './service';
-import {getComList} from "@/pages/sys/com/service";
+import {getComSelectOption} from "@/pages/sys/com/service";
 import {selectToEnum} from "@/utils/utils";
 
 /**
@@ -117,7 +117,7 @@ const ArchList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
   const [comList, setComList] = useState({});
@@ -138,7 +138,7 @@ const ArchList = () => {
     setRoles(temp);
   }, []);
   useEffect(async () => {
-    const comData = await getComList();
+    const comData = await getComSelectOption();
 
     const resData = comData?.data?? [];
     setComList(selectToEnum(resData));

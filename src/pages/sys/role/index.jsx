@@ -145,7 +145,7 @@ const RoleList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
   const [resTree, setResTree] = useState([]);

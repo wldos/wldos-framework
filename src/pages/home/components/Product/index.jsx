@@ -19,7 +19,6 @@ const Products = (props) => {
     pageSize,
     loading,
     url,
-    industryType,
     slugTerm,
   } = props;
 
@@ -31,7 +30,6 @@ const Products = (props) => {
         pageSize,
         current: 1,
         pubType: 'book',
-        industryType,
         sorter: {"updateTime":"descend"},
         path: url
       },
@@ -40,26 +38,22 @@ const Products = (props) => {
   }, [url]);
 
   const fetchMore = (num) => {
-
     dispatch({
       type: 'workBooks/appendFetch',
       payload: {
         pageSize,
         current: num,
         pubType: 'book',
-        industryType,
         sorter: {"updateTime":"descend"},
         path: url
       },
     });
-
     setCur(num+1);
   };
 
   useEffect(async () => {
-    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'product'});
+    const res = await fetchSeoCrumbs({ slugTerm, tempType: 'product'});
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '', '');
     }
   }, [url]);
@@ -113,12 +107,8 @@ const Products = (props) => {
   const body = (<div className={styles.coverCardList}>
     <div className={styles.cardList}>{cardList}</div>
   </div>);
-  return (
-    url === '/' ? body : (<PageContainer title={false} >
-      {body}
-    </PageContainer>)
+  return (url === '/' ? body : (<PageContainer title={false} >{body}</PageContainer>)
   );
-
 };
 
 export default connect(({workBooks, loading, user}) => ({
@@ -127,5 +117,5 @@ export default connect(({workBooks, loading, user}) => ({
   pageSize: workBooks.pageSize,
   current: workBooks.current,
   loading: loading.models.workBooks,
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Products);

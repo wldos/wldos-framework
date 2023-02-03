@@ -16,7 +16,6 @@ const InfoList = (props) => {
   const {
     dispatch,
     url, // location url: ${match.url}
-    industryType, // 行业门类: ${match.industryType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
     pubType,
@@ -25,21 +24,21 @@ const InfoList = (props) => {
 
   let path;
   if (id) {
-    path = industryType ? `/info/${industryType}/author/${id}.html` : `/info-author/${id}.html`;
+    path = `/info-author/${id}.html`;
   } else {
     path = url;
-  } // 只有内容分类时，应该请求分类存档
+  } 
 
   useEffect(async () => {
 
-    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'archives'});
+    const res = await fetchSeoCrumbs({slugTerm, tempType: 'archives'});
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
+      
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '存档列表', '作者存档 - ');
     }
   }, [url, pubType]);
 
-  const body = (<>{<Chapters key={pubType} title="存档列表" slugTerm={slugTerm} industryType={industryType} path={path} pubType={pubType} dispatch={dispatch}
+  const body = (<>{<Chapters key={pubType} title="存档列表" slugTerm={slugTerm} path={path} pubType={pubType} dispatch={dispatch}
                              categoryList={categoryList} tagData={tagData}/>}</>);
 
   return (
@@ -48,5 +47,5 @@ const InfoList = (props) => {
 };
 
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(InfoList);

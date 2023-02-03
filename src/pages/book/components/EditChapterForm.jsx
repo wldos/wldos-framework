@@ -106,11 +106,8 @@ const UpdateForm = (props) => {
           blobFile.name = file.name;
           // 持续上传
           resolve(blobFile);
-
           setCropVisible(false);
-
           blobFile = null;
-
           window.clearInterval(itv);
         }
       }, 100);

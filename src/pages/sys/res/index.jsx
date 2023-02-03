@@ -122,7 +122,7 @@ const ResourceList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [resList, setResList] = useState({});
   const [menus, setMenus] = useState([]);
   const [appList, setAppList] = useState({});

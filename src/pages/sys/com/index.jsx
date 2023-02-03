@@ -9,13 +9,14 @@ import UpdateForm from './components/UpdateForm';
 import {
   addComAdmin,
   addEntity,
-  getComList,
+  getComSelectOption,
   queryPage,
   removeEntity,
   removeEntitys,
   updateEntity
 } from './service';
 import AddAdminForm from "@/pages/sys/com/components/AddAdminForm";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 添加节点
@@ -143,7 +144,7 @@ const ComList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
   const [addAdminModalVisible, handleAddAdminModalVisible] = useState(false);
@@ -151,20 +152,11 @@ const ComList = () => {
 
   useEffect(async () => {
 
-    const roleData = await getComList();
+    const comData = await getComSelectOption();
 
-    const data = {};
-    const temp = [];
-    const arr = roleData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.comName,
-      }
-      temp.push({label: item.comName, value: item.id});
-    }
-    setRoleList(data);
-    setRoles(temp);
+    const arr = comData?.data?? [];
+    setRoleList(selectToEnum(arr));
+    setRoles(arr);
   }, []);
 
   const columns = [

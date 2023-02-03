@@ -1,5 +1,5 @@
 import React from 'react';
-import {Button, Form, Input, Modal, Select} from 'antd';
+import {Button, Form, Input, Modal} from 'antd';
 
 const FormItem = Form.Item;
 const {TextArea} = Input;
@@ -20,7 +20,6 @@ const UpdateForm = (props) => {
     onCancel: handleUpdateModalVisible,
     updateModalVisible,
     values,
-    contentList,
   } = props;
 
   const handleNext = async () => {
@@ -66,19 +65,7 @@ const UpdateForm = (props) => {
         >
           <Input placeholder="请输入,最多200个字符！"/>
         </FormItem>
-        <FormItem name="industryId" label="行业门类">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={contentList}
-          >
-          </Select>
-        </FormItem>
+        
         <FormItem
           name="description"
           label="标签描述"
@@ -122,7 +109,6 @@ const UpdateForm = (props) => {
         initialValues={{
           name: props.values.name,
           slug: props.values.slug,
-          industryId: props.values.industryId,
           description: props.values.description,
           id: props.values.id,
         }}

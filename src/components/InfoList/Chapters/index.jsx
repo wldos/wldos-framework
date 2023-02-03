@@ -11,7 +11,7 @@ import moment from "moment";
 const {Group, Button} = Radio;
 const {Option} = Select;
 const Chapters = (props) => {
-  const {title, slugTerm, industryType, path, pubType='info', url, count, page} = props;
+  const {title, slugTerm,  path, pubType='info', url, count, page} = props;
   const [categories, setCategories] = useState([]);
   const [prov, setProv] = useState([]);
   const [city, setCity] = useState([]);
@@ -111,7 +111,7 @@ const Chapters = (props) => {
         request={async (params, sorter, filter) => {
           const res = await queryBookList({
             pubType,
-            industryType,
+            
             path,
             ...params,
             pageSize: data.pageSize,
@@ -149,7 +149,7 @@ const Chapters = (props) => {
             search: false,
             render: (dom, item) => (
               <>
-                {item.tags && enumTags(item.tags, item.industryType)}
+                {item.tags && enumTags(item.tags)}
               </>
             ),
           },
@@ -196,7 +196,7 @@ const Chapters = (props) => {
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
                         onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data); if (v !== "-1") search({province: v, city: "-1"});}}}>
-                  <Option key="-1" value="">-选择省分-</Option>
+                  <Option key="" value="">-选择省分-</Option>
                   {rendProv(prov)}</Select>
                 <Group
                   className={styles.radioButton}

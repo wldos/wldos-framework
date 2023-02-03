@@ -19,7 +19,6 @@ const Articles = (props) => {
     dispatch,
     count = 16, // 初始页内记录数: 16
     url, // location url: ${match.url}
-    industryType, // 行业门类: ${match.industryType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
     pubType = 'chapter', // 默认查询作品
@@ -29,10 +28,10 @@ const Articles = (props) => {
 
   let path;
   if (id) {
-    path = industryType ? `/archives/${industryType}/author/${id}.html` : `/archives-author/${id}.html`;
+    path = `/archives-author/${id}.html`;
   } else {
     path = url?? (match?.url?? '');
-  } // 只有内容分类时，应该请求分类存档
+  }
 
   const [cur, setCur] = useState(1);
   const [data, setData] = useState({list: [], total: 0, pageSize: count, current: 1,});
@@ -44,7 +43,7 @@ const Articles = (props) => {
       pageSize: data.pageSize,
       current: 1,
       pubType,
-      industryType,
+      
       sorter: {"updateTime":"descend"},
       path
     });
@@ -68,14 +67,14 @@ const Articles = (props) => {
       pageSize: data.pageSize,
       current: num,
       pubType,
-      industryType,
+      
       sorter: {"updateTime":"descend"},
       path
     });
     setLoading(false);
     if (res && res.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
-      if (total === 0) { // 结果集为空时
+      if (total === 0) {
         return;
       }
 
@@ -91,9 +90,9 @@ const Articles = (props) => {
 
   useEffect(async () => {
 
-    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'archives'});
+    const res = await fetchSeoCrumbs({ slugTerm, tempType: 'archives'});
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
+      
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '存档列表', '作者存档 - ');
     }
   }, [url, isBook]);
@@ -124,7 +123,7 @@ const Articles = (props) => {
   };
 
   const body = (<>{data.list && <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
-                                          loading={loading} total={data.total} cur={cur} industryType={industryType}
+                                          loading={loading} total={data.total} cur={cur} 
                                           star={star} isBook={isBook}/>}</>);
 
   return (
@@ -133,5 +132,5 @@ const Articles = (props) => {
 };
 
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Articles);

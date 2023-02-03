@@ -26,12 +26,11 @@ const Model = {
       const res = yield select((state) => state.workBooks);
       const totalPageNum = Math.floor( ( parseInt(res.total, 10) - 1 ) / parseInt(res.pageSize, 10) ) + 1;
       if (payload.current > totalPageNum) {
-        // console.log('超出总页数=', payload, totalPageNum);
         return;
       }
       const response = yield call(queryBookList, payload);
       const {rows = [], total = 0, current = 1, pageSize = count} = response?.data || {};
-      if (total === 0) { // 结果集为空时
+      if (total === 0) {
         return;
       }
       yield put({

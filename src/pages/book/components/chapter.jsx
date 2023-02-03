@@ -148,11 +148,11 @@ const Chapter = (props) => {
     <Menu key="chapter" mode={mode}
           selectedKeys={currentChapter.id}
           defaultSelectedKeys={[chapter?.length ? chapter[0].id : '']}
-          onClick={(key) => {
-            if (currentChapter.id !== key.key)
+          onClick={(item) => {
+            if (currentChapter.id !== item.key)
             queryBook(dispatch, {
               path: '/space/book/:bookId/chapter/:chapterId', // 初始化时path为父页面URL，与此路由不同，必须写死
-              params: {...props.match.params, bookId, chapterId: key.key} // 路由参数匹配不到
+              params: {...props.match.params, bookId, chapterId: item.key} // 路由参数匹配不到
             });
           }}
     >

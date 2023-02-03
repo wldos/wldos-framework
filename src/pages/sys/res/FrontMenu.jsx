@@ -18,7 +18,6 @@ import {
 import SimpleForm from "@/pages/sys/res/components/SimpleForm";
 import {queryLayerCategory} from "@/pages/sys/category/service";
 import {queryEnumResource, queryEnumTemplate} from "@/services/enum";
-import {fetchSelectContCode} from "@/services/content";
 
 /**
  * 添加节点
@@ -145,13 +144,12 @@ const ResourceList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [resList, setResList] = useState({});
   const [menus, setMenus] = useState([]);
   const [appList, setAppList] = useState({});
   const [apps, setApps] = useState([]);
   const [templates, setTemplates] = useState([]);
-  const [contTypes, setContTypes] = useState([]);
   const [categories, setCategories] = useState([]);
   const [resTypes, setResTypes] = useState({});
   const [resTypeOptions, setResTypeOptions] = useState([]);
@@ -209,14 +207,6 @@ const ResourceList = () => {
     if (resData?.data)
       setTemplates(resData.data);
 
-  }, []);
-
-  useEffect(async () => {
-    const res = await fetchSelectContCode() || [];
-
-    if (res?.data) {
-      setContTypes(res.data);
-    }
   }, []);
 
   useEffect(async () => {
@@ -526,7 +516,6 @@ const ResourceList = () => {
         modalVisible={createSimpleVisible}
         apps={apps}
         templates={templates}
-        contTypes={contTypes}
         categories={categories}
         menus={menus}
         parentId={parentId}

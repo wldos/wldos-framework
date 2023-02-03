@@ -17,7 +17,7 @@ import {
 } from './service';
 import AddAppForm from "@/pages/sys/domain/components/AddAppForm";
 import AddResForm from "@/pages/sys/domain/components/AddResForm";
-import {getComList} from "@/pages/sys/com/service";
+import {getComSelectOption} from "@/pages/sys/com/service";
 import {fetchOssUrl} from "@/services/constant";
 import {UploadView, upParams} from "@/components/FileUpload";
 import {selectToEnum} from "@/utils/utils";
@@ -225,7 +225,7 @@ const DomainList = () => {
   };
 
   useEffect(async () => {
-    const comData = await getComList();
+    const comData = await getComSelectOption();
 
     const arr = comData?.data?? [];
     setComList(selectToEnum(arr));

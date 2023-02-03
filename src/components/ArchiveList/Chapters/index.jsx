@@ -15,13 +15,13 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
     </span>
   );
 
-  const enumTags = (tags = [], c) => {
+  const enumTags = (tags = []) => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
         temp.push((<Tag key={`${tag.id}-${i}`}><Link
-          to={`/archives/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+          to={`/archives/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
     }
     return temp;
   };
@@ -57,16 +57,16 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                           (item.pubType === 'book' ? `/product-${item.id}.html`: `/archives-${item.id}.html`)}
                   target="_blank" rel="noopener">
                     {/* eslint-disable-next-line no-nested-ternary */}
-                    {item.pubType === 'info' ? `【信息】${item.pubTitle}` : (item.pubType === 'book' ? `【合集】${item.pubTitle}` : `【存档】${item.pubTitle}`)}
+                    {item.pubType === 'info' ? `【信息】${item.pubTitle}` : (item.pubType === 'book' ? `【合集】${item.pubTitle}` : `【文章】${item.pubTitle}`)}
                   </Link>
                 }
                 description={
                   <span>
-                  {item.tags && enumTags(item.tags, item.industryType)}
-              </span>
+                  {item.tags && enumTags(item.tags)}
+                  </span>
                 }
               />
-              {item && <ChapterListContent data={item} industryType={item.industryType}/>}
+              {item && <ChapterListContent data={item} />}
             </List.Item>
           ) :
           (
@@ -85,7 +85,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                         </Link>
                       }
                   />
-                  {item && <ChapterListContent data={item} industryType={item.industryType} isBook={isBook}/>}
+                  {item && <ChapterListContent data={item}  isBook={isBook}/>}
                     </>
                   )
                   : (

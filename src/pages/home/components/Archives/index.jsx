@@ -25,16 +25,15 @@ const Archives = (props) => {
     page, // 当前页号
     pageUrl, // 带分页号的url
     pageName, // 侧边栏定位页名称: 'product'|'archive'|'tag'...
-    industryType, // 行业门类: ${match.industryType}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
   } = props;
 
   let path;
-  if (industryType) {
-    path = slugTerm ? `/archives/${industryType}/category/${slugTerm}` : `/archives/${industryType}`;
+  if (slugTerm) {
+    path = `/archives/category/${slugTerm}`;
   } else {
     path = url;
-  } // 只有内容分类时，应该请求分类存档
+  } 
 
   const [cur, setCur] = useState(page ? parseInt(page, 10) : 1);
   const [listSide, setList] = useState(undefined);
@@ -52,7 +51,7 @@ const Archives = (props) => {
   useEffect(async () => {
     const res = await queryListSideCar({
       pageName,
-      industryType,
+      
     });
 
     if (res?.data) {
@@ -66,7 +65,7 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: page || 1,
-      industryType,
+      
       listStyle: 'archive',
       sorter: {"updateTime":"descend"},
       path
@@ -93,7 +92,6 @@ const Archives = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      industryType,
       listStyle: 'archive',
       sorter: {"updateTime":"descend"},
       path
@@ -101,7 +99,7 @@ const Archives = (props) => {
     setLoading(false);
     if (res && res.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
-      if (total === 0) { // 结果集为空时
+      if (total === 0) {
         return;
       }
 
@@ -117,9 +115,9 @@ const Archives = (props) => {
 
   useEffect(async () => {
 
-    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'archives'});
+    const res = await fetchSeoCrumbs({ slugTerm, tempType: 'archives'});
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
+      
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '存档列表', '');
     }
   }, [url]);
@@ -171,7 +169,7 @@ const Archives = (props) => {
         <Card className={styles.tabsCard} bordered={true} >
           {data.list && <>
               <Chapters fetchMore={fetchMore} list={data.list} pageSize={data.pageSize}
-                                  loading={loading} total={data.total} cur={cur} industryType={industryType} star={star}/>
+                                  loading={loading} total={data.total} cur={cur}  star={star}/>
               <Pagination current={cur} onChange={(p) => onPageChange(p)} itemRender={itemRender} total={data.total} pageSize={data.pageSize} showQuickJumper showSizeChanger={false}/>
             </>
           }
@@ -188,5 +186,5 @@ const Archives = (props) => {
 };
 
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Archives);

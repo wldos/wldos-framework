@@ -4,7 +4,7 @@ import {GridContent, PageContainer} from '@ant-design/pro-layout';
 import {Link, connect} from 'umi';
 import styles from './style.less';
 import moment from "moment";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {genAvatars, genTdkCrumbs, genTdkCrumbsFor404} from "@/utils/utils";
 import {queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
 import Title from "antd/lib/typography/Title";
@@ -23,17 +23,18 @@ const Article = (props) => {
   useEffect(async () => {
     const {params} = match;
     let res = await queryArticle({id: params.id});
-    let temp;
-    if (res && res.data) {
-      temp = res.data;
-      // 生成tdk和面包屑数据，并共享给ProLayout
-      await genTdkCrumbs(temp, dispatch, '正文', '');
+    
+    if (res?.data) {
+      await genTdkCrumbs(res.data, dispatch, '正文', '');
       setArticle(res.data);
+    }else{
+      await genTdkCrumbsFor404(dispatch);
+      setArticle("");
     }
-    const { industryType } = temp || {};
+
+    
     res = await queryListSideCar({
       pageName: 'product',
-      industryType,
     });
 
     if (res?.data) {
@@ -91,12 +92,12 @@ const Article = (props) => {
     borderBottom: '2px solid #f4f4f4'
   };
 
-  const enumTags = (tags = [], industryType = '') => {
+  const enumTags = (tags = [], ) => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/${industryType}/tag/${tag.slug}`}>{i<=len-2 ? `${tag.name}, ` : `${tag.name}`}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/tag/${tag.slug}`}>{i<=len-2 ? `${tag.name}, ` : `${tag.name}`}</Link>));
     }
     return temp;
   };
@@ -110,7 +111,7 @@ const Article = (props) => {
           src={article.member.avatar}
           tips={article.member.nickname}
         />{' '}
-        <Link to={`/archives/${article.industryType}/author/${article.member.id}.html`}>{article.member.nickname}</Link>
+        <Link to={`/archives/author/${article.member.id}.html`}>{article.member.nickname}</Link>
         <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
@@ -120,7 +121,7 @@ const Article = (props) => {
       <div className={styles.pubMetaBottom}>
         <div className={styles.tags}>
         <span>
-          tags: {article.tags && enumTags(article.tags, article.industryType)}
+          tags: {article.tags && enumTags(article.tags)}
         </span>
         </div>
       </div>
@@ -131,12 +132,12 @@ const Article = (props) => {
         <div className={styles.relatedPost}>
           <h2>相关内容</h2>
           {
-            article.relPosts?.length > 0 && (
+            article.relPubs?.length > 0 && (
               <List
                 grid={{
                   gutter: 24, xs: 1, sm: 1, md: 2, lg: 2, xl: 2, xxl: 2,
                 }}
-                dataSource={article.relPosts}
+                dataSource={article.relPubs}
                 renderItem={(item, index) => (
                   <List.Item key={`${item.id}-rel-${index}`}>
                     <Link to={`/archives-${item.id}.html`} >
@@ -169,7 +170,7 @@ return (
         </Col>
         <Col lg={18} md={24}>
           <Card className={styles.tabsCard} bordered={true}>
-            {articleBody}
+            {article === "" ? <p>请求的内容不存在了……</p> : articleBody}
           </Card>
         </Col>
       </Row>
@@ -180,6 +181,6 @@ return (
 
 export default connect(({ user } ) => (
   {
-    tdk: user.tdk, // 追加的tdk信息
+    tdk: user.tdk,
   }
 ))(Article);

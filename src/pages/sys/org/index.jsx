@@ -19,8 +19,9 @@ import {
 } from './service';
 import AuthRes from "@/pages/sys/org/components/AuthRole";
 import AddUserForm from "@/pages/sys/org/components/AddUserForm";
-import {getComList} from "@/pages/sys/com/service";
+import {getComSelectOption} from "@/pages/sys/com/service";
 import {getArchList} from "@/pages/sys/arch/service";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  * 添加节点
@@ -176,7 +177,7 @@ const OrgList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [roleList, setRoleList] = useState({});
   const [roles, setRoles] = useState([]);
   const [resTree, setResTree] = useState([]);
@@ -206,16 +207,9 @@ const OrgList = () => {
     setRoleList(data);
     setRoles(temp);
 
-    const comData = await getComList();
-    data = {};
+    const comData = await getComSelectOption();
     arr = comData?.data?? [];
-    for (let i = 0, len = arr.length; i < len; i += 1) {
-      const item = arr[i];
-      data[item.id] = {
-        text: item.comName,
-      }
-    }
-    setComList(data);
+    setComList(selectToEnum(arr));
 
     const orgType = await fetchOrgType();
     data = {};

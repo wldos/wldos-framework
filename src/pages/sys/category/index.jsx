@@ -14,10 +14,6 @@ import {
   removeEntities,
   updateEntity
 } from './service';
-import {
-  fetchEnumContId,
-  fetchSelectContId
-} from "@/services/content";
 
 /**
  * 添加节点
@@ -53,7 +49,6 @@ export const handleUpdate = async (fields) => {
     const res = await updateEntity({
       name: fields.name,
       displayOrder: fields.displayOrder,
-      industryId: fields.industryId,
       slug: fields.slug,
       id: fields.id,
       parentId: fields.parentId,
@@ -153,23 +148,10 @@ const CategoryList = () => {
   const actionRef = useRef();
   const [row, setRow] = useState();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [parentId, setParentId] = useState('0'); // 默认新增实体的父级id为0，如果不是请修改
+  const [parentId, setParentId] = useState('0'); 
   const [categoryList, setCategoryList] = useState([]);
-  const [contentList, setConList] = useState([]);
-  const [contents, setContents] = useState({});
 
   useEffect(async () => {
-    const res = await fetchEnumContId();
-
-    if (res?.data) {
-      setContents(res.data);
-    }
-
-    const resSel = await fetchSelectContId();
-
-    if (resSel?.data) {
-      setConList(resSel.data);
-    }
 
     const resData = await queryLayerCategory();
     if (resData?.data)
@@ -202,13 +184,6 @@ const CategoryList = () => {
       hideInSearch: true,
       hideInForm: true,
       sorter: true,
-    },
-    {
-      title: '行业门类',
-      dataIndex: 'industryId',
-      filters: true,
-      onFilter: false,
-      valueEnum: contents,
     },
     {
       title: '分类别名',
@@ -407,7 +382,6 @@ const CategoryList = () => {
           setParentId('0');
         }}
         modalVisible={createModalVisible}
-        contentList={contentList}
         categoryList={categoryList}
         parentId={parentId}
       />}
@@ -431,7 +405,6 @@ const CategoryList = () => {
           }}
           updateModalVisible={updateModalVisible}
           values={stepFormValues}
-          contentList={contentList}
           categoryList={categoryList}
         />
       ) : null}

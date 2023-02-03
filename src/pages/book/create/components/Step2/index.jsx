@@ -171,18 +171,17 @@ export const picModal = (cropVisible, setCropVisible, cropRef, cropSrc, aspect, 
     </div>
   </Modal>);
 
-export const validatorGeographic = (_, value, callback) => {
-  const {province, city} = value;
+const validatorGeographic = (_, value) => {
+  const {province={}, city={}} = value?? {};
 
-  if (!province.key) {
-    callback('请输入所在省!');
-  }
+  if (!province.key)
+    return Promise.resolve(); // 用Promise代替callback
 
   if (!city.key) {
-    callback('请输入所在城市!');
+    return Promise.reject(new Error('请输入所在城市!'));
   }
 
-  callback();
+  return Promise.resolve();
 };
 
 export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagProps) => (
@@ -224,7 +223,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       name="subTitle"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请输入副标题',
         },
         {
@@ -237,11 +236,17 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       <Input placeholder="请输入一句话副标题"/>
     </Form.Item>
     <Form.Item
+      label="别名"
+      name="pubName"
+    >
+      <Input placeholder="设置有意义的别名"/>
+    </Form.Item>
+    <Form.Item
       label="价格"
       name="ornPrice"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请输入价格',
         },
         {
@@ -257,7 +262,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       label="地区"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请输入地区'
         },
         {
@@ -272,7 +277,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       label="简介"
       rules={[
         {
-          required: true,
+          required: false,
         },
         {
           max: 1500,
@@ -296,7 +301,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       label="联系人"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请输入联系人姓名'
         },
         {
@@ -313,7 +318,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       label="联系电话"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请输入电话'
         },
         {
@@ -329,7 +334,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       label="查看方式"
       rules={[
         {
-          required: true,
+          required: false,
           message: '请设置查看方式'
         },
       ]}
@@ -477,17 +482,17 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
       return;
     }
 
-    const {geographic, ...otherValues} = values;
+    const {geographic = {}, ...otherValues} = values;
     const base = {
-      province: geographic.province.key,
-      city: geographic.city.key,
+      province: geographic.province?.key?? '',
+      city: geographic.city?.key?? '',
       ...otherValues
     }
 
     if (dispatch) {
       dispatch({
         type: 'bookInfo/submitStepForm',
-        payload: {...data, ...base},
+        payload: {...data, ...base, pubType: 'info'},
       });
 
       dispatch({

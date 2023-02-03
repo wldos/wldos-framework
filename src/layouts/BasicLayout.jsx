@@ -167,7 +167,7 @@ const BasicLayout = (props) => {
 };
 
 export default connect(({settings, user, loading}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
   site: user.site,
   menuData: user.menuData,
   loading: loading.models.user,

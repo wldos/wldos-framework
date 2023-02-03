@@ -18,7 +18,6 @@ const Category = (props) => {
   const {
     url,
     dispatch,
-    industryType,
     slugTerm,
   } = props;
 
@@ -52,9 +51,8 @@ const Category = (props) => {
   }, [url]);
 
   useEffect(async () => {
-    const res = await fetchSeoCrumbs({industryType, slugTerm, tempType: 'category'});
+    const res = await fetchSeoCrumbs({ slugTerm, tempType: 'category'});
     if (res && res.data) {
-      // 生成tdk和面包屑数据，并共享给ProLayout
       await genTdkCrumbs({seoCrumbs: res.data}, dispatch, '', '');
     }
   }, [url]);
@@ -64,9 +62,9 @@ const Category = (props) => {
         className={styles.itemList}
         dataSource={item.children || []}
         grid={{ gutter: 16, xs: 3, sm: 3, md: 4, lg: 4, xl: 4, xxl: 4, }}
-        renderItem={({conType, slug, title}) => (
+        renderItem={({slug, title}) => (
           <List.Item>
-            <a href={`/info/${conType?? ''}/category/${slug?? ''}`} rel="noopener"  target="_blank">
+            <a href={`/info/category/${slug?? ''}`} rel="noopener"  target="_blank">
               {title}
             </a>
           </List.Item>
@@ -83,25 +81,25 @@ const Category = (props) => {
       >
         <Col key={1} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
         {items1.map((item, i) => (
-          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
             {rendItem(item)}
           </Card>))}
         </Col>
         <Col key={2} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items2.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={3} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items3.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={4} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items4.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/${item.conType?? ''}/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>}>
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>}>
               {rendItem(item)}
             </Card>))}
         </Col>
@@ -116,5 +114,5 @@ const Category = (props) => {
 };
 
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Category);

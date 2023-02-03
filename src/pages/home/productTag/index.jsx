@@ -3,14 +3,12 @@ import Info from "@/pages/home/components/Info";
 
 const ProductTag = (props) => {
   const {
-    match: {params: {industryType, slugTag}}
+    match: {params: { slugTag}}
   } = props;
 
   return (
-    industryType &&
     <Info
-      url={`/info/${industryType}/tag/${slugTag}`}
-      industryType={industryType}
+      url={`/info/tag/${slugTag}`}
       slugTerm={slugTag}
       pubType="book"
     />

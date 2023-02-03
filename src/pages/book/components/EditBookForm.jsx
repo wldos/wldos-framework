@@ -4,7 +4,7 @@ import {
   Divider,
   Form,
   message,
-  Modal, TreeSelect,
+  Modal, Select, TreeSelect,
 } from 'antd';
 import styles from "@/pages/book/create/components/Step2/index.less";
 import {fetchEnumMap} from "@/pages/book/create/service";
@@ -13,6 +13,7 @@ import {
   picHandle,
   picModal
 } from "@/pages/book/create/components/Step2";
+import {fetchEnumPubType} from "@/services/enum";
 
 const { SHOW_PARENT } = TreeSelect;
 
@@ -48,14 +49,20 @@ const UpdateForm = (props) => {
   const [cropVisible, setCropVisible] = useState(false);
   const [cropSrc, setCropSrc] = useState('');
   const [type, setFileType] = useState(undefined);
+  const [pubTypeOptions, setPubType] = useState([]);
   const [privacyEnum, setPrivacy] = useState({});
   const [termValue, setTermValue] = useState([]);
   const [tagValue, setTagValue] = useState([]);
 
   useEffect(async () => {
     const resData = await fetchEnumMap();
-    if (resData && resData.data) {
+    if (resData?.data) {
       setPrivacy(resData.data);
+    }
+
+    const res = await fetchEnumPubType();
+    if (res?.data) {
+      setPubType(res.data);
     }
 
     const {cover, mainPic1, mainPic2, mainPic3, mainPic4, ossUrl} = values;
@@ -110,11 +117,8 @@ const UpdateForm = (props) => {
           blobFile.name = file.name;
           // 持续上传
           resolve(blobFile);
-
           setCropVisible(false);
-
           blobFile = null;
-
           window.clearInterval(itv);
         }
       }, 100);
@@ -150,7 +154,7 @@ const UpdateForm = (props) => {
         }
       });
     } else if (status === 'error') {
-      message.error(`上传失败！`, 2);
+      message.error(`上传失败！`, 2).then();
     }
   };
   const mainCover = {xs: 24, sm: 24, md: 24, lg: 24, xl: 24,};
@@ -215,6 +219,24 @@ const UpdateForm = (props) => {
               hideRequiredMark
               initialValues={values}
             >
+              <Form.Item label="发布类型" name="pubType"
+                rules={[{
+                  required: true,
+                  message: '请选择发布类型',
+                },]}
+              >
+                <Select
+                  style={{
+                    width: '100%',
+                  }}
+                  filterOption={(input, option) =>
+                    option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
+                  }
+
+                  options={pubTypeOptions}
+                >
+                </Select>
+              </Form.Item>
               {formContent(privacyEnum, rewardStatus, setReward, typeProps, tagProps)}
             </Form>
           </div>
@@ -247,7 +269,7 @@ const UpdateForm = (props) => {
     );
 
   return (
-    <Modal
+    <Modal centered={false}
       width="fit-content"
       destroyOnClose
       title="作品配置"

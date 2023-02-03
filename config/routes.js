@@ -24,8 +24,6 @@ const routes = [
             component: './user/login/auth2'
           },
           {
-            //   name: 'register-result',
-            //   icon: 'smile',
             path: '/user/register-result',
             component: './user/register-result',
           },
@@ -46,10 +44,9 @@ const routes = [
           },
         ],
       },
-      { // 工作台，必须登录
+      {
         path: '/space',
         component: '../layouts/SecurityLayout',
-        // Routes: ['src/pages/Authorized'],
         routes: [
           {
             path: '/space/book',
@@ -283,39 +280,39 @@ const routes = [
             component: './home/index',
           },
           {
-            path: '/product/:industryType',
+            path: '/product',
             component: './home/productCategory',
           },
-          { // 因模糊匹配路由涉及前后两端的路由处理，过于复杂，故采用大类+小类的模式确定分类路由，以下以industryType为大类，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
-            path: '/product/:industryType/category/:slugCategory',
+          { // 因框架前后两端的路由支持不够理想，采用小类的模式确定分类路由，slug为小类，小类之上的所有父级类别在url中不体现，仅体现在面包屑中
+            path: '/product/category/:slugCategory',
             component: './home/productCategory',
           },
           {
-            path: '/product/:industryType/tag/:slugTag',
+            path: '/product/tag/:slugTag',
             component: './home/productTag',
           },
           {
-            path: '/archives/:industryType',
+            path: '/archives',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:industryType/page/:page',
+            path: '/archives/page/:page',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:industryType/category/:slugCategory',
+            path: '/archives/category/:slugCategory',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:industryType/category/:slugCategory/page/:page',
+            path: '/archives/category/:slugCategory/page/:page',
             component: './home/archivesCategory',
           },
           {
-            path: '/archives/:industryType/tag/:slugTag',
+            path: '/archives/tag/:slugTag',
             component: './home/archivesTag',
           },
           {
-            path: '/archives/:industryType/tag/:slugTag/page/:page',
+            path: '/archives/tag/:slugTag/page/:page',
             component: './home/archivesTag',
           },
           {
@@ -323,31 +320,27 @@ const routes = [
             component: './account/center/components/Articles'
           },
           {
-            path: '/archives/:industryType/author/:userId.html',
-            component: './account/center/components/Articles'
-          },
-          {
-            path: '/info/:industryType/category/:slugCategory',
+            path: '/info',
             component: './home/infoCategory',
           },
           {
-            path: '/info/:industryType/category/:slugCategory/page/:page',
+            path: '/info/category/:slugCategory',
             component: './home/infoCategory',
           },
           {
-            path: '/info/:industryType/tag/:slugTag',
+            path: '/info/category/:slugCategory/page/:page',
+            component: './home/infoCategory',
+          },
+          {
+            path: '/info/tag/:slugTag',
             component: './home/infoTag',
           },
           {
-            path: '/info/:industryType/tag/:slugTag/page/:page',
+            path: '/info/tag/:slugTag/page/:page',
             component: './home/infoTag',
           },
           {
             path: '/info-author/:userId.html',
-            component: './account/center/components/InfoAuthor'
-          },
-          {
-            path: '/info/:industryType/author/:userId.html',
             component: './account/center/components/InfoAuthor'
           },
           {
@@ -363,8 +356,12 @@ const routes = [
             component: './book/detail',
           },
           {
-            path: '/book/:industryType/:bookId.html',
+            path: '/book-:bookId.html',
             component: './book/read',
+          },
+          {
+            path: '/element-:id',
+            component: './book/read/element',
           },
           {
             path: '/info-:infoId.html',
@@ -375,12 +372,22 @@ const routes = [
             component: './book/article',
           },
           {
+            path: '/product-:slug',
+            component: './book/detail/slug',
+          },
+          {
+            path: '/info-:slug',
+            component: './book/detail/info/slug',
+          },
+          {
+            path: '/archive-:slug',
+            component: './book/article/slug',
+          },
+          {
             path: '/page-:slugPage',
             component: './book/page',
           },
           {
-            //name: 'account',
-            //icon: 'user',
             path: '/account',
             routes: [
               {
@@ -388,14 +395,10 @@ const routes = [
                 redirect: '/account/center',
               },
               {
-                //name: 'center',
-                //icon: 'smile',
                 path: '/account/center',
                 component: './account/center',
               },
               {
-                //name: 'settings',
-                //icon: 'smile',
                 path: '/account/settings',
                 component: './account/settings',
               },

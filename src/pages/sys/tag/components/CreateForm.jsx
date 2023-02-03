@@ -20,7 +20,6 @@ const CreateForm = (props) => {
     onSubmit: handleAdd,
     onCancel: handleModalVisible,
     modalVisible,
-    contentList,
     parentId
   } = props;
 
@@ -65,19 +64,6 @@ const CreateForm = (props) => {
           ]}
         >
           <Input placeholder="请输入,最多200个字符！"/>
-        </FormItem>
-        <FormItem name="industryId" label="行业门类">
-          <Select
-            style={{
-              width: '100%',
-            }}
-            filterOption={(input, option) =>
-              option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
-            }
-
-            options={contentList}
-          >
-          </Select>
         </FormItem>
         <FormItem
           name="description"

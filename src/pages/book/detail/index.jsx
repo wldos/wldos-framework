@@ -58,17 +58,14 @@ const Product = (props) => {
     let res = await queryProduct({id: params.bookId});
     let temp;
     if (res && res.data) {
-      temp = res.data;
-      // 生成tdk和面包屑数据，并共享给ProLayout
-      await genTdkCrumbs(temp, dispatch, '详情',  '详情 - ');
+      await genTdkCrumbs((temp = res.data), dispatch, '详情',  '详情 - ');
       setProduct(res.data);
     }
 
-    const { termTypeIds, industryType } = temp || {};
+    const { termTypeIds } = temp || {};
 
     res = await queryListSideCar({
       pageName: 'product',
-      industryType
     });
 
     if (res?.data) {
@@ -77,7 +74,6 @@ const Product = (props) => {
 
     res = await queryListSideCar({
       pageName: 'productRight',
-      industryType
     });
 
     if (res?.data) {
@@ -88,7 +84,7 @@ const Product = (props) => {
       pageSize: 8,
       current: 1,
       pubType: 'book',
-      industryType, // 在一个大类内相关
+       
       sorter: {"createTime":"descend"},
       filter: termTypeIds ? {termTypeId: termTypeIds} : {},
       path: '/'
@@ -170,7 +166,7 @@ const Product = (props) => {
       <div className={styles.proButton}>
         <Tooltip title="推广期 限时全系列免费试读！" color="orange">
           <Button size="small" type="primary" >
-          <Link to={`/book/${product.industryType}/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
+          <Link to={`/book/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
         </Button>
         </Tooltip>
         <Tooltip title="推广期 免费试读，无需购买！" color="orange">
@@ -340,7 +336,6 @@ const Product = (props) => {
   );
 };
 
-// export default Product;
 export default connect(({user}) => ({
-  tdk: user.tdk, // 追加的tdk信息
+  tdk: user.tdk,
 }))(Product);

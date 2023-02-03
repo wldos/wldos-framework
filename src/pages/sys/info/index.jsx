@@ -1,11 +1,10 @@
 import {Button, Divider, message, Popconfirm} from 'antd';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import {queryPage} from './service';
 import {Link} from "umi";
 import {QuestionCircleOutlined} from "@ant-design/icons";
-import {fetchEnumContType} from "@/services/content";
 import {offlineEntity, publishEntity, removeEntities, removeEntity} from "@/pages/sys/article/service";
 
 /**
@@ -92,22 +91,13 @@ const handleDelete = async (fields) => {
 const InfoList = () => {
   const actionRef = useRef();
   const [selectedRowsState, setSelectedRows] = useState([]);
-  const [contTypes, setContTypes] = useState({});
 
-  useEffect(async () => {
-    const res = await fetchEnumContType();
-
-    if (res?.data) {
-      setContTypes(res.data);
-    }
-  }, []);
-
-  const enumTerms = (tags = [], industryType = '', classType = 'tag') => {
+  const enumTerms = (tags = [], classType = 'tag') => {
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/info/${industryType}/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/info/${classType}/${tag.slug}`} target="_blank">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -124,30 +114,22 @@ const InfoList = () => {
     {
       title: '发布人',
       hideInSearch: true,
-      render: (_, {member, industryType, createBy}) => {
-        return member && <Link to={`/info/${industryType}/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+      render: (_, {member,  createBy}) => {
+        return member && <Link to={`/info/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
-    },
-    {
-      title: '行业门类',
-      dataIndex: 'industryType',
-      hideInForm: true,
-      filters: true,
-      onFilter: false,
-      valueEnum: contTypes,
     },
     {
       title: '分类',
       hideInSearch: true,
-      render: (_, {terms, industryType}) => {
-        return (<span>{terms && enumTerms(terms, industryType, 'category')}</span>);
+      render: (_, {terms}) => {
+        return (<span>{terms && enumTerms(terms,  'category')}</span>);
       },
     },
     {
       title: '标签',
       hideInSearch: true,
-      render: (_, {tags, industryType}) => {
-        return (<span>{tags && enumTerms(tags, industryType, 'tag')}</span>);
+      render: (_, {tags}) => {
+        return (<span>{tags && enumTerms(tags,  'tag')}</span>);
       },
     },
     {

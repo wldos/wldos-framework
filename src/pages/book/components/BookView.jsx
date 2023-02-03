@@ -8,11 +8,13 @@ import config from "@/utils/config";
 const {prefix} = config;
 
 const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => {
-  if (chapter.pubContent === fields.pubContent && chapter.pubTitle === fields.pubTitle) {
-    return false;
-  }
 
   try {
+    if (!fields || !Object.keys(fields).length)
+      return false;
+    if (chapter.pubContent === fields.pubContent && chapter.pubTitle === fields.pubTitle) {
+      return false;
+    }
     const res = await saveChapter({
       ...fields,
     });
@@ -51,6 +53,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
         parentId: currentChapter.parentId,
         pubTitle: currentChapter.pubTitle,
         pubContent: currentChapter.pubContent,
+        pubStatus: currentChapter.pubStatus,
       });
       setData(currentChapter.pubContent);
     }
@@ -203,16 +206,19 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
           ],
           paste_data_images: true,
           toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+
-            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | pagebreak table | image media | help | save publish | code preview | fullscreen',
+            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | pagebreak table | image media | help | save code preview | fullscreen | publish',
           ],
           setup(ed) {
             ed.ui.registry.addButton('publish', {
-              text: '发布',
+              text: '申请发布',
               tooltip: '申请发布',
               onAction: () => {
                 if ((form.getFieldValue('pubStatus') ?? '') === 'in_review') {
                   message.warn('已申请，请等待').then(() => {});
-                } else {
+                } else if ((form.getFieldValue('pubStatus') ?? '') === 'inherit'){
+                  message.info('已发布，请不要频繁修改').then();
+                }
+                else {
                   form.setFieldsValue({pubStatus: 'in_review'});
                   form.submit();
                   if (timerId.current)
