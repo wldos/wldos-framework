@@ -166,7 +166,7 @@ const Product = (props) => {
       <div className={styles.proButton}>
         <Tooltip title="推广期 限时全系列免费试读！" color="orange">
           <Button size="small" type="primary" >
-          <Link to={`/book/${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
+          <Link to={`/book-${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
         </Button>
         </Tooltip>
         <Tooltip title="推广期 免费试读，无需购买！" color="orange">
