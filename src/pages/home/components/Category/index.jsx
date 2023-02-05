@@ -81,25 +81,25 @@ const Category = (props) => {
       >
         <Col key={1} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
         {items1.map((item, i) => (
-          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+          <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener">{item.title}</a>} >
             {rendItem(item)}
           </Card>))}
         </Col>
         <Col key={2} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items2.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={3} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items3.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>} >
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener">{item.title}</a>} >
               {rendItem(item)}
             </Card>))}
         </Col>
         <Col key={4} xs={24} sm={24} md={24} lg={6} xl={6} xxl={6}>
           {items4.map((item, i) => (
-            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener ">{item.title}</a>}>
+            <Card key={getKey(item.id, i)} title={<a className={styles.header} href={`/info/category/${item.slug?? ''}`} target="_blank" rel="noopener">{item.title}</a>}>
               {rendItem(item)}
             </Card>))}
         </Col>
@@ -107,7 +107,7 @@ const Category = (props) => {
     )}
   </div>);
   return (
-    url === '/' ? body : (<PageContainer title={false} >
+    url === '/' ? body : (<PageContainer title={false} breadcrumb={false}>
       {body}
     </PageContainer>)
   );

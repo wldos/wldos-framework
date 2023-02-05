@@ -172,10 +172,10 @@ const UpdateForm = (props) => {
       return;
     }
 
-    const {geographic, ...otherValues} = formValues;
+    const {geographic = {}, ...otherValues} = formValues;
     const fieldsValue = {
-      province: geographic.province.key,
-      city: geographic.city.key,
+      province: geographic.province?.key?? '',
+      city: geographic.city?.key?? '',
       ...otherValues
     }
     const value = {...values, ...fieldsValue};
@@ -232,7 +232,6 @@ const UpdateForm = (props) => {
                   filterOption={(input, option) =>
                     option.children.toLowerCase().indexOf(input.toLowerCase()) >= 0
                   }
-
                   options={pubTypeOptions}
                 >
                 </Select>

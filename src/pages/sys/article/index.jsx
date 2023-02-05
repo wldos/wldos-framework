@@ -9,7 +9,7 @@ import {fetchEnumPubStatus} from "@/services/enum";
 import {selectToEnum} from "@/utils/utils";
 
 /**
- *  批量删除
+ * 批量删除
  * @param selectedRows
  */
 const handleRemove = async (selectedRows) => {
@@ -39,6 +39,7 @@ const handlePublish = async (fields) => {
   try {
     await publishEntity({
       id: fields.id,
+      pubType: fields.pubType,
     });
     hide();
     message.success('发布成功，即将刷新');
@@ -116,7 +117,7 @@ const ArticleList = () => {
       title: '标题',
       dataIndex: 'pubTitle',
       render: (dom, entity) => {
-        return <Link to={`/archives-${entity.id}.html`} target="_blank">{dom}</Link>;
+        return <Link to={`/element-${entity.id}/preview`} target="_blank">{dom}</Link>;
       },
       width: '16%'
     },
@@ -124,7 +125,7 @@ const ArticleList = () => {
       title: '作者',
       hideInSearch: true,
       render: (_, {member,  createBy}) => {
-        return member && <Link to={`/archives/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+        return member && <Link to={`/archives-author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
     },
     {

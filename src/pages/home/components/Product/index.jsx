@@ -72,7 +72,7 @@ const Products = (props) => {
         dataSource={list}
         renderItem={(item) => (
           <List.Item>
-            <Link to={`/product-${item.id}.html`} >
+            <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
               <Card className={styles.card} hoverable
                     cover={<img alt={`prod-${item.id}`} src={item.cover}/>}>
                 <Card.Meta
@@ -107,7 +107,7 @@ const Products = (props) => {
   const body = (<div className={styles.coverCardList}>
     <div className={styles.cardList}>{cardList}</div>
   </div>);
-  return (url === '/' ? body : (<PageContainer title={false} >{body}</PageContainer>)
+  return (url === '/' ? body : (<PageContainer title={false} breadcrumb={false}>{body}</PageContainer>)
   );
 };
 

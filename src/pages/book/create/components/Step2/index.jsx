@@ -112,11 +112,12 @@ export const picModal = (cropVisible, setCropVisible, cropRef, cropSrc, aspect, 
             style={{height: 500, width: '100%'}}
             preview=".preview"
             viewMode={0} // 定义cropper的视图模式
+            fixed={false} // 不锁定宽高比
             zoomable={true} // 是否允许放大图像
             guides={true} // 显示在裁剪框上方的虚线
             background={true} // 是否显示背景的马赛克
             rotatable={true} // 是否旋转
-            aspectRatio={aspect} // 裁切比列
+            // aspectRatio={aspect} // 裁切比列
           />
         </Col>
         <Col span={6} className={styles.right_content}>

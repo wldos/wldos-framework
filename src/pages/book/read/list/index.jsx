@@ -6,7 +6,6 @@ import InfiniteScroll from "react-infinite-scroller";
 
 const ElementList = (props) => {
   const {list = [], loading, fetchMore, pageSize, total, cur} = props;
-
   return (
     <InfiniteScroll
       initialLoad={false}
@@ -23,8 +22,8 @@ const ElementList = (props) => {
         renderItem={(item, i) =>
           (
             <List.Item key={`${item.id}-${i}`} >
-              <Link className={styles.listItemMetaTitle} target="_blank" to={`/element-${item.id}`}>
-                {`${total - i} ${item.pubTitle}`}
+              <Link className={styles.listItemMetaTitle} target="_blank" to={`/element-${item.id}`} rel="noopener">
+                {`${i+1} ${item.pubTitle}`}
               </Link>
             </List.Item>
           )

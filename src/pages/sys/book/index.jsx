@@ -40,6 +40,7 @@ const handlePublish = async (fields) => {
   try {
     await publishEntity({
       id: fields.id,
+      pubType: fields.pubType,
     });
     hide();
     message.success('发布成功，即将刷新');
@@ -118,7 +119,9 @@ const BookList = () => {
       title: '标题',
       dataIndex: 'pubTitle',
       render: (dom, entity) => {
-        return <Link to={`/product-${entity.id}.html`} target="_blank">{dom}</Link>;
+        const {pubType} = entity;
+        // eslint-disable-next-line no-nested-ternary
+        return <Link to={`/${pubType === 'book' ? 'product' : (pubType === 'info' ? 'info' : 'archives')}-${entity.id}/preview`} target="_blank">{dom}</Link>;
       },
       width: '16%'
     },
@@ -126,7 +129,7 @@ const BookList = () => {
       title: '作者',
       hideInSearch: true,
       render: (_, {member,  createBy}) => {
-        return member && <Link to={`/archives/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+        return member && <Link to={`/archives-author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
     },
     {

@@ -42,7 +42,7 @@ const InfoList = (props) => {
                              categoryList={categoryList} tagData={tagData}/>}</>);
 
   return (
-    url ? (<PageContainer title={false} >{body}</PageContainer>) : body
+    url ? (<PageContainer title={false}>{body}</PageContainer>) : body
   );
 };
 

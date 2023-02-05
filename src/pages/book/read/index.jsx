@@ -8,7 +8,6 @@ import {queryProduct} from "@/pages/book/detail/service";
 import {genAvatars, genTdkCrumbs} from "@/utils/utils";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
-import {starObject} from "@/components/ArchiveList/Chapters/service";
 import ElementList from "@/pages/book/read/list";
 
 const {Paragraph} = Typography;
@@ -21,10 +20,7 @@ const {Paragraph} = Typography;
  */
 const count = 16;
 const Read = (props) => {
-  const {
-    dispatch,
-    match,
-  } = props;
+  const { dispatch, match, } = props;
   const { params = {} } = match;
   const path = `/book-${params.bookId}.html`;
 
@@ -49,16 +45,14 @@ const Read = (props) => {
       pageSize: data.pageSize,
       current: 1,
       pubType: 'chapter',
-      sorter: {"createTime":"descend"},
+      sorter: {"createTime":"ascend"},
       path
     });
-
-    if (res && res.data) {
+    setLoading(false);
+    if (res?.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
       setData({list: rows, total, current, pageSize,});
-      setCur(cur+1);
     }
-    setLoading(false);
   }, []);
 
   const fetchMore = async (num) => {
@@ -72,11 +66,11 @@ const Read = (props) => {
       pageSize: data.pageSize,
       current: num,
       pubType: 'chapter',
-      sorter: {"createTime":"descend"},
+      sorter: {"createTime":"ascend"},
       path
     });
     setLoading(false);
-    if (res && res.data) {
+    if (res?.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
       if (total === 0) {
         return;
@@ -99,31 +93,6 @@ const Read = (props) => {
     }
   }, []);
 
-  const star = async (p) => {
-    if (!p)
-      return;
-    const res = await starObject(p);
-    if (res && res.data) {
-      const listData = [];
-      const {list} = data;
-
-      for (let i = 0, len = list.length; i < len; i += 1) {
-        let pub = list[i];
-        if (pub.id === p.id) {
-          if (p.path === '/cms/star') {
-            const c = pub.starCount + res.data;
-            pub = {...pub, starCount: c + 1 === 0 ? 0 : c};
-          } else {
-            const c = pub.likeCount + res.data;
-            pub = {...pub, likeCount: c + 1 === 0 ? 0 : c};
-          }
-        }
-        listData.push(pub);
-      }
-      setData({...data, list: listData});
-    }
-  };
-
   const cardList = listSide && (
     <List
       rowKey="id"
@@ -133,7 +102,7 @@ const Read = (props) => {
       dataSource={listSide}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/product-${id}.html`} >
+          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
@@ -165,7 +134,7 @@ const Read = (props) => {
   );
 
   return (
-    <PageContainer title={false}>
+    <PageContainer title={false} breadcrumb={false}>
       <GridContent>
         <Row gutter={24}>
           <Col lg={6} md={24}>
@@ -175,7 +144,7 @@ const Read = (props) => {
           </Col>
           <Col lg={18} md={24}>
             <Card className={styles.tabsCard} bordered={true} >
-              {data.list && <ElementList fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} star={star}/>}
+              {data.list && <ElementList fetchMore={fetchMore} list={data.list} pageSize={data.pageSize} loading={loading} total={data.total} cur={cur} />}
             </Card>
           </Col>
         </Row>

@@ -29,6 +29,17 @@ export const isHome = (pathname) => {
   return pathname === getHome();
 };
 
+/**
+ * 判断是否管理端
+ *
+ * @param pathname 当前url路径
+ * @returns {boolean} 是否首页
+ */
+export const isBackGround = (pathname) => {
+  // 约定只有管理端路由包含admin
+  return pathname && pathname.indexOf('/admin/') > -1;
+};
+
 export function getRouteAuthority(path, routerData) {
     const routes = matchRoutes(routerData, path);
     let authorities = [];

@@ -47,7 +47,7 @@ const Page = (props) => {
       dataSource={listSide}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
-          <Link to={`/product-${id}.html`} >
+          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
@@ -94,7 +94,7 @@ const Page = (props) => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-      temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/tag/${tag.slug}`}>{`${tag.name} `}</Link>));
+      temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/tag/${tag.slug}`} target="_blank" rel="noopener">{`${tag.name} `}</Link>));
     }
     return temp;
   };
@@ -108,7 +108,7 @@ const Page = (props) => {
           src={article.member.avatar}
           tips={article.member.name}
         />{' '}
-        <Link to={`/archives/author/${article.id}.html`}>{article.member.name}</Link>
+        <Link to={`/archives-author/${article.id}.html`} target="_blank" rel="noopener">{article.member.name}</Link>
         <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
@@ -137,7 +137,7 @@ const Page = (props) => {
                 dataSource={article.relPubs}
                 renderItem={(item, index) => (
                   <List.Item key={`${item.id}-rel-${index}`}>
-                    <Link to={`/archives-${item.id}.html`} >
+                    <Link to={`/archives-${item.id}.html`} target="_blank" rel="noopener">
                       {item.pubTitle}
                     </Link>
                   </List.Item>

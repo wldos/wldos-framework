@@ -21,7 +21,6 @@ const Articles = (props) => {
     url, // location url: ${match.url}
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
     id,
-    pubType = 'chapter', // 默认查询作品
     isBook, // isBook=product表示是合集列表，否则是合集的章节列表，如果为空是独立文章作品列表
     match
   } = props;
@@ -42,8 +41,6 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: 1,
-      pubType,
-      
       sorter: {"updateTime":"descend"},
       path
     });
@@ -51,7 +48,6 @@ const Articles = (props) => {
     if (res && res.data) {
       const {rows = [], total = 0, current = 1, pageSize = count} = res.data;
       setData({list: rows, total, current, pageSize,});
-      setCur(cur+1);
     }
     setLoading(false);
   }, [url, isBook]);
@@ -66,8 +62,6 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      pubType,
-      
       sorter: {"updateTime":"descend"},
       path
     });
@@ -127,7 +121,7 @@ const Articles = (props) => {
                                           star={star} isBook={isBook}/>}</>);
 
   return (
-    match?.url ? (<PageContainer title={false} >{body}</PageContainer>) : body
+    match?.url ? (<PageContainer title={false} breadcrumb={false}>{body}</PageContainer>) : body
   );
 };
 

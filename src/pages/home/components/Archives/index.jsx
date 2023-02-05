@@ -179,7 +179,7 @@ const Archives = (props) => {
   </GridContent>);
 
   return (
-    url === '/' ? body : (<PageContainer title={false} >
+    url === '/' ? body : (<PageContainer title={false} breadcrumb={false}>
       {body}
     </PageContainer>)
   );

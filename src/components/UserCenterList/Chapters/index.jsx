@@ -46,12 +46,13 @@ const Chapters = (props) => {
   }, []);
 
   const enumTags = (tags = [], c) => {
-    const prefix = pubType === 'info' ? 'info' : 'product';
+    // eslint-disable-next-line no-nested-ternary
+    const prefix = pubType === 'info' ? 'info' : (pubType === 'book' ? 'product' : 'archives');
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/${c}/tag/${tag.slug}`} target="_blank" rel="noopener">{tag.name}</Link></Tag>));
     }
     return temp;
   };
@@ -106,7 +107,6 @@ const Chapters = (props) => {
         params={param}
         request={async (params, sorter, filter) => {
           const res = await queryBookList({
-            
             path,
             ...params,
             filter,
@@ -125,7 +125,8 @@ const Chapters = (props) => {
             title: '标题',
             search: false,
             render: (dom, entity) => {
-              return <Link to={pubType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
+              // eslint-disable-next-line no-nested-ternary
+              return <Link to={entity.pubType === 'info' ? `/info-${entity.id}.html` : entity.pubType === 'book' ? `/product-${entity.id}.html` : `/archives-${entity.id}.html`} target="_blank" rel="noopener">{dom}</Link>;
             }
           },
           description: {
@@ -163,8 +164,10 @@ const Chapters = (props) => {
                     <span style={{color: 'red'}}>{item.ornPrice ? `￥${item.ornPrice}元` : '面议'}</span>
                   </Space>
                 </div>
-              <div dangerouslySetInnerHTML={{__html: pubType === 'info' ? `${item.pubExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
-                  `${item.pubExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>`}} />
+                {/* eslint-disable-next-line no-nested-ternary */}
+              <div dangerouslySetInnerHTML={{__html: item.pubType === 'info' ? `${item.pubExcerpt} ... <a href="/info-${item.id}.html" target="_blank">>>详情</a>` :
+                  (item.pubType === 'book' ? `${item.pubExcerpt} ... <a href="/product-${item.id}.html" target="_blank">>>详情</a>` :
+                    `${item.pubExcerpt} ... <a href="/archives-${item.id}.html" target="_blank">>>详情</a>`)}} />
               </>;
             },
           },

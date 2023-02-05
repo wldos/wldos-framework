@@ -8,7 +8,7 @@ import {genAvatars, genTdkCrumbs, genTdkCrumbsFor404} from "@/utils/utils";
 import {queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
 import Title from "antd/lib/typography/Title";
-import {queryArticle} from "@/pages/book/article/service";
+import {previewArticle, queryArticle} from "@/pages/book/article/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 
@@ -22,7 +22,7 @@ const Article = (props) => {
 
   useEffect(async () => {
     const {params} = match;
-    let res = await queryArticle({id: params.id});
+    let res = !params.preview ? await queryArticle({id: params.id}) : await previewArticle({id: params.id, preview: params.preview});
     
     if (res?.data) {
       await genTdkCrumbs(res.data, dispatch, '正文', '');
@@ -32,7 +32,6 @@ const Article = (props) => {
       setArticle("");
     }
 
-    
     res = await queryListSideCar({
       pageName: 'product',
     });
@@ -50,9 +49,8 @@ const Article = (props) => {
       dataSource={listSide}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
-          <Link to={`/product-${id}.html`} >
-            <Card className={styles.card} hoverable
-                  cover={<img alt={pubTitle} src={cover}/>}>
+          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
+            <Card className={styles.card} hoverable cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
                 title={pubTitle}
                 description={
@@ -97,7 +95,7 @@ const Article = (props) => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/tag/${tag.slug}`}>{i<=len-2 ? `${tag.name}, ` : `${tag.name}`}</Link>));
+        temp.push((<Link key={`${tag.id}-art-tag-${i}`} to={`/archives/tag/${tag.slug}`} target="_blank" rel="noopener">{i<=len-2 ? `${tag.name}, ` : `${tag.name}`}</Link>));
     }
     return temp;
   };
@@ -111,7 +109,7 @@ const Article = (props) => {
           src={article.member.avatar}
           tips={article.member.nickname}
         />{' '}
-        <Link to={`/archives/author/${article.member.id}.html`}>{article.member.nickname}</Link>
+        <Link to={`/archives-author/${article.member.id}.html`} target="_blank" rel="noopener">{article.member.nickname}</Link>
         <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
@@ -140,7 +138,7 @@ const Article = (props) => {
                 dataSource={article.relPubs}
                 renderItem={(item, index) => (
                   <List.Item key={`${item.id}-rel-${index}`}>
-                    <Link to={`/archives-${item.id}.html`} >
+                    <Link to={`/archives-${item.id}.html`} target="_blank" rel="noopener">
                       {item.pubTitle}
                     </Link>
                   </List.Item>
@@ -159,7 +157,7 @@ const Article = (props) => {
 );
 
 return (
-  <PageContainer title={false}>
+  <PageContainer title={false} breadcrumb={false}>
     <GridContent>
       <Row gutter={24}>
         <Col lg={6} md={24}>

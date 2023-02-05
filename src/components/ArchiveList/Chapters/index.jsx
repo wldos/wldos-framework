@@ -21,7 +21,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
       const tag = tags[i];
       if (tag)
         temp.push((<Tag key={`${tag.id}-${i}`}><Link
-          to={`/archives/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+          to={`/archives/tag/${tag.slug}`} target="_blank" rel="noopener">{tag.name}</Link></Tag>));
     }
     return temp;
   };
@@ -78,9 +78,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                   (<>
                     <List.Item.Meta
                       title={
-                        <Link className={styles.listItemMetaTitle}
-                              to={`/product-${item.id}.html`}
-                              target="_blank">
+                        <Link className={styles.listItemMetaTitle} to={`/product-${item.id}.html`} target="_blank" rel="noopener">
                           {item.pubTitle}
                         </Link>
                       }
@@ -89,8 +87,7 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                     </>
                   )
                   : (
-                    <Link className={styles.listItemMetaTitle}
-                          to={`/archives-${item.id}.html`}>
+                    <Link className={styles.listItemMetaTitle} to={`/archives-${item.id}.html`} target="_blank" rel="noopener">
                       {`${total - i} ${item.pubTitle}`}
                     </Link>
                   )

@@ -5,7 +5,7 @@ import ProDescriptions from '@ant-design/pro-descriptions';
 import {Link, connect} from 'umi';
 import styles from '../style.less';
 import moment from "moment";
-import {queryInfo} from "@/pages/book/detail/service";
+import {previewInfo, queryInfo} from "@/pages/book/detail/service";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
@@ -55,7 +55,7 @@ const Product = (props) => {
 
   useEffect(async () => {
     setMainPic(undefined);
-    let res = await queryInfo({id: params.infoId});
+    let res = !params.preview ? await queryInfo({id: params.infoId}) : await previewInfo({id: params.infoId, preview: params.preview});
     let temp;
     if (res && res.data) {   
       temp = res.data;
@@ -176,7 +176,7 @@ const Product = (props) => {
       dataSource={list}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/info-${id}.html`} >
+          <Link to={`/info-${id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
@@ -214,7 +214,7 @@ const Product = (props) => {
       dataSource={listRight}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/info-${item.id}.html`} >
+          <Link to={`/info-${item.id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
               <Card.Meta title={item.pubTitle}/>
@@ -234,7 +234,7 @@ const Product = (props) => {
       dataSource={listRel}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/info-${item.id}.html`} >
+          <Link to={`/info-${item.id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
               <Card.Meta title={item.pubTitle}/>
@@ -309,7 +309,7 @@ const Product = (props) => {
   );
 
   return (
-    <PageContainer title={false} >
+    <PageContainer title={false} breadcrumb={false}>
       <GridContent>
         {rowBody}
         {product && Object.keys(product).length ? (

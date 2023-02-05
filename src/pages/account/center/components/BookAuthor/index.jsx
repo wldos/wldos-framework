@@ -7,7 +7,6 @@ const BookAuthor = (props) => {
   return (
     <Articles
       url={url}
-      pubType={'book'}
     />
   );
 };

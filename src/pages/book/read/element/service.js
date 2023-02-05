@@ -6,3 +6,6 @@ const { prefix } = config;
 export async function queryElement(params) {
   return request(`${prefix}/element-${params.id}`);
 }
+export async function previewElement(params) {
+  return request(`${prefix}/element-${params.id}/preview`);
+}

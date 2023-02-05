@@ -5,7 +5,7 @@ import ProDescriptions from '@ant-design/pro-descriptions';
 import {Link, connect} from 'umi';
 import styles from './style.less';
 import moment from "moment";
-import {queryProduct} from "@/pages/book/detail/service";
+import {previewProduct, queryProduct} from "@/pages/book/detail/service";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
@@ -55,7 +55,7 @@ const Product = (props) => {
 
   useEffect(async () => {
     setMainPic(undefined);
-    let res = await queryProduct({id: params.bookId});
+    let res = !params.preview ? await queryProduct({id: params.bookId}) : await previewProduct({id: params.bookId, preview: params.preview});
     let temp;
     if (res && res.data) {
       await genTdkCrumbs((temp = res.data), dispatch, '详情',  '详情 - ');
@@ -84,7 +84,6 @@ const Product = (props) => {
       pageSize: 8,
       current: 1,
       pubType: 'book',
-       
       sorter: {"createTime":"descend"},
       filter: termTypeIds ? {termTypeId: termTypeIds} : {},
       path: '/'
@@ -166,7 +165,7 @@ const Product = (props) => {
       <div className={styles.proButton}>
         <Tooltip title="推广期 限时全系列免费试读！" color="orange">
           <Button size="small" type="primary" >
-          <Link to={`/book-${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} >试读</Link>
+          <Link to={`/book-${product.id}.html` /* 购买后，变为阅读，可读内容由后端决定 */} target="_blank" rel="noopener">试读</Link>
         </Button>
         </Tooltip>
         <Tooltip title="推广期 免费试读，无需购买！" color="orange">
@@ -193,7 +192,7 @@ const Product = (props) => {
       dataSource={list}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/product-${id}.html`} >
+          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
@@ -231,7 +230,7 @@ const Product = (props) => {
       dataSource={listRight}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} >
+          <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
               <Card.Meta title={item.pubTitle}/>
@@ -251,7 +250,7 @@ const Product = (props) => {
       dataSource={listRel}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} >
+          <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
             <Card className={styles.card} hoverable size="small"
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
               <Card.Meta title={item.pubTitle}/>
@@ -326,7 +325,7 @@ const Product = (props) => {
   );
 
   return (
-    <PageContainer title={false} >
+    <PageContainer title={false} breadcrumb={false}>
       <GridContent>
         {rowBody}
         {product && Object.keys(product).length ? (

@@ -5,17 +5,16 @@ import {Link, connect} from 'umi';
 import styles from './style.less';
 import {genTdkCrumbs} from "@/utils/utils";
 import Title from "antd/lib/typography/Title";
-import {queryElement} from "@/pages/book/read/element/service";
+import {previewElement, queryElement} from "@/pages/book/read/element/service";
 
 const Element = (props) => {
   const {dispatch, match, } = props;
-
   const [article, setArticle] = useState(undefined);
 
   useEffect(async () => {
     const {params} = match;
-    const res = await queryElement({id: params.id});
-    
+    const res = !params.preview ? await queryElement({id: params.id}) : await previewElement({id: params.id, preview: params.preview});
+
     if (res?.data) {
       await genTdkCrumbs(res.data, dispatch, '正文', '');
       setArticle(res.data);
@@ -45,7 +44,7 @@ const Element = (props) => {
 );
 
 return (
-  <PageContainer title={false}>
+  <PageContainer title={false} breadcrumb={false}>
     <GridContent>
       {article === "" ? <p>请求的内容不存在了……</p> : articleBody}
     </GridContent>

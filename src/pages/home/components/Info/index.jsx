@@ -47,7 +47,7 @@ const Info = (props) => {
   const body = (<Chapters title={title} slugTerm={slugTerm}  path={path} pubType={pubType} url={url} count={count} page={page} pageUrl={pageUrl}/>);
 
   return (
-    url === '/' ? body : (<PageContainer title={false} >{body}</PageContainer>)
+    url === '/' ? body : (<PageContainer title={false} breadcrumb={false}>{body}</PageContainer>)
   );
 };
 

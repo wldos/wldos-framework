@@ -17,7 +17,7 @@ const ChapterListContent = ({ data: { id, pubExcerpt, pubType, createBy, updateT
         src={member.avatar}
         tips={member.nickname}
       />
-      <Link to={`/archives/author/${createBy}.html`}>{member.nickname.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>{' 发布于'}
+      <Link to={`/archives-author/${createBy}.html`} target="_blank" rel="noopener">{member.nickname.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>{' 发布于'}
       <em>{moment(updateTime).format('YYYY-MM-DD HH:mm')}</em>
     </div>)}
   </div>

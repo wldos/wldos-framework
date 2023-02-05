@@ -66,8 +66,7 @@ const Chapters = (props) => {
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Tag key={`${tag.id}-${i}`}><Link
-          to={`/${prefix}/${c}/tag/${tag.slug}`}>{tag.name}</Link></Tag>));
+        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/${c}/tag/${tag.slug}`} target="_blank" rel="noopener">{tag.name}</Link></Tag>));
     }
     return temp;
   };
@@ -142,7 +141,7 @@ const Chapters = (props) => {
             title: '标题',
             search: false,
             render: (dom, entity) => {
-              return <Link to={pubType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener ">{dom}</Link>;
+              return <Link to={pubType === 'info' ? `/info-${entity.id}.html` : `/product-${entity.id}.html`} target="_blank" rel="noopener">{dom}</Link>;
             }
           },
           description: {
