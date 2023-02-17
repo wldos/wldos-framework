@@ -29,7 +29,7 @@ const RadioGroup = Radio.Group;
 
 const { SHOW_PARENT } = TreeSelect;
 
-const formItemLayout = {
+export const formItemLayout = {
   labelCol: {
     span: 5,
   },
@@ -274,7 +274,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       <GeographicView/>
     </Form.Item>
     <Form.Item
-      name="pubContent"
+      name="pubExcerpt"
       label="简介"
       rules={[
         {
@@ -286,14 +286,14 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
           message: '最多1500个汉字'
         },
         {
-          min: 50,
+          min: 20,
           type: 'string',
-          message: '最少50个汉字'
+          message: '最少20个汉字'
         }
       ]}
     >
       <Input.TextArea
-        placeholder="请描述内容详情，不少于50字。"
+        placeholder="简介不少于20字。"
         rows={4}
       />
     </Form.Item>
@@ -473,26 +473,17 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
 
   const onValidateForm = async () => {
     const values = await validateFields();
-    if (!values.cover) {
-      message.error("请上传封面！");
-      return;
-    }
-
-    if (!values.mainPic1) {
-      message.error("请上传第一张主图！");
-      return;
-    }
 
     const {geographic = {}, ...otherValues} = values;
     const base = {
-      province: geographic.province?.key?? '',
-      city: geographic.city?.key?? '',
+      province: geographic?.province?.key?? '',
+      city: geographic?.city?.key?? '',
       ...otherValues
     }
 
     if (dispatch) {
       dispatch({
-        type: 'bookInfo/submitStepForm',
+        type: 'bookInfo/submitStepFormInfo',
         payload: {...data, ...base, pubType: 'info'},
       });
 
@@ -642,12 +633,7 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
               <Button type="primary" onClick={onValidateForm} loading={submitting}>
                 提交
               </Button>
-              <Button
-                onClick={onPrev}
-                style={{
-                  marginLeft: 8,
-                }}
-              >
+              <Button onClick={onPrev} style={{ marginLeft: 8, }}>
                 上一步
               </Button>
             </Form.Item>
@@ -657,11 +643,7 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
           {picHandle(mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url)}
         </div>
       </div>
-      <Divider
-        style={{
-          margin: '40px 0 24px',
-        }}
-      />
+      <Divider style={{ margin: '40px 0 24px', }} />
       <div className={styles.desc}>
         <h3>说明</h3>
         <h4>选择分类</h4>

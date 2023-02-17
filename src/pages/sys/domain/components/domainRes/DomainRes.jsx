@@ -50,7 +50,7 @@ const cancelDomainRes = async (selectedRows, domainId) => {
   if (!selectedRows) return true;
   try {
     await removeDomainRes({
-      ids: selectedRows.map((row) => row.id),
+      ids: selectedRows.map((row) => row.resourceId),
       domainId,
     });
     hide();

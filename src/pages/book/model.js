@@ -13,14 +13,13 @@ const Model = {
     categories: [],
     tagData: []
   },
-  effects: { // 注意：payload等参数必须加大括号，表示一个key为payload的json，否则表示变量接收的是dispatch的参数（type、payload），后端将不能通过req.body获取
+  effects: {
     * fetchBook({payload, callback}, {call, put}) {
       const response = yield call(service.queryBook, payload);
       yield put({
         type: 'saveBook',
         payload: response || {}
       });
-
       if (callback) {
         callback(response || {});
       }

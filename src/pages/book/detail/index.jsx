@@ -10,7 +10,7 @@ import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 import AvatarList from "@/components/AvatarList";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {bodyContent, genAvatars, genTdkCrumbs} from "@/utils/utils";
 import TelCode from "@/pages/book/detail/components/TelCode";
 
 const {Paragraph} = Typography;
@@ -180,7 +180,7 @@ const Product = (props) => {
       </div>
       <Divider
         style={{margin: '40px 0 24px',}}/>
-      <Share className={styles.proShare} title={product.pubTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
+      <Share title={product.pubTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
     </>);
 
   const cardList = list && (
@@ -264,26 +264,26 @@ const Product = (props) => {
   const rowBody = product.pubTitle && (
     <Row gutter={24}>
       <Col lg={6} md={24}>
-        <Card bordered={false} style={{ marginBottom: 24, }} >
-          {product.mainPic && (
-            <div>
-              <div className={styles.avatarHolder}>
-                {product.mainPic[0] && <img alt={product.pubTitle} src={mainPic?? product.mainPic[0].url}/>}
-              </div>
-              <div className={styles.team}>
-                <Row gutter={2}>
-                  {product.mainPic.map((item, i) => (
-                    <Col key={getKey(item.key, i)} xs={6} sm={6} md={6} lg={6} xl={6}>
-                      <a onMouseOver={() => setMainPic(item.url)}>
-                        <img alt={item.key} src={item.url}/>
-                      </a>
-                    </Col>
-                  ))}
-                </Row>
-              </div>
+        {product.mainPic?.length > 0 && (
+          <Card bordered={false} style={{ marginBottom: 24, }} >
+          <div>
+            <div className={styles.avatarHolder}>
+              {product.mainPic[0] && <img alt={product.pubTitle} src={mainPic?? product.mainPic[0].url}/>}
             </div>
-          )}
-        </Card>
+            <div className={styles.team}>
+              <Row gutter={2}>
+                {product.mainPic.map((item, i) => (
+                  <Col key={getKey(item.key, i)} xs={6} sm={6} md={6} lg={6} xl={6}>
+                    <a onMouseOver={() => setMainPic(item.url)}>
+                      <img alt={item.key} src={item.url}/>
+                    </a>
+                  </Col>
+                ))}
+              </Row>
+            </div>
+          </div>
+          </Card>
+        )}
         <Card title="热门排行推荐" className={styles.hotRec} bordered={false} style={{ marginBottom: 24, }} >
           {cardList}
         </Card>
@@ -309,7 +309,7 @@ const Product = (props) => {
                   activeTabKey={tabKey}
                   onTabChange={(a) => setTabKey(a)}
             >
-              {tabKey === 'info' ? (<>{product?.pubContent || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
+              {tabKey === 'info' ? (<>{bodyContent(product?.pubContent) || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
             </Card>
           </Col>
         </Row>

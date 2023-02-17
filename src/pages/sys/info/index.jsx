@@ -1,11 +1,13 @@
 import {Button, Divider, message, Popconfirm} from 'antd';
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import {queryPage} from './service';
 import {Link} from "umi";
 import {QuestionCircleOutlined} from "@ant-design/icons";
 import {offlineEntity, publishEntity, removeEntities, removeEntity} from "@/pages/sys/article/service";
+import {fetchEnumPubStatus} from "@/services/enum";
+import {selectToEnum} from "@/utils/utils";
 
 /**
  *  批量删除
@@ -38,6 +40,7 @@ const handlePublish = async (fields) => {
   try {
     await publishEntity({
       id: fields.id,
+      pubType: fields.pubType,
     });
     hide();
     message.success('发布成功，即将刷新');
@@ -91,6 +94,14 @@ const handleDelete = async (fields) => {
 const InfoList = () => {
   const actionRef = useRef();
   const [selectedRowsState, setSelectedRows] = useState([]);
+  const [pubStatusEnum, setPubStatus] = useState({});
+
+  useEffect(async () => {
+    const res = await fetchEnumPubStatus();
+
+    if (res?.data)
+      setPubStatus(selectToEnum(res.data));
+  }, []);
 
   const enumTerms = (tags = [], classType = 'tag') => {
     const temp = [];
@@ -107,7 +118,7 @@ const InfoList = () => {
       title: '标题',
       dataIndex: 'pubTitle',
       render: (dom, entity) => {
-        return <Link to={`/info-${entity.id}.html`} target="_blank">{dom}</Link>;
+        return <Link to={`/info-${entity.id}/preview`} target="_blank">{dom}</Link>;
       },
       width: '16%'
     },
@@ -115,7 +126,7 @@ const InfoList = () => {
       title: '发布人',
       hideInSearch: true,
       render: (_, {member,  createBy}) => {
-        return member && <Link to={`/info/author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
+        return member && <Link to={`/info-author/${createBy}.html`} target="_blank">{member.nickname}</Link>;
       },
     },
     {
@@ -168,36 +179,7 @@ const InfoList = () => {
       hideInForm: true,
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'publish': {
-          text: '发表',
-          status: 'publish',
-        },
-        'offline': {
-          text: '下线',
-          status: 'offline',
-        },
-        'in_review': {
-          text: '审核',
-          status: 'in_review',
-        },
-        'draft': {
-          text: '草稿',
-          status: 'draft',
-        },
-        'auto-draft': {
-          text: '自动草稿',
-          status: 'auto-draft',
-        },
-        'inherit': {
-          text: '继承',
-          status: 'inherit',
-        },
-        'trash': {
-          text: '回收站',
-          status: 'trash',
-        },
-      },
+      valueEnum: pubStatusEnum,
     },
     {
       title: '操作',
@@ -205,22 +187,22 @@ const InfoList = () => {
       valueType: 'option',
       render: (_, record) => (
         <>
-          {record.pubStatus === 'publish' &&
-            <Popconfirm title="您确定要下线？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
-            onConfirm={async () => {
-            await doOffline(record);
-            actionRef.current?.reloadAndRest?.();
-            }}>
+          {(record.pubStatus === 'publish' || record.pubStatus === 'inherit') &&
+          <Popconfirm title="您确定要下线？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await doOffline(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
             <a>下线</a>
-            </Popconfirm>}
-          {record.pubStatus !== 'publish' &&
-            <Popconfirm title="您确定要发布？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
-                        onConfirm={async () => {
-                          await handlePublish(record);
-                          actionRef.current?.reloadAndRest?.();
-                        }}>
-              <a>发布</a>
-            </Popconfirm>}
+          </Popconfirm>}
+          {(record.pubStatus !== 'publish' && record.pubStatus !== 'inherit') &&
+          <Popconfirm title="您确定要发布？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handlePublish(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>发布</a>
+          </Popconfirm>}
           <Divider type="vertical"/>
           <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {

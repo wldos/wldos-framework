@@ -4,6 +4,8 @@ import {history} from "umi";
 import AvatarList from "@/components/AvatarList";
 import React from "react";
 import * as CryptoJS from "crypto-js/crypto-js";
+import {Typography} from "antd";
+import styles from "@/pages/book/detail/style.less";
 
 /* eslint no-useless-escape:0 import/prefer-default-export:0 */
 const reg = /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
@@ -199,3 +201,8 @@ export const selectToEnum = (selList = [{label:"", value:""},]) => {
   }
   return data;
 }
+// 详情页内容区
+export const bodyContent = (content) => (
+  <Typography>
+    <div className={styles.entry} dangerouslySetInnerHTML={{ __html: content}} />
+  </Typography>);

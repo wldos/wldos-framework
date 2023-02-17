@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {connect} from 'umi';
+import {connect, history} from 'umi';
 import {Button, message} from 'antd';
 import {PlusOutlined} from '@ant-design/icons';
 import styles from './style.less';
@@ -18,32 +18,34 @@ class Book extends Component {
     this.state = {
       mode: 'inline',
       modalVisible: false,
+      url: '',
     };
   }
 
   componentDidMount() {
-    this.query(this.props.dispatch, this.props.match);
     this.queryCategory(this.props.dispatch);
     this.queryTag(this.props.dispatch);
     window.addEventListener('resize', this.resize);
     this.resize();
+    this.query();
+    if (this.props.match)
+      localStorage.setItem('bookUrl', this.props.match.url);
   }
 
   componentWillUnmount() {
     window.removeEventListener('resize', this.resize);
   }
 
-  query = (dispatch, match) => {
-    const {path, params} = match;
+  query = () => {
+    const {dispatch, match: {path, params}} = this.props;
+
     if (path === '/space/book') {
       this.queryBooks(dispatch, params, (res) => {
         const {data: {rows = [],},} = res;
-        if (rows?.length) {
-          this.queryCurrentBook(dispatch, {
-              bookId: rows[0].id
-            },
-            (resp) => this.callback4Chapter(dispatch, resp),
-          )
+        if (rows?.length > 0) {
+          history.push({
+            pathname: `/space/book/${rows[0].id}`,
+          });
         }
       });
     } else if (path === '/space/book/:bookId/chapter/:chapterId') {
@@ -69,7 +71,9 @@ class Book extends Component {
         const {id: chapterId} = chapter[0];
         // 单体无需二次查询
         if (!isSingle) {
-          this.queryCurrentChapter(dispatch, {bookId, chapterId});
+          history.push({
+            pathname: `/space/book/${bookId}/chapter/${chapterId}`,
+          });
         } else {
           if (!chapter || !chapter[0])
             return;
@@ -187,7 +191,7 @@ class Book extends Component {
         ornPrice: bookInfo.ornPrice,
         contact: bookInfo.contact,
         telephone: bookInfo.telephone,
-        pubContent: bookInfo.pubContent,
+        pubExcerpt: bookInfo.pubExcerpt,
         privacyLevel: bookInfo.privacyLevel,
         cover: bookInfo.cover,
         mainPic1: bookInfo.mainPic1,
@@ -226,6 +230,11 @@ class Book extends Component {
 
     const {mode, modalVisible} = this.state;
 
+    if (match?.url !== localStorage?.getItem('bookUrl')) {
+      this.query();
+      localStorage.setItem('bookUrl', match.url);
+    }
+
     return (
       <div
         className={styles.main}
@@ -241,11 +250,7 @@ class Book extends Component {
             <Button type="text" style={{ marginLeft: 2,}} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
           </div>
           <div>
-            <BookList {...{
-              queryBook: this.query,
-              match,
-              mode,
-            }} />
+            <BookList {...{ match, mode, history}} />
           </div>
         </div>
         <div className={styles.right}>
@@ -257,7 +262,7 @@ class Book extends Component {
                     <Button type="text" style={{ marginLeft: 2 }} onClick={() => this.addChapter(currentBook)}><PlusOutlined/>添加内容</Button>
                   </div>
                   <div>
-                    <Chapter {...{mode, match, queryBook: this.query, }} />
+                    <Chapter {...{mode, match, history}} />
                   </div>
                 </div>
                 <div className={styles.right}>

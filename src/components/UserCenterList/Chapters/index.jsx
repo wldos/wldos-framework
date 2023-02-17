@@ -3,7 +3,10 @@ import {Tag, Radio, Select, Space, Divider} from 'antd';
 import ProList from '@ant-design/pro-list';
 import {Link} from 'umi';
 import styles from './index.less';
-import {queryCategoryFromPlug, queryTopCategory} from "@/pages/sys/category/service";
+import {
+  queryCategoryFromPid,
+  queryTopCategory
+} from "@/pages/sys/category/service";
 import {queryBookList} from "@/pages/home/service";
 import {queryProvince, queryCity} from "@/pages/account/settings/service";
 import moment from "moment";
@@ -20,8 +23,8 @@ const Chapters = (props) => {
   const [prov, setProv] = useState([]);
   const [city, setCity] = useState([]);
   // eslint-disable-next-line no-unused-vars
-  const [price, setPrice] = useState([{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
-    {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000-2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
+  const [price, setPrice] = useState([{label: '不限', value: '0,0'},{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
+    {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000,2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
   const actionRef = useRef();
   const [param, setParam] = useState({});
   const [updateVisible, handleUpdateVisible] = useState(false);
@@ -60,29 +63,29 @@ const Chapters = (props) => {
   const search = (v) => {
     setParam({...param, ...v});
   };
-  const rendCat = (c) => c && (
+  const rendCat = (c) => c?.length && (
     c.map(t => {
       return <Option key={t.value} value={t.value}>{t.label}</Option>;
     })
   );
-  const rendItem = (term, tId) => term && (
-      term.map(t => {
+  const rendItem = (term, tId) => term?.length && (
+      term.map((t, i) => {
         const checked = {color: 'blue', border: 0};
-        return <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{t.title}</Button>;
+        return <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{ i === 0 ? '不限' : t.title}</Button>;
       })
   );
-  const rendProv = (p) => p && (
+  const rendProv = (p) => p?.length && (
     p.map(t => {
       return <Option key={t.id} value={t.id}>{t.name}</Option>;
     })
   );
-  const rendCity = (c, cId) => c && (
+  const rendCity = (c, cId) => c?.length && cId && (
     c.map(t => {
       const checked = {color: 'blue', border: 0};
       return <Button key={t.id} value={t.id} style={cId === t.id ? checked : {border: 0}}>{t.name}</Button>;
     })
   );
-  const rendPrice = (c, cId) => c && (
+  const rendPrice = (c, cId) => c?.length && (
     c.map(t => {
       const checked = {color: 'blue', border: 0};
       return <Button key={t.value} value={t.value} style={cId === t.value ? checked : {border: 0}}>{t.label}</Button>;
@@ -147,7 +150,6 @@ const Chapters = (props) => {
                   const realValues = {...otherValues, ...pubTypeExt};
                   setBookInfo(realValues);
                 }
-
                 handleUpdateVisible(true);
               }} >编辑</a> :
                 <Link to={`/space/book/${item.id}`} rel="noopener noreferrer" target="_blank">编辑</Link>
@@ -180,9 +182,23 @@ const Chapters = (props) => {
               }
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
-                        onChange={async (v) => {const res = await queryCategoryFromPlug({slugTerm: v}); if (res?.data) {setCategories(res.data);}}}>
-                  <Option key="-1" value="">-选择分类-</Option>
-                  {rendCat(cat)}</Select>
+                  onChange={
+                    async (v) => {
+                      if (v === "") {
+                        search({termTypeId: null});
+                        setCategories([]);
+                        return;
+                      }
+                      const res = await queryCategoryFromPid({termTypeId: v});
+                      if (res?.data) {
+                        setCategories(res.data);
+                      }
+                      search({termTypeId: v});
+                    }
+                  }>
+                  <Option key="" value="">-选择分类-</Option>
+                  {rendCat(cat)}
+                </Select>
                 <Group
                   className={styles.radioButton}
                   onChange={(v) => search({termTypeId: v.target.value})}
@@ -197,7 +213,19 @@ const Chapters = (props) => {
             renderFormItem: () => {
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
-                        onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data);}}}>
+                  onChange={async (v) => {
+                      if (v === "") {
+                        search({province: null, city: null});
+                        setCity([]);
+                        return;
+                      }
+                      const res = await queryCity(v);
+                      if (res?.data) {
+                        setCity([{id: '-1', name: '全省', parentId: v, provName: ''}, ...res.data]);
+                      }
+                      search({province: v, city: "-1"});
+                    }
+                  }>
                   <Option key="" value="">-选择省分-</Option>
                   {rendProv(prov)}</Select>
                 <Group

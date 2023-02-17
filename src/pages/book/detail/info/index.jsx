@@ -10,7 +10,7 @@ import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 import AvatarList from "@/components/AvatarList";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {bodyContent, genAvatars, genTdkCrumbs} from "@/utils/utils";
 import TelCode from "@/pages/book/detail/components/TelCode";
 
 const {Paragraph} = Typography;
@@ -164,7 +164,7 @@ const Product = (props) => {
       <div className={styles.proButton} />
       <Divider
         style={{margin: '40px 0 24px',}}/>
-      <Share className={styles.proShare} title={product.pubTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
+      <Share title={product.pubTitle || '无标题'} src={mainPic || '@/assets/log.svg'}/>
     </>);
 
   const cardList = list && (
@@ -248,8 +248,7 @@ const Product = (props) => {
   const rowBody = product.pubTitle && (
     <Row gutter={24}>
       <Col lg={6} md={24}>
-        <Card bordered={false} style={{ marginBottom: 24, }} >
-          {product.mainPic && (
+        {product.mainPic?.length > 0 && (<Card bordered={false} style={{ marginBottom: 24, }} >
             <div>
               <div className={styles.avatarHolder}>
                 {product.mainPic[0] && <img alt={product.pubTitle} src={mainPic?? product.mainPic[0].url}/>}
@@ -266,8 +265,7 @@ const Product = (props) => {
                 </Row>
               </div>
             </div>
-          )}
-        </Card>
+        </Card>)}
         <Card title="热门排行推荐" className={styles.hotRec} bordered={false} style={{ marginBottom: 24, }} >
           {cardList}
         </Card>
@@ -293,7 +291,7 @@ const Product = (props) => {
                   activeTabKey={tabKey}
                   onTabChange={(a) => setTabKey(a)}
             >
-              {tabKey === 'info' ? (<>{product?.pubContent || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
+              {tabKey === 'info' ? (<>{bodyContent(product?.pubContent) || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
             </Card>
           </Col>
         </Row>

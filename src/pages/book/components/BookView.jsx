@@ -5,7 +5,7 @@ import {Editor} from "@tinymce/tinymce-react";
 import {saveChapter, uploadFile} from "@/pages/book/service";
 import config from "@/utils/config";
 
-const {prefix} = config;
+export const {prefix} = config;
 
 const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => {
 
@@ -30,7 +30,44 @@ const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => 
   }
 };
 
+export const imgUploadHandler = async (img, success, failure, form) => {
+  if (img.blob()) {
+    const isGt5M = img.blob.size / 1024 / 1024 > 5;
+    if (isGt5M) {
+      message.warn('图片不能超过5M, 请压缩后上传');
+      return;
+    }
+    const formData = new FormData();
+    formData.append("file", img.blob(), img.filename());
+    formData.append("id", form.getFieldValue("id"));
+    const res = await uploadFile(formData);
+    if (res?.data)
+      success(res.data.url);
+    else
+      failure("上传失败");
+  }
+};
+
+export const filePickerCallBack = async (callback, value, meta, form) => {
+  // 支持的类型有：media、image、file
+  if (meta.filetype === 'media') { // 媒体类型
+    const input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.onchange = async function() {
+      const file = this.files[0];
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("id", form.getFieldValue("id"));
+      const res = await uploadFile(formData);
+      if (res?.data)
+        callback(res.data.url);
+    }
+    input.click();
+  }
+};
+
 const FormItem = Form.Item;
+
 const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '', pubContent: ''} }) => {
 
   const [form] = Form.useForm();
@@ -75,42 +112,6 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
     });
   };
 
-  const imgUploadHandler = async (img, success, failure) => {
-    if (img.blob()) {
-      const isGt5M = img.blob.size / 1024 / 1024 > 5;
-      if (isGt5M) {
-        message.warn('图片不能超过5M, 请压缩后上传');
-        return;
-      }
-      const formData = new FormData();
-      formData.append("file", img.blob(), img.filename());
-      formData.append("id", form.getFieldValue("id"));
-      const res = await uploadFile(formData);
-      if (res?.data)
-        success(res.data.url);
-      else
-        failure("上传失败");
-    }
-  };
-
-  const filePickerCallBack = async (callback, value, meta) => {
-    // 支持的类型有：media、image、file
-    if (meta.filetype === 'media') { // 媒体类型
-      const input = document.createElement('input');
-      input.setAttribute('type', 'file');
-      input.onchange = async function() {
-        const file = this.files[0];
-        const formData = new FormData();
-        formData.append("file", file);
-        formData.append("id", form.getFieldValue("id"));
-        const res = await uploadFile(formData);
-        if (res?.data)
-          callback(res.data.url);
-      }
-      input.click();
-    }
-  };
-
   const inputProp = {
     style: {
       width: '100%', padding: '0 80px 10px 40px', marginBottom: 0,
@@ -132,7 +133,6 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
 
     return promise.resolve();
   };
-
 
   return (
     <>
@@ -206,11 +206,11 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
           ],
           paste_data_images: true,
           toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+
-            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | pagebreak table | image media | help | save code preview | fullscreen | publish',
+            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | pagebreak table | image media | code preview | fullscreen publish',
           ],
           setup(ed) {
             ed.ui.registry.addButton('publish', {
-              text: '申请发布',
+              text: '发布',
               tooltip: '申请发布',
               onAction: () => {
                 if ((form.getFieldValue('pubStatus') ?? '') === 'in_review') {
@@ -229,8 +229,8 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
           },
           save_onsavecallback: () => {form.submit(); if (timerId.current) clearTimeout(timerId.current);},
           video_template_callback: (video) => `<span class="mce-preview-object mce-object-video" contenteditable="false" data-mce-object="video" data-mce-p-allowfullscreen="allowfullscreen" data-mce-p-frameborder="no" data-mce-p-scrolling="no" data-mce-p-src='${video.source}' data-mce-p-width='${video.width}' data-mce-p-height='${video.height}' data-mce-p-controls="controls" data-mce-html="%20"> <video width='${video.width}' height='${video.height}' controls="controls"> <source src='${video.source}' type='${video.sourcemime}'></source> </video> </span>`,
-          images_upload_handler: imgUploadHandler,
-          file_picker_callback: filePickerCallBack,
+          images_upload_handler: (img, success, failure) => imgUploadHandler(img, success, failure, form),
+          file_picker_callback: (callback, value, meta) => filePickerCallBack(callback, value, meta, form),
         }}
         onEditorChange={(e) => setData(e)}
         // onKeyUp={handleEditorChange}

@@ -388,6 +388,22 @@ const routes = [
             component: './book/page',
           },
           {
+            path: '/product-:bookId/:preview',
+            component: './book/detail',
+          },
+          {
+            path: '/info-:infoId/:preview',
+            component: './book/detail/info',
+          },
+          {
+            path: '/archives-:id/:preview',
+            component: './book/article',
+          },
+          {
+            path: '/element-:id/:preview',
+            component: './book/read/element',
+          },
+          {
             path: '/account',
             routes: [
               {

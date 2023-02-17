@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {Menu, message, Popconfirm, Popover} from 'antd';
-import {connect, Link} from "umi";
+import {connect} from "umi";
 import styles from "@/pages/book/style.less";
 import {QuestionCircleOutlined, SettingOutlined} from "@ant-design/icons";
 import {
@@ -62,9 +62,9 @@ const Chapter = (props) => {
     currentBook,
     currentChapter,
     mode,
-    queryBook,
     categories,
     tagData,
+    history
   } = props;
 
   const {id: bookId, chapter} = currentBook;
@@ -76,10 +76,10 @@ const Chapter = (props) => {
   const keyupListen = (e) => {if (e.key === 'Escape') setVisible(false);};
 
   useEffect(() => {
-    window.addEventListener('click', clickListen);
+    window.addEventListener('mouseup', clickListen);
     window.addEventListener('keyup', keyupListen);
     return () => {
-      window.removeEventListener('click', clickListen);
+      window.removeEventListener('mouseup', clickListen);
       window.removeEventListener('keyup', keyupListen);
     }
   }, []);
@@ -120,7 +120,6 @@ const Chapter = (props) => {
   const getMenuChapter = (chapterList, curCont) => {
     return chapterList?.length ? chapterList.map(({id, pubTitle}) =>
         <Item key={id} title={pubTitle} onClick={(e) => {
-          e.domEvent.stopPropagation();
           const config = document.getElementById("subConf");
           if (!config) {
             return;
@@ -135,10 +134,10 @@ const Chapter = (props) => {
         }}>
           {id === curCont.id && <div className={styles.config}>
             <Popover placement="bottomRight" title={false} content={rendItem(curCont)} trigger="click" visible={visible}>
-              <SettingOutlined id="subConf" onClick={(e) => {e.stopPropagation();}}/>
+              <SettingOutlined id="subConf" />
             </Popover>
           </div>}
-          <Link to={`/space/book/${bookId}/chapter/${id}`}>{pubTitle}</Link>
+          <span>{pubTitle}</span>
         </Item>)
       : "";
   };
@@ -149,11 +148,11 @@ const Chapter = (props) => {
           selectedKeys={currentChapter.id}
           defaultSelectedKeys={[chapter?.length ? chapter[0].id : '']}
           onClick={(item) => {
-            if (currentChapter.id !== item.key)
-            queryBook(dispatch, {
-              path: '/space/book/:bookId/chapter/:chapterId', // 初始化时path为父页面URL，与此路由不同，必须写死
-              params: {...props.match.params, bookId, chapterId: item.key} // 路由参数匹配不到
-            });
+            if (currentChapter.id !== item.key) {
+              history.push({
+                pathname: `/space/book/${bookId}/chapter/${item.key}`,
+              });
+            }
           }}
     >
       {getMenuChapter(chapter, currentChapter)}

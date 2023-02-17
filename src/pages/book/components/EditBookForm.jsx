@@ -67,11 +67,16 @@ const UpdateForm = (props) => {
 
     const {cover, mainPic1, mainPic2, mainPic3, mainPic4, ossUrl} = values;
     if (ossUrl) {
-      setCoverUrl(`${ossUrl}${cover}`);
-      setPic1Url(`${ossUrl}${mainPic1}`);
-      setPic2Url(`${ossUrl}${mainPic2}`);
-      setPic3Url(`${ossUrl}${mainPic3}`);
-      setPic4Url(`${ossUrl}${mainPic4}`);
+      if (cover)
+        setCoverUrl(`${ossUrl}${cover}`);
+      if (mainPic1)
+        setPic1Url(`${ossUrl}${mainPic1}`);
+      if (mainPic2)
+        setPic2Url(`${ossUrl}${mainPic2}`);
+      if (mainPic3)
+        setPic3Url(`${ossUrl}${mainPic3}`);
+      if (mainPic4)
+        setPic4Url(`${ossUrl}${mainPic4}`);
     }
   }, []);
 
@@ -162,20 +167,11 @@ const UpdateForm = (props) => {
 
   const handleNext = async () => {
     const formValues = await validateFields();
-    if (!formValues.cover) {
-      message.error("请上传封面！");
-      return;
-    }
-
-    if (!formValues.mainPic1) {
-      message.error("请上传第一张主图！");
-      return;
-    }
 
     const {geographic = {}, ...otherValues} = formValues;
     const fieldsValue = {
-      province: geographic.province?.key?? '',
-      city: geographic.city?.key?? '',
+      province: geographic?.province?.key?? '',
+      city: geographic?.city?.key?? '',
       ...otherValues
     }
     const value = {...values, ...fieldsValue};
@@ -187,6 +183,7 @@ const UpdateForm = (props) => {
     value: termValue,
     onChange: setTermValue,
     treeCheckable: true,
+    treeDefaultExpandAll: true,
     treeLine: true,
     treeCheckStrictly: true,
     showCheckedStrategy: SHOW_PARENT,

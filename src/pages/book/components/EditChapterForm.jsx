@@ -146,6 +146,7 @@ const UpdateForm = (props) => {
     value: termValue,
     onChange: setTermValue,
     treeCheckable: true,
+    treeDefaultExpandAll: true,
     treeLine: true,
     treeCheckStrictly: true,
     showCheckedStrategy: SHOW_PARENT,

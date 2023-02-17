@@ -37,10 +37,9 @@ const Info = (props) => {
   useEffect(async () => {
 
     const res = await fetchSeoCrumbs({ slugTerm, tempType: pubType === 'book' ? 'product' : 'info'});
-    if (res && res.data) {
-      
+    if (res?.data) {
       setTitle(res.data.title);
-      await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '信息列表', ' - ');
+      await genTdkCrumbs({seoCrumbs: res.data}, dispatch, id ? undefined : '信息列表', '');
     }
   }, [url]);
 

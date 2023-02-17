@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {connect, history} from 'umi';
 import {message} from "antd";
 import {queryCurrent} from "@/services/user";
@@ -10,6 +10,15 @@ const Auth2Login = (props) => {
   const {status, type: loginType} = userLogin;
 
   useEffect(async () => {
+    // 判断state中的domain，如何与当前domain相同则不跳转，否则跳转到state中的domain（三级跳）
+    const index = state.indexOf("_");
+    if (index > -1) {
+      const newState = state.substr(0, index);
+      const realDomain = state.substr(index + 1);
+
+      window.location.href = `${realDomain}?code=${code}&state=${newState}`;
+      return;
+    }
     const query = await queryCurrent();
     if (query?.data?.userInfo?.id) {
 
@@ -48,15 +57,6 @@ const Auth2Login = (props) => {
     }
 
     if (dispatch) {
-      // 判断state中的domain，如何与当前domain相同则不跳转，否则跳转到state中的domain（三级跳）
-      const index = state.indexOf("_");
-      if (index > -1) {
-        const newState = state.substr(0, index);
-        const realDomain = state.substr(index+1);
-
-        window.location.href = `${realDomain}?code=${code}&state=${newState}`;
-        return;
-      }
 
       dispatch({
         type: 'login/loginOAuth',

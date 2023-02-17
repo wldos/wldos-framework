@@ -1,6 +1,6 @@
 import {Menu, message, Popconfirm, Popover} from "antd";
 import React, {useEffect, useState} from "react";
-import {connect, Link} from "umi";
+import {connect} from "umi";
 import styles from "@/pages/book/style.less";
 import {QuestionCircleOutlined, SettingOutlined} from "@ant-design/icons";
 import {
@@ -26,7 +26,7 @@ export const updateBook = async (bookInfo) => {
       ornPrice: bookInfo.ornPrice,
       contact: bookInfo.contact,
       telephone: bookInfo.telephone,
-      pubContent: bookInfo.pubContent,
+      pubExcerpt: bookInfo.pubExcerpt,
       privacyLevel: bookInfo.privacyLevel,
       cover: bookInfo.cover,
       mainPic1: bookInfo.mainPic1,
@@ -82,10 +82,10 @@ const BookList = (props) => {
     dispatch,
     book,
     currentBook,
-    queryBook,
     categories,
     tagData,
     mode,
+    history
   } = props;
 
   const [updateModalVisible, handleUpdateModalVisible] = useState(false);
@@ -96,10 +96,10 @@ const BookList = (props) => {
   const keyupListen = (e) => {if (e.key === 'Escape') setVisible(false);};
 
   useEffect(() => {
-    window.addEventListener('click', clickListen);
+    window.addEventListener('mouseup', clickListen);
     window.addEventListener('keyup', keyupListen);
     return () => {
-      window.removeEventListener('click', clickListen);
+      window.removeEventListener('mouseup', clickListen);
       window.removeEventListener('keyup', keyupListen);
     }
   }, []);
@@ -128,6 +128,8 @@ const BookList = (props) => {
                     payload: {data: curBook},
                   });
                   setVisible(false);
+                  if (book?.length > 0)
+                    history.push({pathname: `/space/book/${book[0].id}`});
                 }
               }}>
             <a onClick={() => setVisible(false)}>删除作品</a>
@@ -140,7 +142,7 @@ const BookList = (props) => {
     // Link中对链接处理，如果当前章存在，并且属于当前作品，没必要再切换作品路由，保持章节路由不变，路由不变则页面不刷新，作品的配置控件就能生效
     return bookList?.length ? bookList.map(({id, pubTitle}) =>
         <Item key={id} title={pubTitle} onClick={(e) => {
-          e.domEvent.stopPropagation();
+
           const config = document.getElementById("config");
           if (!config)
             return;
@@ -154,10 +156,11 @@ const BookList = (props) => {
         }}>
           {id === curBook.id && <div className={styles.config}>
             <Popover placement="bottom" title={false} content={rendItem(curBook)} trigger="click" visible={visible}>
-              <SettingOutlined id="config" onClick={(e) => { e.stopPropagation();}} />
+              <SettingOutlined id="config"  />
             </Popover>
-          </div>}
-          <Link to={`/space/book/${id}`}>{pubTitle}</Link>
+          </div>
+          }
+          <span>{pubTitle}</span>
         </Item>)
       : "";
   };
@@ -167,11 +170,11 @@ const BookList = (props) => {
       <Menu key="book" mode={mode} selectedKeys={currentBook.id}
             defaultSelectedKeys={[book?.length ? book[0].id : '']}
             onClick={(item) => {
-              if (currentBook.id !== item.key)
-                queryBook(dispatch, {
-                  path: '/space/book/:bookId',
-                  params: {...props.match.params, bookId: item.key}
+              if (currentBook.id !== item.key) {
+                history.push({
+                  pathname: `/space/book/${item.key}`,
                 });
+              }
             }}
       >
         {getMenu(book, currentBook)}

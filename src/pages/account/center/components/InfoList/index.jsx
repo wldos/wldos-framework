@@ -22,12 +22,7 @@ const InfoList = (props) => {
     categoryList, tagData,
   } = props;
 
-  let path;
-  if (id) {
-    path = `/info-author/${id}.html`;
-  } else {
-    path = url;
-  } 
+  const path = !id ? url : `/info-author/${id}.html`;
 
   useEffect(async () => {
 

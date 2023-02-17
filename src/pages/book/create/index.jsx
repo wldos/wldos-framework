@@ -5,6 +5,7 @@ import { connect } from 'umi';
 import Step1 from './components/Step1';
 import Step2 from './components/Step2';
 import Step3 from './components/Step3';
+import Step4 from './components/Step4';
 import styles from './style.less';
 import {genTdkCrumbs} from "@/utils/utils";
 
@@ -18,10 +19,16 @@ const getCurrentStepAndComponent = (current) => {
         component: <Step2 />,
       };
 
-    case 'result':
+    case 'content':
       return {
         step: 2,
         component: <Step3 />,
+      };
+
+    case 'result':
+      return {
+        step: 3,
+        component: <Step4 />,
       };
 
     case 'category':
@@ -51,6 +58,7 @@ const StepForm = ({ current, dispatch }) => {
           <Steps current={currentStep} className={styles.steps}>
             <Step title="选择分类" />
             <Step title="填写信息" />
+            <Step title="描述详情" />
             <Step title="发布信息" />
           </Steps>
           {stepComponent}

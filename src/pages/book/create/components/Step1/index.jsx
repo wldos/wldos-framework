@@ -63,7 +63,8 @@ const Step1 = ({dispatch, bookInfo: {list = [],}, loading}) => {
   />);
 
   return (
-    <div className={styles.categoryList}>{cardList}
+    <div className={styles.categoryList}>
+      { cardList }
       <Divider
         style={{
           margin: '40px 0 24px',

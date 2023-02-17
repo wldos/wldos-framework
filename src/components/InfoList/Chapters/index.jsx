@@ -16,8 +16,8 @@ const Chapters = (props) => {
   const [prov, setProv] = useState([]);
   const [city, setCity] = useState([]);
   // eslint-disable-next-line no-unused-vars
-  const [price, setPrice] = useState([{label: '全部', value: '0,0'},{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
-    {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000-2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
+  const [price, setPrice] = useState([{label: '不限', value: '0,0'},{label: '100元以下', value: '0,100'},{label: '100-200元', value: '100,200'},{label: '200-500元', value: '200,500'},
+    {label: '500-1000元', value: '500,1000'},{label: '1000-2000元', value: '1000,2000'},{label: '2000-3500元', value: '2000,3500'},{label: '3500元以上', value: '3500,0'},]);
   const actionRef = useRef();
   const [param, setParam] = useState({});
 
@@ -77,18 +77,18 @@ const Chapters = (props) => {
 
   const checked = {color: 'blue', border: 0};
 
-  const rendItem = (term, tId) => term && (
-      term.map(t => <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{t.title}</Button>)
+  const rendItem = (term, tId) => term?.length && (
+      term.map((t, i) => <Button key={t.key} value={t.key} style={tId === t.key ? checked : {border: 0}}>{i === 0 ? '不限' : t.title}</Button>)
   );
-  const rendProv = (p) => p && (
+  const rendProv = (p) => p?.length && (
     p.map(t => {
       return <Option key={t.id} value={t.id}>{t.name}</Option>;
     })
   );
-  const rendCity = (c, cId) => c && (
+  const rendCity = (c, cId) => c?.length && cId && (
     c.map(t => <Button key={t.id} value={t.id} style={cId === t.id ? checked : {border: 0}}>{t.name}</Button>)
   );
-  const rendPrice = (c, cId) => c && (
+  const rendPrice = (c, cId) => c?.length && (
     c.map(t => <Button key={t.value} value={t.value} style={cId === t.value ? checked : {border: 0}}>{t.label}</Button>)
   );
   const formLayout = {
@@ -110,7 +110,6 @@ const Chapters = (props) => {
         request={async (params, sorter, filter) => {
           const res = await queryBookList({
             pubType,
-            
             path,
             ...params,
             pageSize: data.pageSize,
@@ -194,7 +193,19 @@ const Chapters = (props) => {
             renderFormItem: () => {
               return <>
                 <Select showSearch style={{width: '120px'}} defaultValue=""
-                        onChange={async (v) => {const res = await queryCity(v); if (res?.data) {setCity(res.data); if (v !== "-1") search({province: v, city: "-1"});}}}>
+                        onChange={async (v) => {
+                            if (v === "") {
+                              search({province: null, city: null});
+                              setCity([]);
+                              return;
+                            }
+                            const res = await queryCity(v);
+                            if (res?.data) {
+                              setCity([{id: '-1', name: '全省', parentId: v, provName: ''}, ...res.data]);
+                            }
+                            search({province: v, city: "-1"});
+                          }
+                        }>
                   <Option key="" value="">-选择省分-</Option>
                   {rendProv(prov)}</Select>
                 <Group

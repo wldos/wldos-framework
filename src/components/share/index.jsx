@@ -18,7 +18,7 @@ const Share = (props) => {
     } else
     // 新浪微博接口的传参
     if(stype=== 'sina'){
-      window.open(`http://service.weibo.com/share/share.php?url=${document.location.href}?sharesource=weibo&title=${title}&pic=${src}&appkey=2706825840`);
+      window.open(`http://service.weibo.com/share/share.php?url=${document.location.href}?sharesource=weibo&title=${title}&pic=${src}&appkey=1983604403`);
     } else
     // qq好友接口的传参
     if(stype === 'qq'){
