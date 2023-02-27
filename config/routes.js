@@ -9,7 +9,7 @@ const routes = [
         routes: [
           {
             path: '/user/login',
-            component: './User/login',
+            component: './user/login',
           },
           {
             path: '/user',
