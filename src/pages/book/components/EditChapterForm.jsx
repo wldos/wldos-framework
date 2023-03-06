@@ -84,9 +84,9 @@ const UpdateForm = (props) => {
   };
 
   const beforeUp = (file, asp) => {
-    const isGt50K = file.size / 1024 > 50;
+    const isGt50K = file.size / 1024 / 1024 > 10;
     if (isGt50K) {
-      return message.error('图片大小不能超过50k').then(() => false);
+      return message.error('图片大小超限').then(() => false);
     }
 
     const reader = new FileReader();
@@ -142,6 +142,7 @@ const UpdateForm = (props) => {
   };
 
   const typeProps = {
+    showSearch: true,
     treeData: categories?? [],
     value: termValue,
     onChange: setTermValue,
@@ -151,9 +152,8 @@ const UpdateForm = (props) => {
     treeCheckStrictly: true,
     showCheckedStrategy: SHOW_PARENT,
     placeholder: '请选择',
-    style: {
-      width: '100%',
-    },
+    treeNodeFilterProp: "title",
+    style: { width: '100%', },
   };
 
   const tagProps = {

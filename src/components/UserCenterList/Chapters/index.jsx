@@ -48,14 +48,14 @@ const Chapters = (props) => {
     setParam({...param, pubType});
   }, []);
 
-  const enumTags = (tags = [], c) => {
+  const enumTags = (tags = []) => {
     // eslint-disable-next-line no-nested-ternary
     const prefix = pubType === 'info' ? 'info' : (pubType === 'book' ? 'product' : 'archives');
     const temp = [];
     for (let i = 0, len = tags.length; i < len; i += 1) {
       const tag = tags[i];
       if (tag)
-        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/${c}/tag/${tag.slug}`} target="_blank" rel="noopener">{tag.name}</Link></Tag>));
+        temp.push((<Tag key={`${tag.id}-${i}`}><Link to={`/${prefix}/tag/${tag.slug}`} target="_blank" rel="noopener">{tag.name}</Link></Tag>));
     }
     return temp;
   };

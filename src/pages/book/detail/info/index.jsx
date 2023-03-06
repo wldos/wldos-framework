@@ -59,7 +59,7 @@ const Product = (props) => {
     let temp;
     if (res && res.data) {   
       temp = res.data;
-      await genTdkCrumbs(temp, dispatch, '详情',  '详情 - ');
+      await genTdkCrumbs(temp, dispatch, '详情',  '');
       setProduct(res.data);
     }
 

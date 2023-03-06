@@ -6,6 +6,7 @@ import React from "react";
 import * as CryptoJS from "crypto-js/crypto-js";
 import {Typography} from "antd";
 import styles from "@/pages/book/detail/style.less";
+import {Helmet} from "react-helmet";
 
 /* eslint no-useless-escape:0 import/prefer-default-export:0 */
 const reg = /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
@@ -206,3 +207,15 @@ export const bodyContent = (content) => (
   <Typography>
     <div className={styles.entry} dangerouslySetInnerHTML={{ __html: content}} />
   </Typography>);
+
+export const wldosHeader = (seo) => {
+  document?.documentElement.style.setProperty('--mobile-logo', `url(${seo?.favicon ? seo.favicon : './assets/logo-m.png'})`);
+  return (
+  /* 可自定义需不需要编码 */
+  <Helmet encodeSpecialCharacters={false}>
+    <html lang="zh_CN"/>
+    <meta name="keywords" content={seo.keywords}/>
+    <meta name="description" content={seo.description}/>
+    <link rel="icon" href={seo.favicon} type="image/x-icon"/>
+  </Helmet>
+)};

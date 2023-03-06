@@ -53,6 +53,7 @@ const handleUpdate = async (fields) => {
       siteName: fields.siteName,
       siteDomain: fields.siteDomain,
       siteLogo: fields.siteLogo,
+      favicon: fields.favicon,
       secondDomain: fields.secondDomain,
       siteUrl:fields.siteUrl,
       siteTitle: fields.siteTitle,
@@ -389,6 +390,27 @@ const DomainList = () => {
       dataIndex: 'siteLogo',
       valueType: 'image',
       width: 80,
+      hideInSearch: true,
+      render: (dom,) => (
+        <Space>
+          <span>{dom}</span>
+        </Space>
+      ),
+      renderFormItem: () => (
+        <Input.Group compact>
+            <span>
+            <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+                        beforeUp={(file) => beforeUp(file)}
+                        onChange={(info) => handleChange(info)} />
+            </span>
+        </Input.Group>
+      )
+    },
+    {
+      title: 'favicon',
+      dataIndex: 'favicon',
+      valueType: 'image',
+      width: 50,
       hideInSearch: true,
       render: (dom,) => (
         <Space>

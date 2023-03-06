@@ -347,9 +347,9 @@ const Login = (props) => {
       </ProForm>
       <Space className={styles.other}>
         <FormattedMessage id="pages.login.loginWith" defaultMessage="快捷登录"/>
+        <Link to='/user/auth/qq'><img src={qq} className={styles.icon} title={'qq互联直接登录'} alt={'qq'}/></Link>
+        <Link to='/user/auth/weibo'><img src={wb} className={styles.icon} title={'微博互联直接登录'} alt={'weibo'}/></Link>
         <Link to='/user/auth/wechat'><img src={wx} className={styles.icon} title={'微信扫码登录'} alt={'wechat'}/></Link>
-        <Link to='/user/auth/qq'><img src={qq} className={styles.icon} alt={'qq'}/></Link>
-        <Link to='/user/auth/weibo'><img src={wb} className={styles.icon} alt={'weibo'}/></Link>
       </Space>
     </div>
   );

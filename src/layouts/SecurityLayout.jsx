@@ -2,7 +2,7 @@ import React from 'react';
 import ProLayout, { PageLoading } from '@ant-design/pro-layout';
 import { Redirect, connect } from 'umi';
 import { stringify } from 'querystring';
-import {Helmet} from "react-helmet";
+import {wldosHeader} from "@/utils/utils";
 
 class SecurityLayout extends React.Component {
   state = {
@@ -43,18 +43,9 @@ class SecurityLayout extends React.Component {
       return <Redirect to={`/user/login?${queryString}`} />;
     }
 
-    const wldosHeader = (
-      /* 可自定义需不需要编码 */
-      <Helmet encodeSpecialCharacters={false}>
-        <html lang="zh_CN"/>
-        <meta name="keywords" content={site.siteKeyword}/>
-        <meta name="description" content={site.siteDescription}/>
-      </Helmet>
-    );
-
     return (
       <>
-        {wldosHeader}
+        {wldosHeader(site)}
         <ProLayout
           title={`${site.siteTitle}_${site.siteDescription || ''}` || ''}
           {...settings}

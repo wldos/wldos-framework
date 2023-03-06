@@ -13,7 +13,7 @@ import {
 import UpdateForm from './UpdateForm';
 import AddResList from "@/pages/sys/domain/components/domainRes/AddResList";
 import {queryLayerCategory} from "@/pages/sys/category/service";
-import {queryEnumTemplate} from "@/services/enum";
+import {queryEnumTemplate,queryEnumResource} from "@/services/enum";
 import {selectToEnum} from "@/utils/utils";
 
 /**
@@ -78,6 +78,7 @@ const DomResList = (props) => {
   const [categoryList, setCategoryList] = useState([]);
   const [templates, setTemplates] = useState([]);
   const [tempType, setTempType] = useState({});
+  const [resType, setResType] = useState({});
 
   useEffect(async () => {
     const res = await getAppList();
@@ -121,10 +122,13 @@ const DomResList = (props) => {
 
   useEffect(async () => {
     const resData = await queryEnumTemplate() || [];
-    if (resData?.data)
+    if (resData.data)
       setTemplates(resData.data);
 
     setTempType(selectToEnum(resData));
+
+    const resTypes = await queryEnumResource() || [];
+    setResType(selectToEnum(resTypes))
   }, []);
 
   const columns = [
@@ -193,23 +197,7 @@ const DomResList = (props) => {
       dataIndex: 'resourceType',
       filters: true,
       onFilter: false,
-      valueEnum: {
-        'menu': {
-          text: '菜单',
-        },
-        'button': {
-          text: '操作',
-        },
-        'admin_menu': {
-          text: '管理菜单',
-        },
-        'webServ': {
-          text: '服务',
-        },
-        '_static': {
-          text: '静态',
-        },
-      },
+      valueEnum: resType,
     },
     {
       title: '请求方法',

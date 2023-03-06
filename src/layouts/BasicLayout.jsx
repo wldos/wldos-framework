@@ -12,8 +12,7 @@ import {
   TableOutlined,
   UnorderedListOutlined
 } from "@ant-design/icons";
-import {Helmet} from "react-helmet";
-import {getHome} from "@/utils/utils";
+import {getHome, wldosHeader} from "@/utils/utils";
 
 const iconMap = {
   home: <HomeOutlined/>,
@@ -31,13 +30,13 @@ const BasicLayout = (props) => {
     location = {
       pathname: '/',
     },
-    menuData, // 从后端取菜单数据,路由仍然配置在config中。
+    menuData,
     tdk,
     site,
     loading,
     settings,
   } = props;
-  const [seo, setSeo] = useState({title: '', keywords: '', description: '', logo: '', crumbs: []});
+  const [seo, setSeo] = useState({title: '', keywords: '', description: '', logo: '', favicon: '', crumbs: []});
   const [collapsed, setCollapsed] = useState(false);
   const [isHome, setHome] = useState(false);
   const closeBread = true;
@@ -68,7 +67,7 @@ const BasicLayout = (props) => {
   useEffect(() => { // 获取域信息
     setHome(location.pathname === getHome());
     if (site) {
-      const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo} = site;
+      const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo, favicon} = site;
       const pageDesc = siteTitle ? ` - ${siteName}` : '';
       // 定义seo标签，首页取默认配置，内容页需要传递
       setSeo({
@@ -77,6 +76,7 @@ const BasicLayout = (props) => {
         keywords: isHome ? siteKeyword : tdk.keywords || siteKeyword,
         description: isHome ? siteDescription : tdk.description || siteDescription,
         logo: siteLogo,
+        favicon,
         crumbs: tdk.crumbs || [],
       });
     }
@@ -91,23 +91,14 @@ const BasicLayout = (props) => {
     setCollapsed(payload);
   };
 
-  const wldosHeader = (
-    /* 可自定义需不需要编码 */
-    <Helmet encodeSpecialCharacters={false}>
-      <html lang="zh_CN"/>
-      <meta name="keywords" content={seo.keywords}/>
-      <meta name="description" content={seo.description}/>
-    </Helmet>
-  );
-
   return (
     <>
-      {wldosHeader}
+      {wldosHeader(seo)}
       <ProLayout
         className={`${styles.topNavWldos} ${closeBread ? styles.topNavContentNoBread : styles.topNavContent}`}
         logo={seo.logo}
         // formatMessage={formatMessage} // 关掉国际化输出防止未作国际化处理时报错，不从menu改是因为top布局时menu设置menu={{loading, locale: false}}会导致刷新时多个齿轮效果
-        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)} // menuData 的 render 方法，用来自定义 menuData
+        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)}
         {...settings}
         menu={loading}
         collapsed={collapsed}
@@ -132,7 +123,7 @@ const BasicLayout = (props) => {
           return lgo;
         }}
         // pageTitleRender={(siteSettings) => siteSettings.site}
-        footerRender={() => isHome && <WldosFooterDom/>} // 如果组件内使用了connect，这里需要范围react标签组件(首字母大写)，否则直接返回组件变量
+        footerRender={() => isHome && <WldosFooterDom/>} // 如果组件内使用了connect，这里需要返回react组件(首字母大写)，否则直接返回组件变量
         rightContentRender={() => <RightContent/>}
         postMenuData={(menu) => { // 在显示前对菜单数据进行查看，修改不会触发重新渲染
           menuDataRef.current = menu || [];

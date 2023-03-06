@@ -512,9 +512,9 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
   };
 
   const beforeUp = (file, asp) => {
-    const isGt50K = file.size / 1024 / 1024 > 5;
+    const isGt50K = file.size / 1024 / 1024 > 10;
     if (isGt50K) {
-      return message.error('图片大小不能超过5M').then(() => false);
+      return message.error('图片大小超限').then(() => false);
     }
 
     const reader = new FileReader();

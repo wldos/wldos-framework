@@ -13,6 +13,7 @@ import {
   UnorderedListOutlined
 } from "@ant-design/icons";
 import {querySiteSeo} from "@/services/user";
+import {wldosHeader} from "@/utils/utils";
 
 const iconMap = {
   home: <HomeOutlined/>,
@@ -33,7 +34,7 @@ const AdminLayout = (props) => {
     loading,
   } = props;
 
-  const [site, setSite] = useState({title: '', keywords: '', description: '', logo: '', version: ''});
+  const [site, setSite] = useState({title: '', keywords: '', description: '', logo: '', favicon: '', version: ''});
   const [collapsed, setCollapsed] = useState(false);
 
   /**
@@ -64,9 +65,9 @@ const AdminLayout = (props) => {
     const res =  await querySiteSeo();
 
     if (res && res.data) {
-      const {siteTitle, siteDescription, siteLogo, version} = res.data;
+      const {siteTitle, siteDescription, siteLogo, favicon, version} = res.data;
 
-      setSite({title: `${siteTitle}_${siteDescription}`, logo: siteLogo, version});
+      setSite({title: `${siteTitle}_${siteDescription}`, logo: siteLogo, favicon, version});
     }
   }, []);
 
@@ -77,12 +78,13 @@ const AdminLayout = (props) => {
   const {formatMessage} = useIntl();
   return (
     <>
+      {wldosHeader(site)}
       <ProLayout
         className={styles.slideNavWldos}
         logo={site.logo}
         title={site.title || ''}
         formatMessage={formatMessage}
-        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)} // menuData 的 render 方法，用来自定义 menuData
+        menuDataRender={(md) => menuHandle(md && md.length>0 ? menuData.pushAll(md) : menuData)}
         {...settings}
         menu={{loading, locale: false, defaultOpenAll: true, ignoreFlatMenu: true}}
         collapsed={collapsed}

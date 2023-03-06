@@ -26,11 +26,14 @@ const UpdateForm = (props) => {
   } = props;
 
   const [logoUrl, setLogoUrl] = useState(values?.siteLogo);
+  const [iconUrl, setIconUrl] = useState(values?.favicon);
 
   useEffect(async () => {
-    const {siteLogo} = values;
+    const {siteLogo, favicon} = values;
     if (!siteLogo)
       setLogoUrl(siteLogo);
+    if (!favicon)
+      setIconUrl(favicon);
   }, []);
 
   const beforeUp = (file) => {
@@ -42,15 +45,22 @@ const UpdateForm = (props) => {
     return true;
   };
 
-  const handleChange = (info) => {
+  const handleChange = (info, type) => {
     const {file: {status, response}} = info;
 
     if (status === 'done') {
       message.success(`上传成功！`, 1).then(() => {
         const {data: {url, path}} = response;
-        setLogoUrl(url ?? undefined);
-        if (path)
-          form.setFieldsValue({siteLogo: path ?? ''});
+        if (type === 'logo') {
+          setLogoUrl(url ?? undefined);
+          if (path)
+            form.setFieldsValue({siteLogo: path ?? ''});
+        } else {
+          setIconUrl(url ?? undefined);
+          if (path)
+            form.setFieldsValue({favicon: path ?? ''});
+        }
+
       });
     } else if (status === 'error') {
       message.error(`上传失败！`, 2).then(()=>{});
@@ -146,7 +156,24 @@ const UpdateForm = (props) => {
             </Form.Item>
             <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
                         beforeUp={(file) => beforeUp(file)}
-                        onChange={(info) => handleChange(info)} />
+                        onChange={(info) => handleChange(info, 'logo')} />
+            </span>
+          </Input.Group>
+        </FormItem>
+        <FormItem label="favicon">
+          <Input.Group compact>
+            <span>
+            <Form.Item
+              style={{
+                width: 'calc(100% - 100px)',
+              }}
+              name="favicon"
+            >
+              <Input hidden/>
+            </Form.Item>
+            <UploadView buttonTitle="点此上传" src={iconUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+                        beforeUp={(file) => beforeUp(file)}
+                        onChange={(info) => handleChange(info, 'icon')} />
             </span>
           </Input.Group>
         </FormItem>
@@ -321,6 +348,7 @@ const UpdateForm = (props) => {
           siteName: values.siteName,
           siteDomain: values.siteDomain,
           siteLogo: values.siteLogo?.indexOf(ossUrl) > -1 ? values.siteLogo.substring(ossUrl.length, values.siteLogo.length) : '',
+          favicon: values.favicon?.indexOf(ossUrl) > -1 ? values.favicon.substring(ossUrl.length, values.favicon.length) : '',
           secondDomain: values.secondDomain,
           siteUrl: values.siteUrl,
           siteTitle: values.siteTitle,

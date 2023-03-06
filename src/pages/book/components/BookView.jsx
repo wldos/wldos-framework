@@ -32,9 +32,9 @@ const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => 
 
 export const imgUploadHandler = async (img, success, failure, form) => {
   if (img.blob()) {
-    const isGt5M = img.blob.size / 1024 / 1024 > 5;
+    const isGt5M = img.blob.size / 1024 / 1024 > 10;
     if (isGt5M) {
-      message.warn('图片不能超过5M, 请压缩后上传');
+      message.warn('图片尺寸超限, 请压缩后上传');
       return;
     }
     const formData = new FormData();

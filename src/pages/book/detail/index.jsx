@@ -58,7 +58,7 @@ const Product = (props) => {
     let res = !params.preview ? await queryProduct({id: params.bookId}) : await previewProduct({id: params.bookId, preview: params.preview});
     let temp;
     if (res && res.data) {
-      await genTdkCrumbs((temp = res.data), dispatch, '详情',  '详情 - ');
+      await genTdkCrumbs((temp = res.data), dispatch, '详情',  '');
       setProduct(res.data);
     }
 
