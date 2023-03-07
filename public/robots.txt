@@ -4,7 +4,6 @@ Disallow: /adm*
 Disallow: /spa*
 Disallow: /use*
 Disallow: /sea*
-Disallow: /info*
 Disallow: /acc*
 Disallow: /404
 Disallow: /*.css$
