@@ -31,7 +31,7 @@ QQ 群：830355512
 
 演示地址：<a href="http://www.wldos.com/user/login?redirect=http%3A%2F%2Fwldos.com%2Fadmin%2Fres%2Fapp">点击前往</a>（官网即演示环境）
 
-###技术说明
+### 技术说明
 语言：Java8、ReactJs17。
 框架：springboot2.7.8（理论支持Java17）。  
 ORM：spring-data-jdbc2.4.7，spring-data是介于spring-data-jpa与jdbc之间的一个友好框架，兼有二者优点，连接池采用boot自带hikari。  
@@ -56,7 +56,7 @@ WLDOS是个软件家族，目前由开发框架、支撑平台和内容管理三
 
 ### 安装教程
 
-####启动后端：
+#### 启动后端：
 1. 后端工程下载到本地，用idea打开项目。<br/>
 2. 安装mysql数据库脚本，生成数据库。 <br/>
    数据库脚本在wldos-web/db下，mysql5.7，数据库用户名、密码见wldos-web/resources/application-dev.properties。 <br/><br/>
@@ -70,7 +70,7 @@ WLDOS是个软件家族，目前由开发框架、支撑平台和内容管理三
    启动项目：    
    mvn -pl com.wldos:wldos-web spring-boot:run。<br/><br/>
 
-####启动前端： <br/>
+#### 启动前端： <br/>
 1.下载前端项目到本地后，打开项目，执行tyarn安装依赖js库（具体安装过程见下面的前端安装）。<br/>
 2.执行npm start启动前端项目。前端访问路径：http://localhost:8000  <br/>
 3.登录。超级管理员admin，密码同名称。
