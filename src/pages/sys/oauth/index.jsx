@@ -3,7 +3,6 @@ import React, { Component } from 'react';
 import { GridContent } from '@ant-design/pro-layout';
 import styles from './index.less';
 import OAuth2Config from "@/pages/sys/oauth/components/OAuth2Config";
-import {connect} from "umi";
 
 const operationTabList = [
   {

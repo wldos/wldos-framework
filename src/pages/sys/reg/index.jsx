@@ -1,7 +1,9 @@
 import React, {useEffect, useState} from 'react';
-import {message} from 'antd';
+import {Card, message} from 'antd';
 import styles from './style.less';
+import style from "@/pages/sys/oauth/index.less";
 import {queryIssueVersion, queryLicense} from "@/pages/sys/reg/service";
+import {GridContent} from "@ant-design/pro-layout";
 
 const License = () => {
   const [licInfo, setLicInfo] = useState({orgName: '', prodName: '', edition: '', version: ''});
@@ -33,6 +35,11 @@ const License = () => {
   };
 
   return (
+    <GridContent>
+      <Card
+        className={style.tabsCard}
+        bordered={false}
+      >
     <div className={styles.main}>
       <div className={styles.desc}>{`产品名称：${licInfo.prodName}`}
       <br/>{`授权组织：${licInfo.orgName}`}<br/>
@@ -44,6 +51,8 @@ const License = () => {
         <a onClick={() => message.info('请手动更新')}>更新产品许可证</a>
       </div>
     </div>
+      </Card>
+    </GridContent>
   );
 };
 
