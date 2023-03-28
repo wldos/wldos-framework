@@ -1,36 +1,64 @@
-import React, { useState } from 'react';
-import {connect, FormattedMessage} from 'umi';
-import { PlusOutlined } from '@ant-design/icons';
-import { Form, Input, Button, Radio, Select, Cascader, DatePicker, InputNumber, TreeSelect, Switch, Checkbox, Upload, Card, } from 'antd';
+import React, {useEffect, useState} from 'react';
+import {Form, Input, InputNumber, Button, Select, Switch, Card, message,} from 'antd';
 import styles from "@/pages/sys/oauth/index.less";
-import {GridContent} from "@ant-design/pro-layout";
+import * as service from "@/pages/sys/config/service";
 
-const { RangePicker } = DatePicker;
-const { TextArea } = Input;
-const SysOptions = ({submitting, dispatch}) => {
-  const [componentDisabled, setComponentDisabled] = useState(true);
-  const onFormLayoutChange = ({ disabled }) => {
-    setComponentDisabled(disabled);
+const SysOptions = () => {
+  const [form] = Form.useForm();
+  const [emailStatus, setEmailStatus] = useState(false);
+
+  const reload = async () => {
+    const res = await service.fetchSysOptions();
+    if (res?.data) {
+      form.setFieldsValue(res.data);
+      // eslint-disable-next-line camelcase
+      const {wldos_platform_user_register_emailaction = false} = res.data;
+      setEmailStatus(wldos_platform_user_register_emailaction);
+    }
+  }
+
+  useEffect(async () => {
+    await reload();
+  }, []);
+
+  const handleFinish = async () => {
+    const values = await form.validateFields();
+
+    const hide = message.loading('正在配置');
+
+    try {
+      await service.configOptions(values);
+      hide();
+      message.success('配置成功').then(() => reload());
+      return true;
+    } catch (error) {
+      hide();
+      message.error('配置失败请重试！');
+      return false;
+    }
   };
+
+  const validateNum = async (rule, value = 0) => {
+    const {required = false, min = 0, max = 0, message: mes = '请输入合适的值'} = rule;
+    if (required && value === undefined) {
+      return Promise.reject(new Error(mes));
+    }
+    if (value > max || value < min) {
+      return Promise.reject(new Error(mes));
+    }
+    return Promise.resolve();
+  };
+
   return (
-    <GridContent>
-      <Card
-        className={styles.tabsCard}
-        bordered={false}
-      >
+      <Card className={styles.tabsCard} bordered={false} >
       <Form
-        labelCol={{
-          span: 4,
-        }}
-        wrapperCol={{
-          span: 14,
-        }}
+        labelCol={{ span: 4, }}
+        wrapperCol={{ span: 14, }}
         layout="horizontal"
-        onValuesChange={onFormLayoutChange}
-        disabled={componentDisabled}
+        form={form}
       >
         <Form.Item
-          name="wldos.platform.domain"
+          name="wldos_platform_domain"
           label="平台根域名"
            rules={[
              {
@@ -44,7 +72,7 @@ const SysOptions = ({submitting, dispatch}) => {
           <Input placeholder="不带www的顶级域名"/>
         </Form.Item>
         <Form.Item
-          name="wldos.req.protocol"
+          name="wldos_req_protocol"
           label="平台请求协议"
           rules={[
             {
@@ -58,17 +86,17 @@ const SysOptions = ({submitting, dispatch}) => {
             <Select.Option value="https">https</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item name="wldos.system.multi-tenancy.switch" label="多租户模式" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" defaultChecked/>
+        <Form.Item name="wldos_system_multitenancy_switch" label="多租户模式" valuePropName="checked">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" />
         </Form.Item>
-        <Form.Item name="wldos.system.multi-domain.switch" label="多站点模式" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" defaultChecked/>
+        <Form.Item name="wldos_system_multidomain_switch" label="多站点模式" valuePropName="checked">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" />
         </Form.Item>
-        <Form.Item name="wldos.file.store.path" label="文件存储路径">
+        <Form.Item name="wldos_file_store_path" label="文件存储路径">
           <Input placeholder="默认留空对应根目录下store目录" />
         </Form.Item>
         <Form.Item
-          name="wldos.platform.adminEmail"
+          name="wldos_platform_adminEmail"
           label="管理员邮箱"
           rules={[
             {
@@ -76,15 +104,19 @@ const SysOptions = ({submitting, dispatch}) => {
               message: '管理员邮箱，最多120个字符！',
               max: 120,
             },
+            {
+              type: 'email',
+              message: '请输入正确格式邮箱',
+            }
           ]}
         >
           <Input placeholder="请输入管理员邮箱"/>
         </Form.Item>
-        <Form.Item name="wldos.cms.comment.audit" label="评论审核" valuePropName="checked">
+        <Form.Item name="wldos_cms_comment_audit" label="评论审核" valuePropName="checked">
           <Switch checkedChildren="开启" unCheckedChildren="关闭" />
         </Form.Item>
         <Form.Item
-          name="wldos.cms.defaultTermTypeId"
+          name="wldos_cms_defaultTermTypeId"
           label="内容默认分类"
           rules={[
             {
@@ -98,93 +130,131 @@ const SysOptions = ({submitting, dispatch}) => {
             <Select.Option value="2">其他</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item label="Chekbox" name="disabled" valuePropName="checked">
-          <Checkbox>Checkbox</Checkbox>
-        </Form.Item>
-        <Form.Item label="Radio">
-          <Radio.Group>
-            <Radio value="apple"> Apple </Radio>
-            <Radio value="pear"> Pear </Radio>
-          </Radio.Group>
-        </Form.Item>
-        <Form.Item label="Select">
-          <Select>
-            <Select.Option value="demo">Demo</Select.Option>
-          </Select>
-        </Form.Item>
-        <Form.Item label="TreeSelect">
-          <TreeSelect
-            treeData={[
-              {
-                title: 'Light',
-                value: 'light',
-                children: [
-                  {
-                    title: 'Bamboo',
-                    value: 'bamboo',
-                  },
-                ],
-              },
-            ]}
-          />
-        </Form.Item>
-        <Form.Item label="Cascader">
-          <Cascader
-            options={[
-              {
-                value: 'zhejiang',
-                label: 'Zhejiang',
-                children: [
-                  {
-                    value: 'hangzhou',
-                    label: 'Hangzhou',
-                  },
-                ],
-              },
-            ]}
-          />
-        </Form.Item>
-        <Form.Item label="DatePicker">
-          <DatePicker />
-        </Form.Item>
-        <Form.Item label="RangePicker">
-          <RangePicker />
-        </Form.Item>
-        <Form.Item label="InputNumber">
+        <Form.Item
+          name="wldos_cms_content_maxLength"
+          label="单篇内容最大长度"
+          rules={[
+            {
+              required: true,
+              message: '请设置单篇发布最长篇幅！',
+            },
+            {
+              required: true,
+              min: 2000,
+              max: 33031,
+              message: '单个发布内容最多33031字符，最少2000字符',
+              validator: async (rule, value) => validateNum(rule, value),
+            },
+          ]}
+        >
           <InputNumber />
         </Form.Item>
-        <Form.Item label="TextArea">
-          <TextArea rows={4} />
+        <Form.Item
+          name="wldos_cms_tag_maxTagNum"
+          label="单个发布最多设置几个标签"
+          rules={[
+            {
+              required: true,
+              message: '请设置单个发布允许添加的标签个数！',
+            },
+            {
+              required: true,
+              min: 1,
+              max: 5,
+              message: '单个发布最多5个标签',
+              validator: async (rule, value) => validateNum(rule, value),
+            },
+          ]}
+        >
+          <InputNumber />
         </Form.Item>
-        <Form.Item label="Switch" valuePropName="checked">
-          <Switch />
+        <Form.Item
+          name="wldos_cms_tag_tagLength"
+          label="标签最长字符数"
+          rules={[
+            {
+              required: true,
+              message: '请设置标签最长字符数（每3个字符代表一个汉字）！',
+            },
+            {
+              required: true,
+              min: 3,
+              max: 30,
+              message: '标签字符数3到30位',
+              validator: async (rule, value) => validateNum(rule, value),
+            },
+          ]}
+        >
+          <InputNumber />
         </Form.Item>
-        <Form.Item label="Upload" valuePropName="fileList">
-          <Upload action="/upload.do" listType="picture-card">
-            <div>
-              <PlusOutlined />
-              <div
-                style={{
-                  marginTop: 8,
-                }}
-              >
-                Upload
-              </div>
-            </div>
-          </Upload>
+        <Form.Item name="wldos_platform_user_register_emailaction" label="注册是否开启邮箱激活" valuePropName="checked">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" onChange={(e) => setEmailStatus(e)}/>
         </Form.Item>
+        {emailStatus && (<><Form.Item
+          name="spring_mail_host"
+          label="发件服务器(smtp)"
+          rules={[
+            {
+              required: true,
+              message: '发件服务器(smtp)，最多60个字符！',
+              max: 60,
+            },
+          ]}
+        >
+          <Input placeholder="请设置发件服务器(smtp.xx.com)"/>
+        </Form.Item>
+        <Form.Item
+          name="spring_mail_username"
+          label="发件用户名"
+          rules={[
+            {
+              required: true,
+              message: '发件用户名，最多50个字符！',
+              max: 50,
+            },
+          ]}
+        >
+          <Input placeholder="请输入发件用户名"/>
+        </Form.Item>
+        <Form.Item
+          name="spring_mail_password"
+          label="发件密码"
+          rules={[
+            {
+              required: true,
+              message: '发件密码，最多120个字符！',
+              max: 120,
+            },
+          ]}
+        >
+          <Input placeholder="请输入发件密码"/>
+        </Form.Item>
+        <Form.Item
+          name="wldos_mail_fromMail_addr"
+          label="发件邮箱地址"
+          rules={[
+            {
+              required: true,
+              message: '发件邮箱地址，最多120个字符！',
+              max: 120,
+            },
+            {
+              type: 'email',
+              message: '请输入正确格式邮箱',
+            }
+          ]}
+        >
+          <Input placeholder="请设置发件邮箱地址"/>
+        </Form.Item></>)}
         <Form.Item>
-          <Button htmlType="submit" type="primary">
+          <Button htmlType="submit" type="primary" onClick={() => handleFinish()}>
             保存配置
           </Button>
         </Form.Item>
       </Form>
       </Card>
-    </GridContent>
   );
 };
 
-export default connect(({loading}) => ({
-  submitting: loading.effects['options/submitOptions'],
-}))(SysOptions);
+export default SysOptions;
 

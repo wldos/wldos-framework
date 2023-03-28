@@ -3,8 +3,8 @@ import config from '@/utils/config';
 
 const { prefix } = config;
 
-export async function fakeSubmitForm(params) {
-  return request('/api/forms', {
+export async function configOptions(params) {
+  return request(`${prefix}/system/options/config`, {
     method: 'POST',
     data: params,
   });
@@ -12,7 +12,7 @@ export async function fakeSubmitForm(params) {
 export async function getOrgList() {
   return request(`${prefix}/admin/sys/org/platOrg`);
 }
-export async function getSysOptions() {
-  return request(`${prefix}/admin/sys/options`);
+export async function fetchSysOptions() {
+  return request(`${prefix}/system/options`);
 }
 
