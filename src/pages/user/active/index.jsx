@@ -1,8 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {verifyUser} from "@/pages/user/active/service";
 import {message} from "antd";
-import {history} from "umi";
-import {getPageQuery} from "@/utils/utils";
+import {redirect} from "@/utils/utils";
 
 const ActiveUser = (props) => {
   const {
@@ -22,34 +21,14 @@ const ActiveUser = (props) => {
         return;
       }
 
-      message.success(news).then(
-        () => {
-          const urlParams = new URL(window.location.href);
-          const query = getPageQuery();
-
-          let {redirect} = query;
-
-          if (redirect) {
-            const redirectUrlParams = new URL(redirect);
-
-            if (redirectUrlParams.origin === urlParams.origin) {
-              redirect = redirect.substr(urlParams.origin.length);
-
-              if (redirect.match(/^\/.*#/)) {
-                redirect = redirect.substr(redirect.indexOf('#') + 1);
-              }
-            } else {
-              window.location.href = '/';
-            }
-          }
-
-          history.replace(redirect || '/');
-      });
+      message.success(news).then(() => redirect());
     }
   }, []);
 
   return (
-    <div align='center'>actStatus && {actStatus === 'ok' ? '激活成功，自动跳转中……' : '激活失败，请重新激活'}</div>
+    <div align='center'>{actStatus && actStatus === 'ok' ? '激活成功，自动跳转中……' : '激活失败或失效，尝试跳转……'}<br/>
+    <a href="#" onClick={() => redirect()}>手动跳转</a>
+    </div>
   );
 };
 

@@ -5,9 +5,9 @@ import styles from './style.less';
 import {mailist} from "@/pages/user/register-result/maillist";
 
 const actions = (location) => {
-    const account = location.state ? location.state.account : 'support@zhiletu.com';
+    const account = location.state?.account?? 'support@zhiletu.com';
     const mail = account.indexOf('@') > -1 ? account.substring(account.indexOf('@') + 1) : 'zhiletu.com';
-    const target = mailist[mail] || 'https://www.zhiletu.com';
+    const target = mailist[mail] || 'https://www.wldos.com';
     return (
         <div className={styles.actions}>
             <a href={target} target="_blank" rel="noreferrer">
@@ -37,7 +37,7 @@ const RegisterResult = ({location}) => {
                     <FormattedMessage
                         id="userRegister-result.register-result.msg"
                         values={{
-                            email: location.state ? location.state.account : 'support@zhiletu.com',
+                            email: location.state?.account?? 'support@zhiletu.com',
                         }}
                     />
                 </div>

@@ -13,7 +13,7 @@ import ProForm, {
 } from '@ant-design/pro-form';
 import {connect, FormattedMessage, history, useIntl, Link} from 'umi';
 import styles from './index.less';
-import {encryptByAES, getPageQuery} from "@/utils/utils";
+import {encryptByAES, redirect} from "@/utils/utils";
 import VerifyCode from "@/pages/user/components/VerifyCode";
 import {queryCurrent} from "@/services/user";
 import {checkCaptcha, queryCaptchaMobile} from "@/services/login";
@@ -55,29 +55,7 @@ const Login = (props) => {
         return;
       }
 
-      message.success('当前用户已登录！').then(
-        () => {
-          const urlParams = new URL(window.location.href);
-          const params = getPageQuery();
-
-          let {redirect} = params;
-
-          if (redirect) {
-            const redirectUrlParams = new URL(redirect);
-
-            if (redirectUrlParams.origin === urlParams.origin) {
-              redirect = redirect.substr(urlParams.origin.length);
-
-              if (redirect.match(/^\/.*#/)) {
-                redirect = redirect.substr(redirect.indexOf('#') + 1);
-              }
-            } else {
-              window.location.href = '/';
-            }
-          }
-
-          history.replace(redirect || '/');
-      });
+      message.success('当前用户已登录！').then(() => redirect());
     }
   }, []);
 

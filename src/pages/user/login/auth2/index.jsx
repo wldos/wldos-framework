@@ -2,7 +2,7 @@ import React, {useEffect} from 'react';
 import {connect, history} from 'umi';
 import {message} from "antd";
 import {queryCurrent} from "@/services/user";
-import {getPageQuery} from "@/utils/utils";
+import {redirect} from "@/utils/utils";
 
 const Auth2Login = (props) => {
   const {userLogin = {}, submitting, match: {params = {},},
@@ -30,29 +30,7 @@ const Auth2Login = (props) => {
         return;
       }
 
-      message.success('当前用户已登录！').then(
-        () => {
-          const urlParams = new URL(window.location.href);
-          const queryParams = getPageQuery();
-
-          let {redirect} = queryParams;
-
-          if (redirect) {
-            const redirectUrlParams = new URL(redirect);
-
-            if (redirectUrlParams.origin === urlParams.origin) {
-              redirect = redirect.substr(urlParams.origin.length);
-
-              if (redirect.match(/^\/.*#/)) {
-                redirect = redirect.substr(redirect.indexOf('#') + 1);
-              }
-            } else {
-              window.location.href = '/';
-            }
-          }
-
-          history.replace(redirect || '/');
-        });
+      message.success('当前用户已登录！').then(() => redirect());
       return;
     }
 

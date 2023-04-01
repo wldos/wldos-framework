@@ -1,11 +1,23 @@
 import React, {useEffect, useState} from 'react';
-import {Form, Input, InputNumber, Button, Select, Switch, Card, message,} from 'antd';
+import {
+  Form,
+  Input,
+  InputNumber,
+  Button,
+  Select,
+  Switch,
+  Card,
+  message,
+  TreeSelect,
+} from 'antd';
 import styles from "@/pages/sys/oauth/index.less";
 import * as service from "@/pages/sys/config/service";
+import {queryLayerCategory} from "@/pages/sys/category/service";
 
 const SysOptions = () => {
   const [form] = Form.useForm();
   const [emailStatus, setEmailStatus] = useState(false);
+  const [treeData, setTreeData] = useState([]);
 
   const reload = async () => {
     const res = await service.fetchSysOptions();
@@ -19,6 +31,11 @@ const SysOptions = () => {
 
   useEffect(async () => {
     await reload();
+
+    const res = await queryLayerCategory();
+    if (res?.data) {
+      setTreeData(res.data);
+    }
   }, []);
 
   const handleFinish = async () => {
@@ -38,6 +55,17 @@ const SysOptions = () => {
     }
   };
 
+  const validateNonRoot = async (rule, value = 0) => {
+    const {required = false, root = 0, message: mes = '请输入合适的值'} = rule;
+    if (required && value === undefined) {
+      return Promise.reject(new Error(mes));
+    }
+    if (root === value) {
+      return Promise.reject(new Error(mes));
+    }
+    return Promise.resolve();
+  };
+
   const validateNum = async (rule, value = 0) => {
     const {required = false, min = 0, max = 0, message: mes = '请输入合适的值'} = rule;
     if (required && value === undefined) {
@@ -47,6 +75,20 @@ const SysOptions = () => {
       return Promise.reject(new Error(mes));
     }
     return Promise.resolve();
+  };
+
+  const tProps = {
+    treeData,
+    treeDefaultExpandAll: true,
+    allowClear: true,
+    treeLine: true,
+    placeholder: '请选择',
+    style: {
+      width: '100%',
+    },
+    showSearch: true,
+    treeNodeFilterProp: 'title',
+    dropdownStyle: { maxHeight: 400, overflow: 'auto'},
   };
 
   return (
@@ -123,12 +165,15 @@ const SysOptions = () => {
               required: true,
               message: '请选择默认分类！',
             },
+            {
+              required: true,
+              root: 0,
+              message: '不能设置为根分类',
+              validator: async (rule, value) => validateNonRoot(rule, value),
+            }
           ]}
         >
-          <Select placeholder="请选择默认分类">
-            <Select.Option value="1">未分类</Select.Option>
-            <Select.Option value="2">其他</Select.Option>
-          </Select>
+          <TreeSelect {...tProps} />
         </Form.Item>
         <Form.Item
           name="wldos_cms_content_maxLength"

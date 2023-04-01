@@ -219,3 +219,26 @@ export const wldosHeader = (seo) => {
     <link rel="icon" href={seo.favicon} type="image/x-icon"/>
   </Helmet>
 )};
+
+export const redirect = () => {
+  const urlParams = new URL(window.location.href);
+  const query = getPageQuery();
+
+  let {redirect: _redirect} = query;
+
+  if (_redirect) {
+    const redirectUrlParams = new URL(_redirect);
+
+    if (redirectUrlParams.origin === urlParams.origin) {
+      _redirect = _redirect.substr(urlParams.origin.length);
+
+      if (_redirect.match(/^\/.*#/)) {
+        _redirect = _redirect.substr(_redirect.indexOf('#') + 1);
+      }
+    } else {
+      window.location.href = '/';
+    }
+  }
+
+  history.replace(_redirect || '/');
+};
