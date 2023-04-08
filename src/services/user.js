@@ -24,3 +24,14 @@ export async function querySiteSlogan() {
 export async function queryNotices() { // @Todo 消息提醒下一步实现
   return [];
 }
+export async function fetchRoutes() {
+  return request(`${prefix}/user/routes`);
+}
+export async function isAuth(params) {
+  return request(`${prefix}/user/route`, {
+    params
+  });
+}
+export async function fetchDynRoutes() {
+  return request(`${prefix}/user/dynamite`);
+}

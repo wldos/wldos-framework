@@ -4,8 +4,8 @@ import React, {useEffect, useRef, useState} from 'react';
 import {FooterToolbar, PageContainer} from '@ant-design/pro-layout';
 import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
-import CreateForm from './components/CreateForm';
-import UpdateForm from './components/UpdateForm';
+import CreateForm from '../components/CreateForm';
+import UpdateForm from '../components/UpdateForm';
 import {
   addEntity, addSimpleEntity,
   getAppList, getMenuTree,
@@ -14,7 +14,7 @@ import {
   removeEntity,
   removeEntitys,
   updateEntity
-} from './service';
+} from '../service';
 import SimpleForm from "@/pages/sys/res/components/SimpleForm";
 import {queryLayerCategory} from "@/pages/sys/category/service";
 import {queryEnumResource, queryEnumTemplate} from "@/services/enum";

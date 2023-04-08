@@ -41,6 +41,7 @@ const BasicLayout = (props) => {
   const [isHome, setHome] = useState(false);
   const closeBread = true;
   /**
+   * 菜单和路由的区别在于：路由表示请求资源的路径，菜单表示功能的路径，路由包括前端路由(组件)和后端路由(api)，先有路由后有菜单，控制路由权限包括前后端两个方面，所有路由权限和菜单权限都统一在后端定制
    * 因为权限已经在后端过滤，返回的都是有权限菜单，不必检查权限。（要求：除动态路由外，静态路由应该和菜单url相同，操作权限在API侧判断，主要包括数据权限和角色权限，数据权限发生在域、业务类型、租户、组织的边界）
    */
   const menuHandle = (menus) =>
@@ -52,7 +53,8 @@ const BasicLayout = (props) => {
     }));
 
   const menuDataRef = useRef([]);
-  // 用户刚打开网站，应该是游客，触发请求，后台判断header中的token
+  // 用户刚打开网站，应该是游客，触发请求，后台判断header中的token,此处进行权限校验，通过才渲染，@todo 权限校验提升到app.js/render方法，在render获取当前用户的权限数据
+  // 根据location 和 menuData确定是否有菜单权限，无权限返回不渲染，根据按钮权限确定页面上某个按钮是否有操作权限，根据按钮权限简化为不可见即不可操作
   useEffect(() => {
     if (dispatch) {
       dispatch({
@@ -65,7 +67,7 @@ const BasicLayout = (props) => {
   }, []);
 
   useEffect(() => { // 获取域信息
-    setHome(location.pathname === getHome());
+    setHome(location.pathname === getHome()); // 首页，根据相关参数执行重定向操作
     if (site) {
       const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo, favicon} = site;
       const pageDesc = siteTitle ? ` - ${siteName}` : '';

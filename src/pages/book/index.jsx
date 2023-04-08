@@ -28,8 +28,9 @@ class Book extends Component {
     window.addEventListener('resize', this.resize);
     this.resize();
     this.query();
-    if (this.props.match)
-      localStorage.setItem('bookUrl', this.props.match.url);
+    if (this.props.location)
+      localStorage.setItem('bookUrl', this.props.location.pathname);
+
   }
 
   componentWillUnmount() {
@@ -38,7 +39,6 @@ class Book extends Component {
 
   query = () => {
     const {dispatch, match: {path, params}} = this.props;
-
     if (path === '/space/book') {
       this.queryBooks(dispatch, params, (res) => {
         const {data: {rows = [],},} = res;
@@ -226,13 +226,14 @@ class Book extends Component {
       categories,
       tagData,
       match,
+      location,
     } = this.props;
 
     const {mode, modalVisible} = this.state;
-
-    if (match?.url !== localStorage?.getItem('bookUrl')) {
+    const {pathname: url} = location;
+    if (url && url !== localStorage?.getItem('bookUrl')) {
       this.query();
-      localStorage.setItem('bookUrl', match.url);
+      localStorage.setItem('bookUrl', url);
     }
 
     return (

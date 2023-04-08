@@ -3,6 +3,7 @@ import { connect } from 'umi';
 import Product from "@/pages/home/components/Product";
 import Archives from "@/pages/home/components/Archives";
 import Category from "@/pages/home/components/Category";
+import Admin from "@/pages/dashboard/monitor";
 
 const Index = (props) => {
   const {match: {params: {slugCategory, page}, url : pageUrl, }, route,} = props;
@@ -10,11 +11,11 @@ const Index = (props) => {
   const {category, module} = route && route['/'] || {};
 
   const state = {slugTerm: category?? slugCategory, url: '/', pageUrl, page};
-
   const moduleMap = {
     'product': <Product {...state} />,
     'category': <Category {...state} />,
     'archives': <Archives {...state} count={8} pageName="product" />,
+    'admin': <Admin />,
   };
 
   const body = module && moduleMap[module];
