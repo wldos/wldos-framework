@@ -21,7 +21,6 @@ const InfoList = (props) => {
     pubType,
     categoryList, tagData,
   } = props;
-  console.log('categoryList=', categoryList, tagData);
   const path = !id ? url : `/info-author/${id}.html`;
 
   useEffect(async () => {

@@ -5,7 +5,6 @@ const ProductCategory = (props) => {
   const {
     match: {params: { slugCategory}, url}
   } = props;
-  console.log('catggggg', slugCategory);
   return (
     <Products
       url={url}

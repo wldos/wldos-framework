@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'umi';
+import {connect, history} from 'umi';
 import Product from "@/pages/home/components/Product";
 import Archives from "@/pages/home/components/Archives";
 import Category from "@/pages/home/components/Category";
@@ -17,6 +17,11 @@ const Index = (props) => {
     'archives': <Archives {...state} count={8} pageName="product" />,
     'admin': <Admin />,
   };
+
+  if (module === 'admin') {
+    history.push('/admin/sys');
+    return (<></>);
+  }
 
   const body = module && moduleMap[module];
 

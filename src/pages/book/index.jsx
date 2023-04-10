@@ -28,9 +28,8 @@ class Book extends Component {
     window.addEventListener('resize', this.resize);
     this.resize();
     this.query();
-    if (this.props.location)
-      localStorage.setItem('bookUrl', this.props.location.pathname);
-
+    if (this.props.match)
+      localStorage.setItem('bookUrl', this.props.match.url);
   }
 
   componentWillUnmount() {
@@ -202,12 +201,11 @@ class Book extends Component {
         termTypeIds: bookInfo.termTypeIds,
       });
       const { id, error }= res?.data || {};
-
       if (!id) {
         message.error(error?? '信息保存异常').then();
         return false;
       }
-      this.query(this.props.dispatch, {path: '/space/book'});
+      history.push('/space/book');
       hide();
       message.success('创建成功');
       return true;
@@ -226,14 +224,13 @@ class Book extends Component {
       categories,
       tagData,
       match,
-      location,
     } = this.props;
 
     const {mode, modalVisible} = this.state;
-    const {pathname: url} = location;
-    if (url && url !== localStorage?.getItem('bookUrl')) {
+
+    if (match?.url !== localStorage?.getItem('bookUrl')) {
       this.query();
-      localStorage.setItem('bookUrl', url);
+      localStorage.setItem('bookUrl', match.url);
     }
 
     return (
@@ -279,7 +276,6 @@ class Book extends Component {
             const success = await this.addBook(value);
 
             if (success) {
-
               this.setModalVisible(false);
             }
           }}

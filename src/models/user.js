@@ -36,10 +36,11 @@ const UserModel = {
 
     * fetchCurrent(_, {call, put}) {
       const response = yield call(service.queryCurrent);
+      const dyn = yield call(service.fetchDynRoutes);
       if (response && response.data) {
         yield put({
           type: 'saveCurrentUser',
-          payload: response.data,
+          payload: {...response.data, route: dyn?.data},
         }); // 登录成功，记录用户信息
       } else {
         yield put({

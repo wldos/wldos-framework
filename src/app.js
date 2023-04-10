@@ -1,5 +1,6 @@
-import {fetchDynRoutes, isAuth} from "@/services/user";
+import { isAuth} from "@/services/user";
 import {history} from 'umi';
+
 /*
 let extraRoutes = [];
 
@@ -43,7 +44,28 @@ const mergeRoutes = (routeData = []) => {
   });
 }; */
 
-let dynamicRoute; // 后台获取的动态路由配置：{path: {module/*后端处理好的路由*/, category前端处理的一些参数}}
+/*
+let dynamicRoute; // 后台获取的动态路由配置：{path: {module后端处理好的路由, category前端处理的一些参数}}
+// 首页模板，其他模板请自行定制
+const moduleDyn = ({module, category, slugCategory, url: pageUrl, page}) => {
+  const state = {slugTerm: category?? slugCategory, url: '/', pageUrl, page};
+  const moduleMap = {
+    'product': <Product {...state} />,
+    'category': <Category {...state} />,
+    'archives': <Archives {...state} count={8} pageName="product" />,
+    'admin': <Admin />,
+  }
+
+  if (module === 'admin') {
+    history.push('/admin/sys');
+    return (<></>);
+  }
+
+  const body = module && moduleMap[module];
+
+  return (<>{body || ''}</>);
+};
+
 
 const modifyRoutes = (routeData = [], dynConf = {}) => {
   if (!Array.isArray(routeData)) return [];
@@ -53,10 +75,12 @@ const modifyRoutes = (routeData = [], dynConf = {}) => {
     const { path, dynamic } = route;
     if (path && dynamic) {
       const redirectRoute = dynConf[path];
+      const {module, category} = redirectRoute;
+      if (module) {
 
-      if (redirectRoute)
         // eslint-disable-next-line no-param-reassign,global-require,import/no-dynamic-require
-        routeData[i] = {...route, redirect: redirectRoute.module};
+        routeData[i] = {...route, component: moduleDyn(module, category, null, null, null)};
+      }
     }
 
     if (route.routes) {
@@ -69,7 +93,7 @@ const modifyRoutes = (routeData = [], dynConf = {}) => {
 
 export function patchRoutes({routes = []}) {
   modifyRoutes(routes, dynamicRoute);
-  /*
+
   console.log('patchRoutes原路由：', routes);
 
   if(extraRoutes){
@@ -81,8 +105,8 @@ export function patchRoutes({routes = []}) {
     // console.log('合并后路由：',routes);
   }
   console.log('patchRoutes==rest===', rest);
-  */
-}
+} */
+/*
 
 export function render(oldRender) {
   fetchDynRoutes().then((res) => {
@@ -91,7 +115,7 @@ export function render(oldRender) {
     oldRender();
   });
 
-  /*
+
   // 渲染之前做权限校验
    fetchRoutes().then((res) => {
 
@@ -106,8 +130,8 @@ export function render(oldRender) {
        redirect();
        oldRender()
      }
-   }); */
-}
+   });
+} */
 
 export function onRouteChange({ location }) {
   const {pathname} = location;
