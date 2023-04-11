@@ -2,8 +2,8 @@
 @import '../../../utils/utils.less';
 
 .contact {
-  border: 1px #fF0000 solid;
-  color: #fF0000;
+  border: 1px #f00 solid;
+  color: #f00;
   padding: 3px 10px;
   font-size: 12px;
   margin-left: 10px;
@@ -20,12 +20,12 @@
   overflow: hidden;
   .number {
     font-weight: bold;
-    color: #FF4466;
+    color: #F46;
     font-size: 18px;
   }
   :global {
     .ant-row {
-      margin: 0!important;
+      margin: 0 !important;
     }
   }
 }
@@ -81,6 +81,10 @@
       white-space: pre-wrap;
       text-overflow: unset;
     }
+
+    span.ant-typography-ellipsis-single-line {
+      width: fit-content !important;
+    }
   }
 }
 
@@ -97,7 +101,7 @@
   overflow: hidden;
   :global {
     .ant-row {
-      margin: 0!important;
+      margin: 0 !important;
     }
   }
 }
