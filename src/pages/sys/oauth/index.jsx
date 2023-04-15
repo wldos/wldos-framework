@@ -68,17 +68,15 @@ class OAuth extends Component {
   render() {
     const { oauthType } = this.state;
     return (
-      <GridContent>
-        <Card
-          className={styles.tabsCard}
-          bordered={false}
-          tabList={operationTabList}
-          activeTabKey={oauthType}
-          onTabChange={this.onTabChange}
-        >
-          {this.renderChildrenByTabKey(oauthType)}
-        </Card>
-      </GridContent>
+      <Card
+        className={styles.tabsCard}
+        bordered={false}
+        tabList={operationTabList}
+        activeTabKey={oauthType}
+        onTabChange={this.onTabChange}
+      >
+        {this.renderChildrenByTabKey(oauthType)}
+      </Card>
     );
   }
 }

@@ -11,6 +11,7 @@ import {
 import Mobile from "@/pages/account/settings/components/Mobile";
 import Email from "@/pages/account/settings/components/Email";
 import SecQuest from "@/pages/account/settings/components/SecQuest";
+import {fetchEncryptKey} from "@/services/login";
 
 const passwordStrength = {
   strong: (
@@ -31,8 +32,8 @@ const passwordStrength = {
 };
 
 const changePasswd = async (values) => {
-  const {username, oldPasswd, id, password, confirm} = values;
-  const aesPassword = encryptByAES(username, oldPasswd);
+  const {username, oldPasswd, id, password, confirm, encryptKey} = values;
+  const aesPassword = encryptByAES(oldPasswd, encryptKey);
 
   try {
     const res = await updatePasswd({

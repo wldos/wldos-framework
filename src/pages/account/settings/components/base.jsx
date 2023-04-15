@@ -10,7 +10,7 @@ import wldosStorage from "@/utils/wldostorage";
 import {guest} from "@/utils/request";
 import Cropper from "react-cropper";
 import 'cropperjs/dist/cropper.css';
-import {getDomain} from "@/utils/utils";
+import {getDomain, headerFix} from "@/utils/utils";
 
 const {Option} = Select;
 
@@ -118,10 +118,7 @@ class BaseView extends Component {
     return {
       // multiple: true,
       accept: '.jpg,.png,.gif,.jpeg,.bmp',
-      headers: {
-        'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
-        'domain-wldos': getDomain(),
-      },
+      headers: headerFix,
     };
   };
 

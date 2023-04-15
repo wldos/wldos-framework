@@ -16,7 +16,7 @@ import styles from './index.less';
 import {encryptByAES, redirect} from "@/utils/utils";
 import VerifyCode from "@/pages/user/components/VerifyCode";
 import {queryCurrent} from "@/services/user";
-import {checkCaptcha, queryCaptchaMobile} from "@/services/login";
+import {checkCaptcha, fetchEncryptKey, queryCaptchaMobile} from "@/services/login";
 import qq from "@/assets/qq-icon.svg";
 import wb from "@/assets/weibo-icon.svg";
 import wx from "@/assets/weixin-icon.svg";
@@ -41,6 +41,7 @@ const Login = (props) => {
   const [code, setCode] = useState(undefined);
   const [mobileIsNull, setMobileStatus] = useState(true);
   const [uuid, setUuid] = useState('');
+  const [encryptKey, setEncryptKey] = useState('');
   const intl = useIntl();
 
   useEffect(async () => { // 用于登录后再次访问登录页
@@ -65,20 +66,27 @@ const Login = (props) => {
       }
   }, [submitting]);
 
-  const handleSubmit = (values) => {
+  useEffect(async () => {
+    const res = await fetchEncryptKey();
+    if (res?.data) {
+      setEncryptKey(res.data);
+    }
+  }, []);
+
+  const handleSubmit = (values, encryptKey) => {
     if (verify !== 'ok') {
       return;
     }
     const {dispatch} = props;
     const {username, password, verifyCode, mobile, captcha} = values;
     if (loginType === 'mobile') {
-      const aesPassword = encryptByAES(mobile, captcha);
+      const aesPassword = encryptByAES(captcha, encryptKey);
       dispatch({
         type: 'login/mobile',
         payload: {...values, password: aesPassword, type, mobile, captcha},
       });
     } else {
-      const aesPassword = encryptByAES(username, password);
+      const aesPassword = encryptByAES(password, encryptKey);
       dispatch({
         type: 'login/login',
         payload: {...values, password: aesPassword, type, verifyCode: `${verifyCode}${code}`},
@@ -123,7 +131,7 @@ const Login = (props) => {
           },
         }}
         onFinish={async (values) => {
-          await handleSubmit(values);
+          await handleSubmit(values, encryptKey);
           return Promise.resolve();
         }}
       >

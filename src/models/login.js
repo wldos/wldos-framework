@@ -14,7 +14,7 @@ const Model = {
   effects: {
     * login({payload}, {call, put}) {
       const response = yield call(service.accountLogin, payload);
-      if (response && response.data && response.data.status === 'ok') {
+      if (response?.data?.status === 'ok') {
         const news = response.data.news || '🎉 🎉 🎉  登录成功！';
         yield put({
           type: 'changeLoginStatus',

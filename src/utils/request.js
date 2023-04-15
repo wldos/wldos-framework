@@ -1,8 +1,7 @@
 import {extend} from 'umi-request';
 import {notification} from 'antd';
 import {clearAuthority, setAuthority} from "@/utils/authority";
-import wldosStorage from "@/utils/wldostorage";
-import {getDomain, getPageQuery} from "@/utils/utils";
+import {getPageQuery, headerFix, guest} from "@/utils/utils";
 import {history} from "umi";
 import {stringify} from "querystring";
 
@@ -10,8 +9,6 @@ import {stringify} from "querystring";
  * request 网络请求工具
  * 更详细的 api 文档: https://github.com/umijs/umi-request
  */
-const guest = "guest";
-
 const codeMessage = {
   200: '服务器成功返回请求的数据。',
   201: '新建或修改数据成功。',
@@ -94,9 +91,8 @@ const request = (url, params) => {
   const {method = 'GET'} = params || {};
   const options = {
     method,
-    headers: {
-      'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
-      'domain-wldos': getDomain(),
+    headers: { // umi-request默认Content-Type为application/json，此处省略。
+      ...headerFix,
       Accept: '*/*',
     },
   };

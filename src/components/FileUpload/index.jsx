@@ -6,7 +6,7 @@ import React from "react";
 import config from "@/utils/config";
 import wldosStorage from "@/utils/wldostorage";
 import {guest} from "@/utils/request";
-import {getDomain} from "@/utils/utils";
+import {getDomain, headerFix} from "@/utils/utils";
 
 const {prefix} = config;
 
@@ -47,10 +47,7 @@ export const upParams = (width, height) => {
   const params = {
     // multiple: true,
     accept: '.jpg,.png,.gif,.jpeg,.bmp', // @todo 后期从后台配置获取，由后台驱动
-      headers: {
-    'X-CU-AccessToken-WorldOS': wldosStorage.get('accessToken') || guest,
-      'domain-wldos': getDomain(),
-  },
+    headers: headerFix,
   };
 
   return !width ? params : {...params, params: {width, height}};

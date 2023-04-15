@@ -1,7 +1,8 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Button, Form, Input, Modal} from 'antd';
 import styles from "@/pages/user/register/style.less";
 import {useIntl} from "umi";
+import {fetchEncryptKey} from "@/services/login";
 
 const FormItem = Form.Item;
 
@@ -19,6 +20,7 @@ const PasswdChange = (props) => {
   const intl = useIntl();
   const [visible, setVisible] = useState(false);
   const [popover, setPopover] = useState(false);
+  const [encryptKey, setEncryptKey] = useState('');
 
   const confirmDirty = false;
   const {
@@ -28,6 +30,13 @@ const PasswdChange = (props) => {
     values,
     hideOld,
   } = props;
+
+  useEffect(async () => {
+    const res = await fetchEncryptKey();
+    if (res?.data) {
+      setEncryptKey(res.data);
+    }
+  }, []);
 
   const handleNext = async () => {
     const fieldsValue = await form.validateFields();
@@ -152,11 +161,11 @@ const PasswdChange = (props) => {
     );
   };
 
-  const renderFooter = () => {
+  const renderFooter = (encryptKey) => {
 
     return (
       <>
-        <Button onClick={() => handleModalVisible(false, values)}>取消</Button>
+        <Button onClick={() => handleModalVisible(false, {...values, encryptKey})}>取消</Button>
         <Button type="primary" onClick={() => handleNext()}>提交</Button>
       </>
     );
@@ -171,7 +180,7 @@ const PasswdChange = (props) => {
       destroyOnClose
       title="修改密码"
       visible={modalVisible}
-      footer={renderFooter()}
+      footer={renderFooter(encryptKey)}
       onCancel={() => handleModalVisible()}
     >
       <Form

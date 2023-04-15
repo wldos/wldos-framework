@@ -3,12 +3,13 @@ import {matchRoutes} from "react-router-config";
 import {history} from "umi";
 import AvatarList from "@/components/AvatarList";
 import React from "react";
-import * as CryptoJS from "crypto-js/crypto-js";
 import {Typography} from "antd";
 import styles from "@/pages/book/detail/style.less";
 import {Helmet} from "react-helmet";
+import {JSEncrypt} from "jsencrypt";
+import wldosStorage from "@/utils/wldostorage";
+export const guest = "guest";
 
-/* eslint no-useless-escape:0 import/prefer-default-export:0 */
 const reg = /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
 export const isUrl = (path) => reg.test(path);
 
@@ -177,18 +178,11 @@ export const genAvatars = (id = '', members = []) => {
   }
   return temp;
 };
-
-export const encryptByAES = (un, ps) => {
-  const now = new Date();
-  const day = now.getDate() < 10 ? `0${now.getDate()}` : now.getDate();
-  const firstName = JSON.parse(JSON.stringify(un)).charAt(0);
-  const secondName = JSON.parse(JSON.stringify(un)).charAt(1);
-  const key = `${firstName}WLDOS-SYSTEM${secondName}${day}`;
-  const keyHex = CryptoJS.enc.Utf8.parse(key);
-  const encrypted = CryptoJS.AES.encrypt(ps, keyHex, {
-    mode: CryptoJS.mode.ECB,
-    padding: CryptoJS.pad.Pkcs7
-  });
+// AES加密用户密码(其实是RSA)
+export const encryptByAES = (ps, encryptKey) => {
+  const enc = new JSEncrypt();
+  enc.setPublicKey(encryptKey);
+  const encrypted = enc.encrypt(ps);
   return encrypted.toString();
 };
 // 下拉列表转枚举对象
@@ -241,4 +235,8 @@ export const redirect = () => {
   }
 
   history.replace(_redirect || '/');
+};
+export const headerFix = {
+  'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
+  'domain-wldos': getDomain(),
 };
