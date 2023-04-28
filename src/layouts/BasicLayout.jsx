@@ -36,6 +36,7 @@ const BasicLayout = (props) => {
     loading,
     settings,
   } = props;
+
   const [seo, setSeo] = useState({title: '', keywords: '', description: '', logo: '', favicon: '', crumbs: []});
   const [collapsed, setCollapsed] = useState(false);
   const [isHome, setHome] = useState(false);
@@ -67,20 +68,22 @@ const BasicLayout = (props) => {
   }, []);
 
   useEffect(() => { // 获取域信息
-    setHome(location.pathname === getHome()); // 首页，根据相关参数执行重定向操作
+    const homeFlag = location.pathname === getHome();
+
     if (site) {
       const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo, favicon} = site;
       const pageDesc = siteTitle ? ` - ${siteName}` : '';
       // 定义seo标签，首页取默认配置，内容页需要传递
       setSeo({
         // eslint-disable-next-line no-nested-ternary
-        title: isHome ? (siteTitle?? '') : (tdk.title ? `${tdk.title}${pageDesc}` : ''),
-        keywords: isHome ? siteKeyword : tdk.keywords || siteKeyword,
-        description: isHome ? siteDescription : tdk.description || siteDescription,
+        title: homeFlag ? (siteTitle?? '') : (tdk.title ? `${tdk.title}${pageDesc}` : ''),
+        keywords: homeFlag ? siteKeyword : tdk.keywords || siteKeyword,
+        description: homeFlag ? siteDescription : tdk.description || siteDescription,
         logo: siteLogo,
         favicon,
         crumbs: tdk.crumbs || [],
       });
+      setHome(homeFlag); // 首页，根据相关参数执行重定向操作
     }
     // 自动回到顶部
     document?.getElementById('root').scrollIntoView(true);
@@ -126,7 +129,7 @@ const BasicLayout = (props) => {
         }}
         // pageTitleRender={(siteSettings) => siteSettings.site}
         footerRender={() => isHome && <WldosFooterDom/>} // 如果组件内使用了connect，这里需要返回react组件(首字母大写)，否则直接返回组件变量
-        rightContentRender={() => <RightContent/>}
+        rightContentRender={() => <RightContent />}
         postMenuData={(menu) => { // 在显示前对菜单数据进行查看，修改不会触发重新渲染
           menuDataRef.current = menu || [];
           return menu || [];

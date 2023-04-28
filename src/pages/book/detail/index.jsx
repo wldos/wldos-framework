@@ -10,7 +10,7 @@ import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 import AvatarList from "@/components/AvatarList";
-import {bodyContent, genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {bodyContent, bodyContentBook, genAvatars, genTdkCrumbs} from "@/utils/utils";
 import TelCode from "@/pages/book/detail/components/TelCode";
 
 const {Paragraph} = Typography;
@@ -309,7 +309,7 @@ const Product = (props) => {
                   activeTabKey={tabKey}
                   onTabChange={(a) => setTabKey(a)}
             >
-              {tabKey === 'info' ? (<>{bodyContent(product?.pubContent) || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
+              {tabKey === 'info' ? (<>{bodyContentBook(product?.pubContent, product?.id) || '没有内容'}<Divider style={{ margin: '40px 0 24px', }} /></>) : <Comments id={product?.id}/>}
             </Card>
           </Col>
         </Row>

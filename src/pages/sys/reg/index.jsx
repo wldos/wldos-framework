@@ -35,24 +35,17 @@ const License = () => {
   };
 
   return (
-    <GridContent>
-      <Card
-        className={style.tabsCard}
-        bordered={false}
-      >
     <div className={styles.main}>
-      <div className={styles.desc}>{`产品名称：${licInfo.prodName}`}
-      <br/>{`授权组织：${licInfo.orgName}`}<br/>
-        {'版      本：'}{editionLabel(licEnum, licInfo.edition)}<br/>
-        {`版本号：${licInfo.version}`}<br/>
-        {`到期时间：${licInfo.expiryTime}`}
-      </div>
       <div className={styles.desc}>
-        <a onClick={() => message.info('请手动更新')}>更新产品许可证</a>
+        <ul>
+          <li><label>产品名称</label>：{licInfo.prodName}</li>
+          <li><label>授权组织</label>：{licInfo.orgName}</li>
+          <li><label>版 本</label>：{editionLabel(licEnum, licInfo.edition)}</li>
+          <li><label>版 本 号</label>：{licInfo.version}</li>
+          <li><label>到期时间</label>：{licInfo.expiryTime}</li>
+        </ul>
       </div>
     </div>
-      </Card>
-    </GridContent>
   );
 };
 

@@ -78,7 +78,7 @@ const Login = (props) => {
       return;
     }
     const {dispatch} = props;
-    const {username, password, verifyCode, mobile, captcha} = values;
+    const {password, verifyCode, mobile, captcha} = values;
     if (loginType === 'mobile') {
       const aesPassword = encryptByAES(captcha, encryptKey);
       dispatch({

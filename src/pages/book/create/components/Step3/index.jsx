@@ -98,26 +98,28 @@ const Step3 = ({data, dispatch, submitting }) => {
           init={{
             height: '750px',
             width: '100%',
-            menubar: false,
+            menubar: true,
             language: 'zh_CN',
             branding: false,
             resize: false,
+            object_resizing: 'img',
             images_upload_url: `${prefix}/info/upload`,
             images_upload_credentials: false,
             convert_urls: false,
             file_picker_types: 'media',
             mobile: {
-              menubar: false,
               width: '100%',
-              height: '200px',
-              toolbar: ['formatselect | bold italic bullist numlist  | fullscreen alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons image',
+              height: 'calc(100% - 40px)',
+              menubar: true,
+              object_resizing: 'img',
+              toolbar: ['formatselect |fullscreen image bold italic bullist numlist | alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons',
               ],
             },
             plugins: [
               'advlist autolink lists link image charmap print preview anchor',
               'searchreplace visualblocks code fullscreen',
               'insertdatetime media table paste wordcount ',
-              'importcss directionality visualchars template codesample charmap hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
+              'importcss directionality visualchars template codesample hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
             ],
             paste_data_images: true,
             toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+

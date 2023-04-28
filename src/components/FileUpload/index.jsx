@@ -4,9 +4,7 @@ import {Button, message, Upload} from "antd";
 import {UploadOutlined} from "@ant-design/icons";
 import React from "react";
 import config from "@/utils/config";
-import wldosStorage from "@/utils/wldostorage";
-import {guest} from "@/utils/request";
-import {getDomain, headerFix} from "@/utils/utils";
+import {headerFix} from "@/utils/utils";
 
 const {prefix} = config;
 

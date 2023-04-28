@@ -17,7 +17,7 @@ const Search = (props) => {
   const {loading, ...restProps} = props;
   const {location: {state = {wd: '',}}} = restProps;
   let param = {wd: '',};
-  if (state && state.wd && state.wd !== param.wd) {
+  if (state?.wd && state.wd !== param.wd) {
     const { wd } = state;
     param = { wd };
     sessionStorage.setItem('wo_search', JSON.stringify(param));
@@ -52,6 +52,7 @@ const Search = (props) => {
       search={{}} rowKey="id"
       headerTitle="查询结果"
       loading={loading}
+      params={param}
       request={async (params, sorter, filter) => {
         const {wd, ...other} = params;
         const res = await search({

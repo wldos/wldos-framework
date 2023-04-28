@@ -8,6 +8,7 @@ Disallow: /acc*
 Disallow: /404
 Disallow: /*.css$
 Disallow: /*.js$
+Disallow: /doc/api/com*
 # for google
 # Sitemap: http://domain.com/sitemap.xml
 # for baidu

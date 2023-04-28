@@ -182,27 +182,28 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
         }}
         init={{
           height: 'calc(100% - 47px)',
-          menubar: false,
+          menubar: true,
           language: 'zh_CN',
           branding: false,
           resize: false,
+          object_resizing: 'img',
           images_upload_url: `${prefix}/info/upload`,
-          // images_upload_base_path: '', // 返回的url是完整url，无需设置基础路径
           images_upload_credentials: false,
           convert_urls: false,
           file_picker_types: 'media',
           mobile: {
-            menubar: false,
             width: '100%',
-            height: '200px',
-            toolbar: ['formatselect | bold italic bullist numlist  | fullscreen alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons pagebreak image media | save publish',
+            menubar: true,
+            resize: false,
+            object_resizing: 'img',
+            toolbar: ['formatselect | fullscreen image media bold italic bullist numlist  | alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons pagebreak | save publish',
             ],
           },
           plugins: [
             'advlist autolink lists link image charmap print preview anchor',
             'searchreplace visualblocks code fullscreen',
             'insertdatetime media table paste wordcount help',
-            'importcss save directionality visualchars template codesample charmap hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
+            'importcss save directionality visualchars template codesample hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
           ],
           paste_data_images: true,
           toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+

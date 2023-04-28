@@ -3,7 +3,7 @@ import {connect, history} from 'umi';
 import Product from "@/pages/home/components/Product";
 import Archives from "@/pages/home/components/Archives";
 import Category from "@/pages/home/components/Category";
-import Admin from "@/pages/dashboard/monitor";
+import Admin from "@/pages/sys/monitor";
 
 const Index = (props) => {
   const {match: {params: {slugCategory, page}, url : pageUrl, }, route,} = props;

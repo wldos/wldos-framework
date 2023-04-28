@@ -2,7 +2,7 @@ import {stringify} from 'querystring';
 import {history} from 'umi';
 import * as service from '@/services/login';
 import {clearAuthority, setAuthority} from '@/utils/authority';
-import {getHome, getPageQuery} from '@/utils/utils';
+import {getHome, getPageQuery, redirect} from '@/utils/utils';
 import {message} from 'antd';
 import {auth2Login} from "@/pages/user/login/auth2/service";
 
@@ -24,30 +24,7 @@ const Model = {
           },
         });
         message.success(news).then(
-          () => {
-
-            const urlParams = new URL(window.location.href);
-            const params = getPageQuery();
-
-            let {redirect} = params;
-
-            if (redirect) {
-              const redirectUrlParams = new URL(redirect);
-
-              if (redirectUrlParams.origin === urlParams.origin) {
-                redirect = redirect.substr(urlParams.origin.length);
-
-                if (redirect.match(/^\/.*#/)) {
-                  redirect = redirect.substr(redirect.indexOf('#') + 1);
-                }
-              } else {
-                window.location.href = '/';
-                return;
-              }
-            }
-
-            history.replace(redirect || '/');
-        });
+          () => redirect());
 
       } else {
         yield put({
@@ -74,30 +51,7 @@ const Model = {
           },
         });
         message.success(news).then(
-          () => {
-
-            const urlParams = new URL(window.location.href);
-            const params = getPageQuery();
-
-            let {redirect} = params;
-
-            if (redirect) {
-              const redirectUrlParams = new URL(redirect);
-
-              if (redirectUrlParams.origin === urlParams.origin) {
-                redirect = redirect.substr(urlParams.origin.length);
-
-                if (redirect.match(/^\/.*#/)) {
-                  redirect = redirect.substr(redirect.indexOf('#') + 1);
-                }
-              } else {
-                window.location.href = '/';
-                return;
-              }
-            }
-
-            history.replace(redirect || '/');
-          });
+          () => redirect());
 
       } else {
         yield put({
@@ -120,17 +74,16 @@ const Model = {
 
       yield put({
         type: 'user/saveCurrentUser',
-        payload: res.data,
+        payload: res.data || {},
       });
 
       const {isManageSide = false} = payload;
 
       if (!isManageSide) { // 前端注销回主页
-        if (window.location.pathname !== getHome()) {
-          history.replace({
-            pathname: getHome(),
-          });
-        }
+        history.replace({
+          pathname: getHome(),
+        });
+        window.location.reload();
       } else { // 后端注销回登录页
         const {redirect} = getPageQuery();
 
@@ -141,6 +94,7 @@ const Model = {
               redirect: window.location.href,
             }),
           });
+          window.location.reload();
         }
       }
     },

@@ -247,7 +247,7 @@ class Book extends Component {
             <Button type="primary" shape="round" style={{ marginLeft: 2,}} href="/" target="_parent"><HomeOutlined/>返首页</Button>
             <Button type="text" style={{ marginLeft: 2,}} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
           </div>
-          <div>
+          <div className={styles.itemList}>
             <BookList {...{ match, mode, history}} />
           </div>
         </div>
@@ -259,7 +259,7 @@ class Book extends Component {
                   <div>
                     <Button type="text" style={{ marginLeft: 2 }} onClick={() => this.addChapter(currentBook)}><PlusOutlined/>添加内容</Button>
                   </div>
-                  <div>
+                  <div className={styles.itemList}>
                     <Chapter {...{mode, match, history}} />
                   </div>
                 </div>

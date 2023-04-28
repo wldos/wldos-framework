@@ -8,6 +8,7 @@ import styles from "@/pages/book/detail/style.less";
 import {Helmet} from "react-helmet";
 import {JSEncrypt} from "jsencrypt";
 import wldosStorage from "@/utils/wldostorage";
+import BookClass from "@/pages/book/detail/components/BookClass";
 export const guest = "guest";
 
 const reg = /(((^https?:(?:\/\/)?)(?:[-;:&=\+\$,\w]+@)?[A-Za-z0-9.-]+(?::\d+)?|(?:www.|[-;:&=\+\$,\w]+@)[A-Za-z0-9.-]+)((?:\/[\+~%\/.\w-_]*)?\??(?:[-\+=&;%@.\w_]*)#?(?:[\w]*))?)$/;
@@ -202,6 +203,12 @@ export const bodyContent = (content) => (
     <div className={styles.entry} dangerouslySetInnerHTML={{ __html: content}} />
   </Typography>);
 
+// 文集详情页内容区
+export const bodyContentBook = (content, pId) => (<>
+  {bodyContent(content)}
+  <BookClass bookId={pId} />
+</>);
+
 export const wldosHeader = (seo) => {
   document?.documentElement.style.setProperty('--mobile-logo', `url(${seo?.favicon ? seo.favicon : './assets/logo-m.png'})`);
   return (
@@ -224,17 +231,16 @@ export const redirect = () => {
     const redirectUrlParams = new URL(_redirect);
 
     if (redirectUrlParams.origin === urlParams.origin) {
-      _redirect = _redirect.substr(urlParams.origin.length);
+      _redirect = _redirect.substring(urlParams.origin.length);
 
       if (_redirect.match(/^\/.*#/)) {
-        _redirect = _redirect.substr(_redirect.indexOf('#') + 1);
+        _redirect = _redirect.substring(_redirect.indexOf('#') + 1);
       }
-    } else {
-      window.location.href = '/';
     }
   }
 
   history.replace(_redirect || '/');
+  window.location.reload();
 };
 export const headerFix = {
   'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,

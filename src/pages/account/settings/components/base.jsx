@@ -6,11 +6,9 @@ import GeographicView from './GeographicView';
 import PhoneView from './PhoneView';
 import styles from './BaseView.less';
 import config from "@/utils/config";
-import wldosStorage from "@/utils/wldostorage";
-import {guest} from "@/utils/request";
 import Cropper from "react-cropper";
 import 'cropperjs/dist/cropper.css';
-import {getDomain, headerFix} from "@/utils/utils";
+import {headerFix} from "@/utils/utils";
 
 const {Option} = Select;
 

@@ -74,13 +74,12 @@ class AvatarDropdown extends React.Component {
             </Menu>
         );
         return currentUser && currentUser.nickname ? (
-            <HeaderDropdown overlay={menuHeaderDropdown}>
-        <span className={`${styles.action} ${styles.account}`}>
-            <Avatar size="small" className={styles.avatar} src={currentUser.avatar}
-                    alt="avatar"/>
+          <HeaderDropdown overlay={menuHeaderDropdown}>
+            <span className={`${styles.action} ${styles.account}`}>
+                <Avatar size="small" className={styles.avatar} src={currentUser.avatar} alt="avatar"/>
             {/* <span className={`${styles.name} anticon`}>{currentUser.nickname}</span> */}
-        </span>
-            </HeaderDropdown>
+            </span>
+          </HeaderDropdown>
         ) : (
             <span className={`${styles.action} ${styles.account} ${styles.hide}`}>
                 <span className={` anticon`}><a onClick={() => redirectReq('/user/login')}>登录</a></span>

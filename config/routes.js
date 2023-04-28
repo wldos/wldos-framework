@@ -71,19 +71,15 @@ const routes = [
         routes: [
           {
             path: '/admin',
-            redirect: '/admin/dashboard',
+            redirect: '/admin/sys',
           },
           {
-            path: '/admin/dashboard',
-            component: './dashboard/monitor',
+            path: '/admin/sys',
+            component: './sys/monitor',
           },
           {
             path: '/admin/sys',
             routes: [
-              {
-                path: '/admin/sys',
-                redirect: '/admin/dashboard',
-              },
               {
                 path: '/admin/sys/options',
                 component: './sys/config',

@@ -29,7 +29,7 @@ const AdminLayout = (props) => {
     location = {
       pathname: '/',
     },
-    menuData, // 从后端取菜单数据,路由仍然配置在config中。
+    menuData,
     settings,
     loading,
   } = props;
