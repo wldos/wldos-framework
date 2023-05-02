@@ -68,7 +68,7 @@ export const filePickerCallBack = async (callback, value, meta, form) => {
 
 const FormItem = Form.Item;
 
-const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '', pubContent: ''} }) => {
+const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '', pubContent: ''}, isSingle=false }) => {
 
   const [form] = Form.useForm();
   const timerId = useRef(null);
@@ -105,8 +105,11 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
     handleSave(values, currentChapter).then((res) => {
       if (!res)
         return;
-      dispatch({ // 转发可以跳过effects，直接请求reducer
+      !isSingle ? dispatch({ // 转发可以跳过effects，直接请求reducer
         type: 'bookSpace/updateCurChapter',
+        payload: {data: values},
+      }) : dispatch({
+        type: 'bookSpace/updateCurBook',
         payload: {data: values},
       });
     });

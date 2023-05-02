@@ -268,7 +268,7 @@ class Book extends Component {
                     : <div className={styles.flow}><img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" /></div>}
                 </div>
               </div>)
-              : <BookView {...{dispatch, currentChapter}} />
+              : <BookView {...{dispatch, currentChapter, isSingle: true}} />
           }
         </div>
         {modalVisible ? (<EditBookForm
