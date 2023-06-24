@@ -3,6 +3,7 @@ import React, {useEffect, useState} from 'react';
 import {connect, FormattedMessage, history, Link, useIntl} from 'umi';
 import styles from './style.less';
 import VerifyCode from "@/pages/user/components/VerifyCode";
+import {checkPasswdStatus} from "@/pages/user/register/service";
 
 const FormItem = Form.Item;
 const {Option} = Select;
@@ -82,18 +83,15 @@ const Register = ({submitting, dispatch, userRegister}) => {
     }, 1000);
   };
 
-  const getPasswordStatus = () => {
-    const value = form.getFieldValue('passwd');
-
-    if (value && value.length > 9) {
-      return 'ok';
+  const getPasswordStatus = async () => {
+    const passwd = form.getFieldValue('passwd');
+    const res = await checkPasswdStatus({passwd});
+    const { status } = res?.data?? {};
+    if (!status) {
+      return 'poor';
     }
 
-    if (value && value.length > 5) {
-      return 'pass';
-    }
-
-    return 'poor';
+    return status;
   };
 
   const onFinish = (values) => {
@@ -140,8 +138,8 @@ const Register = ({submitting, dispatch, userRegister}) => {
 
     setpopover(!popover);
 
-    if (value.length < 6) {
-      return promise.reject('');
+    if (value.length < 8) {
+      return promise.reject('请设置8位以上密码');
     }
 
     if (value && confirmDirty) {

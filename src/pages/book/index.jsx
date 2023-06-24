@@ -23,6 +23,8 @@ class Book extends Component {
   }
 
   componentDidMount() {
+    // 首次访问，清除bookUrl，防止历史数据干扰查询
+    localStorage.removeItem('bookUrl');
     this.queryCategory(this.props.dispatch);
     this.queryTag(this.props.dispatch);
     window.addEventListener('resize', this.resize);

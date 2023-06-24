@@ -25,8 +25,17 @@ const Model = {
         });
         message.success(news).then(
           () => redirect());
-
-      } else {
+      } else if (response?.data?.status === 'notActive') {
+        yield put({
+          type: 'changeLoginStatus',
+          payload: {
+            ...response.data,
+            news: '待激活用户，请先到注册邮箱激活邮件激活完整功能'
+          },
+        });
+        message.warn('待激活用户，请先到注册邮箱激活邮件激活完整功能').then(() => redirect());
+      }
+      else {
         yield put({
           type: 'changeLoginStatus',
           payload: {

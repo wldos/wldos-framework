@@ -46,14 +46,11 @@ const Login = (props) => {
 
   useEffect(async () => { // 用于登录后再次访问登录页
     const query = await queryCurrent();
-    if (query?.data?.userInfo?.id) {
+    const { userInfo } = query?.data?? {};
+    if (userInfo.id) {
 
       if (status === 'notActive') {
-        message.warn(userLogin.news).then(
-          () => {
-            history.replace(`/user/active/verify=${query.data.userInfo.id}`);
-          });
-        return;
+        message.warn('待激活用户，请先到注册邮箱激活邮件完成激活');
       }
 
       message.success('当前用户已登录！').then(() => redirect());

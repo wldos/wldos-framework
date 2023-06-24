@@ -49,6 +49,10 @@ const routes = [
         component: '../layouts/SecurityLayout',
         routes: [
           {
+            path: '/space',
+            redirect: '/space/book'
+          },
+          {
             path: '/space/book',
             component: './book',
           },
@@ -59,6 +63,30 @@ const routes = [
           {
             path: '/space/book/:bookId/chapter/:chapterId',
             component: './book',
+          },
+          {
+            component: '404',
+          },
+        ],
+      },
+      {
+        path: '/docs',
+        routes: [
+          {
+            path: '/docs',
+            redirect: '/docs/book'
+          },
+          {
+            path: '/docs/book',
+            component: './doc',
+          },
+          {
+            path: '/docs/book/:bookId',
+            component: './doc',
+          },
+          {
+            path: '/docs/book/:bookId/chapter/:chapterId',
+            component: './doc',
           },
           {
             component: '404',

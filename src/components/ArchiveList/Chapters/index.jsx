@@ -5,6 +5,7 @@ import {Link} from 'umi';
 import ChapterListContent from '../ChapterListContent';
 import styles from './index.less';
 import InfiniteScroll from "react-infinite-scroller";
+import {typeEnum} from "@/utils/utils";
 
 const Chapters = (props) => { // isBook=product表示是作品列表，否则是章节列表，如果为空是独立文章作品列表
   const {list = [], loading, fetchMore, pageSize, total, cur, star, isBook} = props;
@@ -54,10 +55,10 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                   <Link className={styles.listItemMetaTitle} // 此处需要根据发布类型解耦类型模板，暂定信息、产品和存档三种模板
                         /* eslint-disable-next-line no-nested-ternary */
                         to={item.pubType === 'info' ? `/info-${item.id}.html` :
-                          (item.pubType === 'book' ? `/product-${item.id}.html`: `/archives-${item.id}.html`)}
+                          (item.pubType === 'book' ? `/product-${item.id}.html`: (
+                            item.pubType === 'doc' ? `/docs/book/${item.id}` : `/archives-${item.id}.html`))}
                   target="_blank" rel="noopener">
-                    {/* eslint-disable-next-line no-nested-ternary */}
-                    {item.pubType === 'info' ? `【信息】${item.pubTitle}` : (item.pubType === 'book' ? `【合集】${item.pubTitle}` : `【文章】${item.pubTitle}`)}
+                    {`【${typeEnum[item.pubType]}】${item.pubTitle}`}
                   </Link>
                 }
                 description={

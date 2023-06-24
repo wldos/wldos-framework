@@ -8,3 +8,8 @@ export async function fakeRegister(params) {
     data: params,
   });
 }
+export async function checkPasswdStatus(params) {
+  return request(`${prefix}/login/passwd/status`, {
+    params
+  });
+}

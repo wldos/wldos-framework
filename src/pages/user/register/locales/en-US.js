@@ -26,7 +26,7 @@ export default {
     'userRegister.password.required': 'Please enter your password!',
     'userRegister.password.twice': 'The passwords entered twice do not match!',
     'userRegister.strength.msg':
-        "Please enter at least 6 characters and don't use passwords that are easy to guess.",
+        "Please enter at least 8 characters and don't use passwords that are easy to guess.",
     'userRegister.strength.strong': 'Strength: strong',
     'userRegister.strength.medium': 'Strength: medium',
     'userRegister.strength.short': 'Strength: too short',

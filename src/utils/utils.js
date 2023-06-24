@@ -238,11 +238,11 @@ export const redirect = () => {
       }
     }
   }
-
-  history.replace(_redirect || '/');
-  window.location.reload();
+  window.location.href = _redirect || '/';
 };
 export const headerFix = {
   'X-CU-AccessToken-WLDOS': wldosStorage.get('accessToken') || guest,
   'domain-wldos': getDomain(),
 };
+
+export const typeEnum = {'doc': '文档', 'info': '信息', 'book': '合集', 'post': '文章'};

@@ -7,11 +7,15 @@ import routes from './routes';
 const {REACT_APP_ENV} = process.env;
 
 export default defineConfig({
-  mfsu: {},
+ // mfsu: {},
   hash: true,
   antd: {},
   dva: {
     hmr: true,
+    immer: { enableES5: true }
+  },
+  targets: {
+    ie: 11,
   },
   history: {
     type: 'browser',
@@ -23,9 +27,6 @@ export default defineConfig({
   },
   dynamicImport: {
     loading: '@/components/PageLoading/index',
-  },
-  targets: {
-    ie: 11,
   },
   routes,
   theme: {
