@@ -21,16 +21,16 @@ export default {
         '^/store/' : '',
       },
     },
-    '/doc/' : {
-      target: 'http://localhost:8080/doc',
+    '/api/' : {
+      target: 'http://localhost:8080/api',
       changeOrigin: true,
       pathRewrite: {
-        '^/doc/' : '',
+        '^/api/' : '',
       },
     },
   },
   test: {
-    '/api/': {
+    '/test/': {
       target: 'http://localhost:8000',
       changeOrigin: true,
       pathRewrite: {

@@ -13,6 +13,7 @@ import {
   picModal,
 } from "@/pages/book/create/components/Step2";
 import {upParams} from "@/components/FileUpload";
+import Draggable from "react-draggable";
 
 const RadioGroup = Radio.Group;
 
@@ -261,17 +262,6 @@ const UpdateForm = (props) => {
             </Row>
           </div>
         </div>
-        <Divider
-          style={{
-            margin: '40px 0 24px',
-          }}
-        />
-        <div className={styles.desc}>
-          <h3>说明</h3>
-          <p>
-            需要上传封面图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，标签至少设置一个。
-          </p>
-        </div>
         {picModal(cropVisible, setCropVisible, cropRef, cropSrc, aspect, setAspectRatio, setRotateTo, saveCropper, type)}
       </>
     );
@@ -285,14 +275,62 @@ const UpdateForm = (props) => {
       </>
     );
 
+  const [disabled, setDisabled] = useState(false);
+  const [bounds, setBounds] = useState({ left: 0, top: 0, bottom: 0, right: 0 });
+  const draggleRef = useRef(null);
+
+  const onStart = (_event, uiData) => {
+    const { clientWidth, clientHeight } = window.document.documentElement;
+    const targetRect = draggleRef.current?.getBoundingClientRect();
+    if (!targetRect) {
+      return;
+    }
+    setBounds({
+      left: -targetRect.left + uiData.x,
+      right: clientWidth - (targetRect.right - uiData.x),
+      top: -targetRect.top + uiData.y,
+      bottom: clientHeight - (targetRect.bottom - uiData.y),
+    });
+  };
+
   return (
     <Modal
+      centered={true}
+      maskClosable={false}
       width="fit-content"
       destroyOnClose
-      title="内容配置"
+      title={
+        <div
+          style={{
+            width: '100%',
+            cursor: 'move',
+          }}
+          onMouseOver={() => {
+            if (disabled) {
+              setDisabled(false);
+            }
+          }}
+          onMouseOut={() => {
+            setDisabled(true);
+          }}
+          onFocus={() => {}}
+          onBlur={() => {}}
+        >
+          内容配置
+        </div>
+      }
       visible={updateModalVisible}
       footer={renderFooter()}
       onCancel={() => handleUpdateModalVisible()}
+      modalRender={modal => (
+        <Draggable
+          disabled={disabled}
+          bounds={bounds}
+          onStart={(event, uiData) => onStart(event, uiData)}
+        >
+          <div ref={draggleRef}>{modal}</div>
+        </Draggable>
+      )}
     >
       {renderContent()}
     </Modal>

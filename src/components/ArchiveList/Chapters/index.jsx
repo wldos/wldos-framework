@@ -5,7 +5,7 @@ import {Link} from 'umi';
 import ChapterListContent from '../ChapterListContent';
 import styles from './index.less';
 import InfiniteScroll from "react-infinite-scroller";
-import {typeEnum} from "@/utils/utils";
+import {typeEnum, typeUrl} from "@/utils/utils";
 
 const Chapters = (props) => { // isBook=product表示是作品列表，否则是章节列表，如果为空是独立文章作品列表
   const {list = [], loading, fetchMore, pageSize, total, cur, star, isBook} = props;
@@ -49,16 +49,17 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
                           params={{path: '/cms/like', id: item.id}}/>,
                 <IconText key="message" icon={<MessageFilled/>} text={item.commentCount}/>,
               ]}
+              extra={
+                <Link to={typeUrl(item)} rel="nofollow " target="_blank"><img width={160} alt="cover" src={item.cover} /></Link>
+              }
             >
               <List.Item.Meta
                 title={
                   <Link className={styles.listItemMetaTitle} // 此处需要根据发布类型解耦类型模板，暂定信息、产品和存档三种模板
                         /* eslint-disable-next-line no-nested-ternary */
-                        to={item.pubType === 'info' ? `/info-${item.id}.html` :
-                          (item.pubType === 'book' ? `/product-${item.id}.html`: (
-                            item.pubType === 'doc' ? `/docs/book/${item.id}` : `/archives-${item.id}.html`))}
+                        to={typeUrl(item)}
                   target="_blank" rel="noopener">
-                    {`【${typeEnum[item.pubType]}】${item.pubTitle}`}
+                    {item.pubTitle}
                   </Link>
                 }
                 description={

@@ -8,7 +8,7 @@ import Chapter from "@/pages/book/components/chapter";
 import BookList from "@/pages/book/components/booklist";
 import BookView from "@/pages/book/components/BookView";
 import EditBookForm from "@/pages/book/components/EditBookForm";
-import {addBook} from "@/pages/book/service";
+import {addBook, addChapter} from "@/pages/book/service";
 
 class Book extends Component {
   main = undefined;
@@ -163,20 +163,19 @@ class Book extends Component {
     this.setState({modalVisible: bl});
   };
 
-  addChapter = (currentBook) => {
+  addChapter = async (currentBook) => {
     const {dispatch} = this.props;
     const { id } = currentBook;
     if (!id) {
       message.info('请先创建作品').then();
     }
 
-    dispatch({
+      dispatch({
       type: 'bookSpace/addChapter',
       payload: {
         parentId: id,
-        
       },
-    });
+      });
   };
 
   addBook = async (bookInfo) => {
@@ -207,7 +206,7 @@ class Book extends Component {
         message.error(error?? '信息保存异常').then();
         return false;
       }
-      history.push('/space/book');
+      history.push('/space');
       hide();
       message.success('创建成功');
       return true;

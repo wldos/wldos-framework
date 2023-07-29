@@ -70,22 +70,22 @@ const routes = [
         ],
       },
       {
-        path: '/docs',
+        path: '/doc',
         routes: [
           {
-            path: '/docs',
-            redirect: '/docs/book'
+            path: '/doc',
+            redirect: '/doc/book'
           },
           {
-            path: '/docs/book',
+            path: '/doc/book',
             component: './doc',
           },
           {
-            path: '/docs/book/:bookId',
+            path: '/doc/book/:bookId.html',
             component: './doc',
           },
           {
-            path: '/docs/book/:bookId/chapter/:chapterId',
+            path: '/doc/book/:bookId/chapter/:chapterId.html',
             component: './doc',
           },
           {
@@ -388,7 +388,7 @@ const routes = [
             component: './book/read',
           },
           {
-            path: '/element-:id',
+            path: '/element-:id.html',
             component: './book/read/element',
           },
           {

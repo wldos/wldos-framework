@@ -32,7 +32,7 @@ const handleSave = async (fields, chapter = {pubTitle: '', pubContent: '',}) => 
 
 export const imgUploadHandler = async (img, success, failure, form) => {
   if (img.blob()) {
-    const isGt5M = img.blob.size / 1024 / 1024 > 10;
+    const isGt5M = img.blob.size / 1024 / 1024 > 15;
     if (isGt5M) {
       message.warn('图片尺寸超限, 请压缩后上传');
       return;
@@ -199,7 +199,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
             menubar: true,
             resize: false,
             object_resizing: 'img',
-            toolbar: ['formatselect | fullscreen image media bold italic bullist numlist  | alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons pagebreak | save publish',
+            toolbar: ['formatselect | fullscreen image media bold italic bullist numlist | alignleft aligncenter alignright alignjustify link unlink undo redo | fontsizeselect paste publish',
             ],
           },
           plugins: [
@@ -209,8 +209,7 @@ const BookView = ({dispatch, currentChapter={id: '', parentId: '', pubTitle: '',
             'importcss save directionality visualchars template codesample hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
           ],
           paste_data_images: true,
-          toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+
-            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | pagebreak table | image media | code preview | fullscreen publish',
+          toolbar: ['formatselect | bold italic | forecolor backcolor | bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | fontsizeselect | paste removeformat | code preview | fullscreen publish',
           ],
           setup(ed) {
             ed.ui.registry.addButton('publish', {

@@ -137,6 +137,53 @@
       text-align: center;
     }
   }
+
+  .content {
+    width: 100%;
+    :global {
+      .ant-spin-container {
+        display: flex;
+      }
+    }
+  }
+  .main {
+    flex: 1;
+    .avatar_title {
+      height: 22px;
+      margin-bottom: 8px;
+      color: @heading-color;
+      font-size: @font-size-base;
+      line-height: 22px;
+    }
+    .avatar {
+      width: 70px;
+      height: 42px;
+      margin-bottom: 6px;
+      overflow: hidden;
+      border: 1px solid #d9d9d9;
+      img {
+        width: 100%;
+      }
+    }
+    .button_view {
+      width: 60px;
+      text-align: center;
+    }
+    .mainPic {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 6px;
+      overflow: hidden;
+      border: 1px solid #d9d9d9;
+      img {
+        width: 100%;
+      }
+    }
+    .button_pic {
+      width: 60px;
+      text-align: center;
+    }
+  }
 }
 
 .cropperModal{

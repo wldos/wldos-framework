@@ -12,11 +12,11 @@ const Model = {
     list: []
   },
   effects: {
-    *submitStepFormInfo({ payload }, { call, put }) {
-      const res = yield call(payload?.id ? updateInfo : addInfo, payload);
+    *submitStepForm({ payload }, { call, put }) {
+      const res = yield call(addInfo, payload);
       const { id, error }= res?.data || {};
 
-      if (!payload?.id && !id) {
+      if (!id) {
         message.error(error?? '信息保存异常').then();
         return;
       }
@@ -28,27 +28,6 @@ const Model = {
           id
         },
       });
-
-      yield put({
-        type: 'saveCurrentStep',
-        payload: 'content',
-      });
-    },
-
-    *submitStepForm({ payload }, { call, put }) {
-      const res = yield call(updateInfo, payload);
-      const { error }= res?.data || {};
-
-      if (error) {
-        message.error(error?? '信息保存异常').then();
-        return;
-      }
-
-      yield put({
-        type: 'saveStepFormData',
-        payload,
-      });
-
       yield put({
         type: 'saveCurrentStep',
         payload: 'result',

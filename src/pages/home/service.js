@@ -15,7 +15,5 @@ export async function queryListSideCar(params) {
 }
 
 export async function fetchSeoCrumbs(params) {
-  return request(`${prefix}/cms/seoCrumbs`, {
-    params
-  });
+  return request(`${prefix}/cms/seoCrumbs`, {params});
 }

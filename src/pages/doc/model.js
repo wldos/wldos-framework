@@ -1,7 +1,7 @@
 import * as service from './service';
 
 const DocModel = {
-  namespace: 'docs',
+  namespace: 'doc',
   state: {
     doc: [],
     currentDoc: {

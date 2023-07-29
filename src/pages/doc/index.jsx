@@ -26,7 +26,7 @@ const Doc = (props) => {
 
   const queryDoc = (dispatch, callback) => {
     dispatch({
-      type: 'docs/fetchDoc',
+      type: 'doc/fetchDoc',
       payload: {
         current: 1,
         pageSize: 50, // 默认50个文档
@@ -38,7 +38,7 @@ const Doc = (props) => {
 
   const queryCurrentDoc = (dispatch, params, callback) => {
     dispatch({
-      type: 'docs/fetchCurrentDoc',
+      type: 'doc/fetchCurrentDoc',
       payload: {
         bookId: params.bookId,
       },
@@ -48,7 +48,7 @@ const Doc = (props) => {
 
   const queryCurrentChapter = (dispatch, params) => {
     dispatch({
-      type: 'docs/fetchCurrentChapter',
+      type: 'doc/fetchCurrentChapter',
       payload: {
         bookId: params.bookId,
         chapterId: params.chapterId,
@@ -62,7 +62,7 @@ const Doc = (props) => {
       if (chapter?.length > 0) {
         const {id: chapterId} = chapter[0];
         history.push({
-          pathname: `/docs/book/${bookId}/chapter/${chapterId}`,
+          pathname: `/doc/book/${bookId}/chapter/${chapterId}.html`,
         });
       } else {
         queryCurrentChapter(dispatch, {bookId, chapterId: ''});
@@ -71,16 +71,16 @@ const Doc = (props) => {
   };
 
   const query = (dispatch, params, path) => {
-    if (path === '/docs/book') {
+    if (path === '/doc/book') {
       queryDoc(dispatch, (res) => {
         const {data: {rows = [],},} = res;
         if (rows?.length > 0) {
           history.push({
-            pathname: `/docs/book/${rows[0].id}`,
+            pathname: `/doc/book/${rows[0].id}.html`,
           });
         }
       });
-    } else if (path === '/docs/book/:bookId/chapter/:chapterId') {
+    } else if (path === '/doc/book/:bookId/chapter/:chapterId.html') {
       if (menuData.length === 0) {
         queryDoc(dispatch, null);
       }
@@ -88,7 +88,7 @@ const Doc = (props) => {
         queryCurrentDoc(dispatch, params, null);
       }
       queryCurrentChapter(dispatch, params);
-    } else { // match '/docs/book/:bookId'
+    } else { // match '/doc/book/:bookId'
       if (menuData.length === 0) {
         queryDoc(dispatch, null);
       }
@@ -107,7 +107,7 @@ const Doc = (props) => {
     menus.map((item) => ({
       ...item,
       name: item.pubTitle ? (isChapter ? item.pubTitle : <Link onClick={() => docClick(item.id, props)}>{item.pubTitle}</Link>) : '无标题',
-      path: isChapter ? `/docs/book/${parentId}/chapter/${item.id}` : `/docs/book/${item.id}`,
+      path: isChapter ? `/doc/book/${parentId}/chapter/${item.id}.html` : `/doc/book/${item.id}.html`,
       children: item.chapter && menuHandle(item.chapter, item.id, true),
     }));
 
@@ -226,12 +226,12 @@ const Doc = (props) => {
   );
 };
 
-export default connect(({settings, docs, user, loading}) => ({
+export default connect(({settings, doc, user, loading}) => ({
   tdk: user.tdk,
   site: user.site,
-  menuData: docs.doc,
-  currentDoc: docs.currentDoc,
-  currentChapter: docs.currentChapter,
+  menuData: doc.doc,
+  currentDoc: doc.currentDoc,
+  currentChapter: doc.currentChapter,
   loading: loading.models.user,
   settings: {
     ...settings,

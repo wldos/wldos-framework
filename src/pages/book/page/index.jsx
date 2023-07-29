@@ -4,15 +4,13 @@ import {GridContent, PageContainer} from '@ant-design/pro-layout';
 import {Link, connect} from 'umi';
 import styles from './style.less';
 import moment from "moment";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {genAvatars, genTdkCrumbs, typeUrl} from "@/utils/utils";
 import {queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
 import Title from "antd/lib/typography/Title";
 import {queryArticle} from "@/pages/book/article/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
-
-const {Paragraph} = Typography;
 
 const Page = (props) => {
   const {dispatch, match, } = props;
@@ -47,21 +45,10 @@ const Page = (props) => {
       dataSource={listSide}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
-          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable
+            <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={pubTitle}
-                description={
-                  <Paragraph
-                    className={styles.item}
-                    ellipsis={{
-                      rows: 2,
-                    }}
-                  >
-                    {subTitle}
-                  </Paragraph>
-                }
+                title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
               />
               <div className={styles.cardItemContent}>
                 <span>{moment(updateTime).fromNow()}</span>
@@ -74,7 +61,6 @@ const Page = (props) => {
                 </div>
               </div>
             </Card>
-          </Link>
         </List.Item>
       )}
     />

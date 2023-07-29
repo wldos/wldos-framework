@@ -1,6 +1,7 @@
 import * as service from './service';
 import {queryTagSelect} from "@/pages/sys/tag/service";
 import {queryLayerCategory} from "@/pages/sys/category/service";
+import {history} from "umi";
 
 const Model = {
   namespace: 'bookSpace',
@@ -138,8 +139,8 @@ const Model = {
     addCurrentChapter(state, { payload: {data = {}} }) {
       if (!data)
         return state;
-      state.currentBook.chapter.push(data);
-      return {...state, currentChapter: data};
+
+      return {...state, currentBook: {...state.currentBook, chapter: [...state.currentBook.chapter, data]}, currentChapter: data};
     },
 
     updateCurChapter(state, { payload: {data = {}} }) {

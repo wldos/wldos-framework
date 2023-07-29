@@ -4,15 +4,13 @@ import {GridContent, PageContainer} from '@ant-design/pro-layout';
 import {Link, connect} from 'umi';
 import styles from './style.less';
 import moment from "moment";
-import {genAvatars, genTdkCrumbs, genTdkCrumbsFor404} from "@/utils/utils";
+import {genAvatars, genTdkCrumbs, genTdkCrumbsFor404, typeUrl} from "@/utils/utils";
 import {queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
 import Title from "antd/lib/typography/Title";
 import {previewArticle, queryArticle} from "@/pages/book/article/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
-
-const {Paragraph} = Typography;
 
 const Article = (props) => {
   const {dispatch, match, } = props;
@@ -33,7 +31,7 @@ const Article = (props) => {
     }
 
     res = await queryListSideCar({
-      pageName: 'product',
+      pageName: 'all',
     });
 
     if (res?.data) {
@@ -47,22 +45,12 @@ const Article = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={listSide}
-      renderItem={({cover, id, members, pubTitle, subTitle, updateTime}, index) => (
+      renderItem={({cover, id, members, pubTitle, pubType, subTitle, updateTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
-          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable cover={<img alt={pubTitle} src={cover}/>}>
+            <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
+                  cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={pubTitle}
-                description={
-                  <Paragraph
-                    className={styles.item}
-                    ellipsis={{
-                      rows: 2,
-                    }}
-                  >
-                    {subTitle}
-                  </Paragraph>
-                }
+                title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
               />
               <div className={styles.cardItemContent}>
                 <span>{moment(updateTime).fromNow()}</span>
@@ -75,7 +63,6 @@ const Article = (props) => {
                 </div>
               </div>
             </Card>
-          </Link>
         </List.Item>
       )}
     />

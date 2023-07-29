@@ -51,7 +51,6 @@ const Archives = (props) => {
   useEffect(async () => {
     const res = await queryListSideCar({
       pageName,
-      
     });
 
     if (res?.data) {

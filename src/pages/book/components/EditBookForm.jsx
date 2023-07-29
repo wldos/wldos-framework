@@ -1,19 +1,22 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {
-  Button,
-  Divider,
-  Form,
+  Button, Col,
+  Form, Input,
   message,
-  Modal, Select, TreeSelect,
+  Modal, Radio, Row, Select, TreeSelect,
 } from 'antd';
 import styles from "@/pages/book/create/components/Step2/index.less";
 import {fetchEnumMap} from "@/pages/book/create/service";
 import {
+  AvatarView,
   formContent,
-  picHandle,
   picModal
 } from "@/pages/book/create/components/Step2";
 import {fetchEnumPubType} from "@/services/enum";
+import {upParams} from "@/components/FileUpload";
+import Draggable from 'react-draggable';
+
+const RadioGroup = Radio.Group;
 
 const { SHOW_PARENT } = TreeSelect;
 
@@ -27,6 +30,35 @@ const formLayout = {
     span: 19,
   },
 };
+
+export const picHandle = (mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url) =>
+  (<Row gutter={2}>
+    <Col key={0} {...mainCover}>
+      <AvatarView avatar={coverUrl} params={upParams(532, 320)}
+                  beforeUp={(file) => beforeUp(file, 133 / 80)}
+                  onChange={(info) => handleChange(info, 1)} style="avatar"/>
+    </Col>
+    <Col key={1} {...main}>
+      <AvatarView avatar={pic1Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 2)} style="mainPic"/>
+    </Col>
+    <Col key={2} {...main}>
+      <AvatarView avatar={pic2Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 3)} style="mainPic"/>
+    </Col>
+    <Col key={3} {...main}>
+      <AvatarView avatar={pic3Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 4)} style="mainPic"/>
+    </Col>
+    <Col key={4} {...main}>
+      <AvatarView avatar={pic4Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 5)} style="mainPic"/>
+    </Col>
+  </Row>);
 
 const UpdateForm = (props) => {
   const [form] = Form.useForm();
@@ -100,7 +132,7 @@ const UpdateForm = (props) => {
   };
 
   const beforeUp = (file, asp) => {
-    const isGt50K = file.size / 1024 / 1024 > 12;
+    const isGt50K = file.size / 1024 / 1024 > 15;
     if (isGt50K) {
       return message.error('图片大小超限').then(() => false);
     }
@@ -233,23 +265,75 @@ const UpdateForm = (props) => {
                 >
                 </Select>
               </Form.Item>
-              {formContent(privacyEnum, rewardStatus, setReward, typeProps, tagProps)}
+              {formContent(privacyEnum, typeProps, tagProps)}
+              <Form.Item
+                label="别名"
+                name="pubName"
+              >
+                <Input placeholder="设置有意义的别名"/>
+              </Form.Item>
+              <Form.Item
+                name="privacyLevel"
+                label="查看方式"
+                rules={[
+                  {
+                    required: false,
+                    message: '请设置查看方式'
+                  },
+                ]}
+              >
+                <RadioGroup
+                  options={privacyEnum}
+                  onChange={(e) => {
+                    if (e.target.value === 'reward') setReward(true); else setReward(false);
+                  }}
+                />
+              </Form.Item>
+              {rewardStatus && <Form.Item
+                label="打赏金额"
+                name="reward"
+                rules={[
+                  {
+                    required: true,
+                    message: '请输入打赏金额',
+                  },
+                  {
+                    pattern: /^(\d+)((?:\.\d+)?)$/,
+                    message: '请输入合法金额数字',
+                  },
+                ]}
+              >
+                <Input prefix="￥" placeholder="请输入打赏金额"/>
+              </Form.Item>}
+              <Form.Item
+                name="pubExcerpt"
+                label="摘要"
+                rules={[
+                  {
+                    required: false,
+                  },
+                  {
+                    max: 300,
+                    type: 'string',
+                    message: '最多300个汉字'
+                  },
+                  {
+                    min: 10,
+                    type: 'string',
+                    message: '最少10个汉字'
+                  }
+                ]}
+              >
+                <Input.TextArea
+                  placeholder="简介不少于10字。"
+                  rows={3}
+                />
+              </Form.Item>
             </Form>
           </div>
           <div className={styles.right}>
             {picHandle(mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url)}
           </div>
-        </div>
-        <Divider
-          style={{
-            margin: '40px 0 24px',
-          }}
-        />
-        <div className={styles.desc}>
-          <h3>说明</h3>
-          <p>
-            需要上传封面图和主图，如果不上传，会展示默认封面，默认封面不具备显著特征不易被识别，主图至少上传一张。
-          </p>
         </div>
         {picModal(cropVisible, setCropVisible, cropRef, cropSrc, aspect, setAspectRatio, setRotateTo, saveCropper, type)}
       </>
@@ -264,14 +348,61 @@ const UpdateForm = (props) => {
       </>
     );
 
+  const [disabled, setDisabled] = useState(false);
+  const [bounds, setBounds] = useState({ left: 0, top: 0, bottom: 0, right: 0 });
+  const draggleRef = useRef(null);
+
+  const onStart = (_event, uiData) => {
+    const { clientWidth, clientHeight } = window.document.documentElement;
+    const targetRect = draggleRef.current?.getBoundingClientRect();
+    if (!targetRect) {
+      return;
+    }
+    setBounds({
+      left: -targetRect.left + uiData.x,
+      right: clientWidth - (targetRect.right - uiData.x),
+      top: -targetRect.top + uiData.y,
+      bottom: clientHeight - (targetRect.bottom - uiData.y),
+    });
+  };
+
   return (
-    <Modal centered={false}
+    <Modal centered={true}
+      maskClosable={false}
       width="fit-content"
       destroyOnClose
-      title="作品配置"
+      title={
+        <div
+          style={{
+            width: '100%',
+            cursor: 'move',
+          }}
+          onMouseOver={() => {
+            if (disabled) {
+              setDisabled(false);
+            }
+          }}
+          onMouseOut={() => {
+            setDisabled(true);
+          }}
+          onFocus={() => {}}
+          onBlur={() => {}}
+        >
+          作品配置
+        </div>
+      }
       visible={updateModalVisible}
       footer={renderFooter()}
       onCancel={() => handleUpdateModalVisible()}
+     modalRender={modal => (
+       <Draggable
+         disabled={disabled}
+         bounds={bounds}
+         onStart={(event, uiData) => onStart(event, uiData)}
+       >
+         <div ref={draggleRef}>{modal}</div>
+       </Draggable>
+     )}
     >
       {renderContent()}
     </Modal>

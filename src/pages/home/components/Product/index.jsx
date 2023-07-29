@@ -5,7 +5,7 @@ import {connect, Link} from 'umi';
 import moment from "moment";
 import styles from "./index.less";
 import AvatarList from "@/components/AvatarList";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {genAvatars, genTdkCrumbs, typeUrl} from "@/utils/utils";
 import {fetchSeoCrumbs} from "@/pages/home/service";
 import {PageContainer} from "@ant-design/pro-layout";
 
@@ -29,7 +29,6 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: 1,
-        pubType: 'book',
         sorter: {"updateTime":"descend"},
         path: url
       },
@@ -43,7 +42,6 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: num,
-        pubType: 'book',
         sorter: {"updateTime":"descend"},
         path: url
       },
@@ -70,34 +68,22 @@ const Products = (props) => {
         loading={loading}
         grid={{gutter: 24,xs: 1,sm: 2,md: 3,lg: 3,xl: 4,xxl: 4,}}
         dataSource={list}
-        renderItem={(item) => (
+        renderItem={({pubType, id, pubTitle, cover, updateTime, members}) => (
           <List.Item>
-            <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
-              <Card className={styles.card} hoverable
-                    cover={<img alt={`prod-${item.id}`} src={item.cover}/>}>
+              <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
+                    cover={<img alt={pubTitle} src={cover}/>}>
                 <Card.Meta
-                  title={item.pubTitle}
-                  description={
-                    <Paragraph
-                      className={styles.item}
-                      ellipsis={{
-                        rows: 2,
-                      }}
-                    >
-                      {item.subTitle}
-                    </Paragraph>
-                  }
+                  title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
                 />
                 <div className={styles.cardItemContent}>
-                  <span>{moment(item.updateTime).fromNow()}</span>
+                  <span>{moment(updateTime).fromNow()}</span>
                   <div className={styles.avatarList}>
-                    {item?.members && <AvatarList size="small">
-                      {genAvatars(`${item.id}-product-`, item.members)}
+                    {members && <AvatarList size="small">
+                      {genAvatars(`${id}-product-`, members)}
                     </AvatarList>}
                   </div>
                 </div>
               </Card>
-            </Link>
           </List.Item>
         )}
       />

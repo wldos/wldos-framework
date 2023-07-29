@@ -91,48 +91,6 @@ const Step3 = ({data, dispatch, submitting }) => {
           </Button>
         </FormItem>
       </Form>
-        <Editor
-          onInit={(evt, editor) => {
-            editorRef.current = editor;
-          }}
-          init={{
-            height: '750px',
-            width: '100%',
-            menubar: true,
-            language: 'zh_CN',
-            branding: false,
-            resize: false,
-            object_resizing: 'img',
-            images_upload_url: `${prefix}/info/upload`,
-            images_upload_credentials: false,
-            convert_urls: false,
-            file_picker_types: 'media',
-            mobile: {
-              width: '100%',
-              height: 'calc(100% - 40px)',
-              menubar: true,
-              object_resizing: 'img',
-              toolbar: ['formatselect |fullscreen image bold italic bullist numlist | alignleft aligncenter alignright alignjustify link unlink undo redo | fontselect | fontsizeselect outdent indent paste | charmap emoticons',
-              ],
-            },
-            plugins: [
-              'advlist autolink lists link image charmap print preview anchor',
-              'searchreplace visualblocks code fullscreen',
-              'insertdatetime media table paste wordcount ',
-              'importcss directionality visualchars template codesample hr pagebreak nonbreaking toc imagetools textpattern noneditable quickbars emoticons'
-            ],
-            paste_data_images: true,
-            toolbar: ['formatselect | bold italic | underline strikethrough | forecolor backcolor | blockquote bullist numlist | alignleft aligncenter alignright alignjustify | link unlink | undo redo | '+
-            'fontselect | fontsizeselect | outdent indent | paste removeformat | charmap emoticons | table image | code preview fullscreen',
-            ],
-            save_onsavecallback: () => {form.submit();},
-            video_template_callback: (video) => `<span class="mce-preview-object mce-object-video" contenteditable="false" data-mce-object="video" data-mce-p-allowfullscreen="allowfullscreen" data-mce-p-frameborder="no" data-mce-p-scrolling="no" data-mce-p-src='${video.source}' data-mce-p-width='${video.width}' data-mce-p-height='${video.height}' data-mce-p-controls="controls" data-mce-html="%20"> <video width='${video.width}' height='${video.height}' controls="controls"> <source src='${video.source}' type='${video.sourcemime}'></source> </video> </span>`,
-            images_upload_handler: (img, success, failure) => imgUploadHandler(img, success, failure, form),
-            file_picker_callback: (callback, value, meta) => filePickerCallBack(callback, value, meta, form),
-          }}
-          onEditorChange={(e) => setContent(e)}
-          value={content}
-        />
     </>
   );
 };

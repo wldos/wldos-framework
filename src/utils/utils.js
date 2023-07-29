@@ -246,3 +246,6 @@ export const headerFix = {
 };
 
 export const typeEnum = {'doc': '文档', 'info': '信息', 'book': '合集', 'post': '文章'};
+export const typeUrl = (item) => item.pubType === 'info' ? `/info-${item.id}.html` :
+    (item.pubType === 'book' ? `/product-${item.id}.html`: (
+      item.pubType === 'doc' ? `/doc/book/${item.id}.html` : `/archives-${item.id}.html`));

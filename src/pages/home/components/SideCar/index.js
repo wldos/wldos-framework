@@ -4,8 +4,7 @@ import {Link} from "umi";
 import moment from "moment";
 import AvatarList from "@/components/AvatarList";
 import styles from './style.less';
-
-const {Paragraph} = Typography;
+import {typeUrl} from "@/utils/utils";
 
 const SideCar = ({listSide}) => listSide && (
   <List
@@ -14,22 +13,12 @@ const SideCar = ({listSide}) => listSide && (
       gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
     }}
     dataSource={listSide}
-    renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
+    renderItem={({cover, pubType, id, members, pubTitle, subTitle, updateTime}) => (
       <List.Item>
-        <Link to={`/product-${id}.html`}>
-          <Card className={styles.card} hoverable
+          <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                 cover={<img alt={pubTitle} src={cover}/>}>
             <Card.Meta
-              title={pubTitle}
-              description={
-                <Paragraph
-                  ellipsis={{
-                    rows: 2,
-                  }}
-                >
-                  {subTitle}
-                </Paragraph>
-              }
+              title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
             />
             <div className={styles.cardItemContent}>
               <span>{moment(updateTime).fromNow()}</span>
@@ -46,7 +35,6 @@ const SideCar = ({listSide}) => listSide && (
               </div>
             </div>
           </Card>
-        </Link>
       </List.Item>
     )}
   />

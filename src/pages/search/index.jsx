@@ -9,6 +9,8 @@ const getUrl = ({pubType, id}) => {
     return `/info-${id}.html`;
   if (pubType === 'book')
     return `/product-${id}.html`;
+  if (pubType === 'doc')
+    return `/doc/book/${id}.html`;
 
   return `/archives-${id}.html`;
 };

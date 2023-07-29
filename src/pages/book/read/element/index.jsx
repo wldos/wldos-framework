@@ -36,8 +36,8 @@ const Element = (props) => {
       <div className={styles.entry} dangerouslySetInnerHTML={{ __html: article.pubContent}}>
       </div>
       <div className={styles.pubPrevNext}>
-        {article.prev && (<><strong>上一篇</strong>：<Link to={`/element-${article.prev.id}`} rel="prev">{article.prev.pubTitle}</Link><br/></>)}
-        {article.next && (<><strong>下一篇</strong>：<Link to={`/element-${article.next.id}`} rel="next">{article.next.pubTitle}</Link></>)}
+        {article.prev && (<><strong>上一篇</strong>：<Link to={`/element-${article.prev.id}.html`} rel="prev">{article.prev.pubTitle}</Link><br/></>)}
+        {article.next && (<><strong>下一篇</strong>：<Link to={`/element-${article.next.id}.html`} rel="next">{article.next.pubTitle}</Link></>)}
       </div>
       <div className={styles.clearfix}/>
     </Typography>

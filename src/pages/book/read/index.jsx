@@ -5,12 +5,11 @@ import {Link, connect} from 'umi';
 import styles from './style.less';
 import moment from "moment";
 import {queryProduct} from "@/pages/book/detail/service";
-import {genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {genAvatars, genTdkCrumbs, typeUrl} from "@/utils/utils";
 import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import AvatarList from "@/components/AvatarList";
 import ElementList from "@/pages/book/read/list";
 
-const {Paragraph} = Typography;
 /**
  * 作品集篇章列表模板
  *
@@ -102,21 +101,11 @@ const Read = (props) => {
       dataSource={listSide}
       renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable
+            <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={pubTitle}
-                description={
-                  <Paragraph
-                    className={styles.item}
-                    ellipsis={{
-                      rows: 2,
-                    }}
-                  >
-                    {subTitle}
-                  </Paragraph>
-                }
+                title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
+              />
               />
               <div className={styles.cardItemContent}>
                 <span>{moment(updateTime).fromNow()}</span>
@@ -127,7 +116,6 @@ const Read = (props) => {
                 </div>
               </div>
             </Card>
-          </Link>
         </List.Item>
       )}
     />

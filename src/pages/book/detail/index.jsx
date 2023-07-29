@@ -10,10 +10,13 @@ import {queryBookList, queryListSideCar} from "@/pages/home/service";
 import Comments from "@/pages/book/detail/components/Comments";
 import Share from "@/components/share";
 import AvatarList from "@/components/AvatarList";
-import {bodyContent, bodyContentBook, genAvatars, genTdkCrumbs} from "@/utils/utils";
+import {
+  bodyContentBook,
+  genAvatars,
+  genTdkCrumbs, typeUrl,
+} from "@/utils/utils";
 import TelCode from "@/pages/book/detail/components/TelCode";
 
-const {Paragraph} = Typography;
 const getKey = (id, index) => `${id}-${index}`;
 
 const operTabList = (cNum) => [
@@ -190,23 +193,12 @@ const Product = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={list}
-      renderItem={({cover, id, members, pubTitle, subTitle, updateTime}) => (
+      renderItem={({cover, id, pubType, members, pubTitle, subTitle, updateTime}) => (
         <List.Item>
-          <Link to={`/product-${id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable
+            <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                   cover={<img alt={pubTitle} src={cover}/>}>
               <Card.Meta
-                title={pubTitle}
-                description={
-                  <Paragraph
-                    className={styles.item}
-                    ellipsis={{
-                      rows: 2,
-                    }}
-                  >
-                    {subTitle}
-                  </Paragraph>
-                }
+                title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
               />
               <div className={styles.cardItemContent}>
                 <span>{moment(updateTime).fromNow()}</span>
@@ -217,7 +209,6 @@ const Product = (props) => {
                 </div>
               </div>
             </Card>
-          </Link>
         </List.Item>
       )}
     />
@@ -230,12 +221,10 @@ const Product = (props) => {
       dataSource={listRight}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable size="small"
+            <Card className={styles.card} hoverable size="small" onClick={() => window.open(`/product-${item.id}.html`, '_blank')}
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
-              <Card.Meta title={item.pubTitle}/>
+              <Card.Meta title={<Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">{item.pubTitle}</Link>}/>
             </Card>
-          </Link>
         </List.Item>
       )}
     />
@@ -250,12 +239,10 @@ const Product = (props) => {
       dataSource={listRel}
       renderItem={(item) => (
         <List.Item>
-          <Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">
-            <Card className={styles.card} hoverable size="small"
+            <Card className={styles.card} hoverable size="small" onClick={() => window.open(`/product-${item.id}.html`, '_blank')}
                   cover={<img alt={item.pubTitle} src={item.cover}/>}>
-              <Card.Meta title={item.pubTitle}/>
+              <Card.Meta title={<Link to={`/product-${item.id}.html`} target="_blank" rel="noopener">{item.pubTitle}</Link>}/>
             </Card>
-          </Link>
         </List.Item>
       )}
     />

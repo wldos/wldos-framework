@@ -202,9 +202,9 @@ const DomainList = () => {
   const [logoPath, setPath] = useState('');
 
   const beforeUp = (file) => {
-    const isGt50K = file.size / 1024 > 50;
+    const isGt50K = file.size / 1024 > 100;
     if (isGt50K) {
-      return message.error('logo大小不能超过50k').then(() => false);
+      return message.error('logo大小不能超过100k').then(() => false);
     }
 
     return true;
@@ -396,10 +396,10 @@ const DomainList = () => {
           <span>{dom}</span>
         </Space>
       ),
-      renderFormItem: () => (
+      renderFormItem: (entity) => (
         <Input.Group compact>
             <span>
-            <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+            <UploadView key={entity.id} buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
                         beforeUp={(file) => beforeUp(file)}
                         onChange={(info) => handleChange(info)} />
             </span>
@@ -417,10 +417,10 @@ const DomainList = () => {
           <span>{dom}</span>
         </Space>
       ),
-      renderFormItem: () => (
+      renderFormItem: (entity) => (
         <Input.Group compact>
             <span>
-            <UploadView buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.svg+xml'}}
+            <UploadView key={entity.id} buttonTitle="点此上传" src={logoUrl} params={{...upParams(), accept: '.jpg,.png,.gif,.jpeg,.bmp,.svg,.x-icon,.ico,.svg+xml'}}
                         beforeUp={(file) => beforeUp(file)}
                         onChange={(info) => handleChange(info)} />
             </span>

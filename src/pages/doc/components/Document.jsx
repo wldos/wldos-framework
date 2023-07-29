@@ -68,8 +68,8 @@ const Document = ({currentChapter = {id: '', parentId: '', pubTitle: '', pubCont
         </div>
       </div>
       <div className={styles.pubPrevNext}>
-        {article.prev && (<><strong>上一篇</strong>：<Link to={`/docs/book/${article.parentId}/chapter/${article.prev.id}`} rel="prev">{article.prev.pubTitle}</Link><br/></>)}
-        {article.next && (<><strong>下一篇</strong>：<Link to={`/docs/book/${article.parentId}/chapter/${article.next.id}`} rel="next">{article.next.pubTitle}</Link></>)}
+        {article.prev && (<><strong>上一篇</strong>：<Link to={`/doc/book/${article.parentId}/chapter/${article.prev.id}.html`} rel="prev">{article.prev.pubTitle}</Link><br/></>)}
+        {article.next && (<><strong>下一篇</strong>：<Link to={`/doc/book/${article.parentId}/chapter/${article.next.id}.html`} rel="next">{article.next.pubTitle}</Link></>)}
       </div>
       <div className={styles.relatedPost}>
         <h2>相关内容</h2>
@@ -82,7 +82,7 @@ const Document = ({currentChapter = {id: '', parentId: '', pubTitle: '', pubCont
               dataSource={article.relPubs}
               renderItem={(item, index) => (
                 <List.Item key={`${item.id}-rel-${index}`}>
-                  <Link to={`/docs/book/${article.parentId}/chapter/${item.id}`} rel="noopener">
+                  <Link to={`/doc/book/${article.parentId}/chapter/${item.id}.html`} rel="noopener">
                     {item.pubTitle}
                   </Link>
                 </List.Item>

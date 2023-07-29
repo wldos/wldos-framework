@@ -14,7 +14,7 @@ const Index = (props) => {
   const moduleMap = {
     'product': <Product {...state} />,
     'category': <Category {...state} />,
-    'archives': <Archives {...state} count={8} pageName="product" />,
+    'archives': <Archives {...state} count={8} pageName="all" />,
     'admin': <Admin />,
   };
 

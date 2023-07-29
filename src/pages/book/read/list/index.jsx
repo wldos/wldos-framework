@@ -22,7 +22,7 @@ const ElementList = (props) => {
         renderItem={(item, i) =>
           (
             <List.Item key={`${item.id}-${i}`} >
-              <Link className={styles.listItemMetaTitle} target="_blank" to={`/element-${item.id}`} rel="noopener">
+              <Link className={styles.listItemMetaTitle} target="_blank" to={`/element-${item.id}.html`} rel="noopener">
                 {`${i+1} ${item.pubTitle}`}
               </Link>
             </List.Item>

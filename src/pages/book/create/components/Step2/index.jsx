@@ -24,8 +24,7 @@ import 'cropperjs/dist/cropper.css';
 import {queryLayerCategory} from "@/pages/sys/category/service";
 import {queryTagSelect} from "@/pages/sys/tag/service";
 import {upParams} from "@/components/FileUpload";
-
-const RadioGroup = Radio.Group;
+import {Editor} from "@tinymce/tinymce-react";
 
 const { SHOW_PARENT } = TreeSelect;
 
@@ -64,7 +63,7 @@ export const AvatarView = ({
     >
       <div className={styles.button_view}>
         <Button>
-          <UploadOutlined/>上传封面
+          <UploadOutlined/><font style={{fontSize: 7}}>封面</font>
         </Button>
       </div>
     </Upload>
@@ -87,7 +86,7 @@ export const AvatarView = ({
     >
       <div className={styles.button_pic}>
         <Button>
-          <UploadOutlined/>上传主图
+          <UploadOutlined/><font style={{fontSize: 7}}>主图</font>
         </Button>
       </div>
     </Upload>
@@ -185,7 +184,7 @@ const validatorGeographic = (_, value) => {
   return Promise.resolve();
 };
 
-export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagProps) => (
+export const formContent = (privacyEnum, tProps, tagProps) => (
   <>
     <Form.Item name="cover" noStyle>
       <Input hidden/>
@@ -203,12 +202,12 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       <Input hidden/>
     </Form.Item>
     <Form.Item
-      label="封面标题"
+      label="标题"
       name="pubTitle"
       rules={[
         {
           required: true,
-          message: '请输入封面标题',
+          message: '请输入标题',
         },
         {
           max: 50,
@@ -217,30 +216,7 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
         },
       ]}
     >
-      <Input placeholder="请输入封面标题"/>
-    </Form.Item>
-    <Form.Item
-      label="副标题"
-      name="subTitle"
-      rules={[
-        {
-          required: false,
-          message: '请输入副标题',
-        },
-        {
-          max: 50,
-          type: 'string',
-          message: '最多50个汉字'
-        },
-      ]}
-    >
-      <Input placeholder="请输入一句话副标题"/>
-    </Form.Item>
-    <Form.Item
-      label="别名"
-      name="pubName"
-    >
-      <Input placeholder="设置有意义的别名"/>
+      <Input placeholder="请输入标题"/>
     </Form.Item>
     <Form.Item
       label="价格"
@@ -272,30 +248,6 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
       ]}
     >
       <GeographicView/>
-    </Form.Item>
-    <Form.Item
-      name="pubExcerpt"
-      label="简介"
-      rules={[
-        {
-          required: false,
-        },
-        {
-          max: 1500,
-          type: 'string',
-          message: '最多1500个汉字'
-        },
-        {
-          min: 20,
-          type: 'string',
-          message: '最少20个汉字'
-        }
-      ]}
-    >
-      <Input.TextArea
-        placeholder="简介不少于20字。"
-        rows={4}
-      />
     </Form.Item>
     <Form.Item
       name="contact"
@@ -330,46 +282,13 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
     >
       <Input/>
     </Form.Item>
-    <Form.Item
-      name="privacyLevel"
-      label="查看方式"
-      rules={[
-        {
-          required: false,
-          message: '请设置查看方式'
-        },
-      ]}
-    >
-      <RadioGroup
-        options={privacyEnum}
-        onChange={(e) => {
-          if (e.target.value === 'reward') setReward(true); else setReward(false);
-        }}
-      />
-    </Form.Item>
-    {rewardStatus && <Form.Item
-      label="打赏金额"
-      name="reward"
-      rules={[
-        {
-          required: true,
-          message: '请输入打赏金额',
-        },
-        {
-          pattern: /^(\d+)((?:\.\d+)?)$/,
-          message: '请输入合法金额数字',
-        },
-      ]}
-    >
-      <Input prefix="￥" placeholder="请输入打赏金额"/>
-    </Form.Item>}
     <Form.Item label="分类" name="termTypeIds"
-     rules={[
-       {
-         required: true,
-         message: '请设置分类'
-       },
-     ]}
+               rules={[
+                 {
+                   required: true,
+                   message: '请设置分类'
+                 },
+               ]}
     >
       <TreeSelect {...tProps} />
     </Form.Item>
@@ -378,46 +297,46 @@ export const formContent = (privacyEnum, rewardStatus, setReward, tProps, tagPro
     </Form.Item>
   </>);
 
-export const picHandle = (mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url) =>
+const picHandle = (coverUrl, beforeUp, handleChange, pic1Url, pic2Url, pic3Url, pic4Url) =>
   (<Row gutter={2}>
-  <Col key={0} {...mainCover}>
-    <AvatarView avatar={coverUrl} params={upParams(532, 320)}
-                beforeUp={(file) => beforeUp(file, 133 / 80)}
-                onChange={(info) => handleChange(info, 1)} style="avatar"/>
-  </Col>
-  <Col key={1} {...main}>
-    <AvatarView avatar={pic1Url} params={upParams(277, 277)}
-                beforeUp={(file) => beforeUp(file, 144 / 144)}
-                onChange={(info) => handleChange(info, 2)} style="mainPic"/>
-  </Col>
-  <Col key={2} {...main}>
-    <AvatarView avatar={pic2Url} params={upParams(277, 277)}
-                beforeUp={(file) => beforeUp(file, 144 / 144)}
-                onChange={(info) => handleChange(info, 3)} style="mainPic"/>
-  </Col>
-  <Col key={3} {...main}>
-    <AvatarView avatar={pic3Url} params={upParams(277, 277)}
-                beforeUp={(file) => beforeUp(file, 144 / 144)}
-                onChange={(info) => handleChange(info, 4)} style="mainPic"/>
-  </Col>
-  <Col key={4} {...main}>
-    <AvatarView avatar={pic4Url} params={upParams(277, 277)}
-                beforeUp={(file) => beforeUp(file, 144 / 144)}
-                onChange={(info) => handleChange(info, 5)} style="mainPic"/>
-  </Col>
-</Row>);
+    <Col key={0}>
+      <AvatarView avatar={coverUrl} params={upParams(532, 320)}
+                  beforeUp={(file) => beforeUp(file, 133 / 80)}
+                  onChange={(info) => handleChange(info, 1)} style="avatar"/>
+    </Col>
+    <Col key={1}>
+      <AvatarView avatar={pic1Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 2)} style="mainPic"/>
+    </Col>
+    <Col key={2}>
+      <AvatarView avatar={pic2Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 3)} style="mainPic"/>
+    </Col>
+    <Col key={3}>
+      <AvatarView avatar={pic3Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 4)} style="mainPic"/>
+    </Col>
+    <Col key={4}>
+      <AvatarView avatar={pic4Url} params={upParams(277, 277)}
+                  beforeUp={(file) => beforeUp(file, 144 / 144)}
+                  onChange={(info) => handleChange(info, 5)} style="mainPic"/>
+    </Col>
+  </Row>);
 
 let blobFile = null;
 // @todo 按照Pro Antd分步表单的方式，实现分片式信息表单，突出内容信息、交易信息。
 const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
   const [form] = Form.useForm();
+  const editorRef = useRef(null);
   const [coverUrl, setCoverUrl] = useState(undefined);
   const [pic1Url, setPic1Url] = useState(undefined);
   const [pic2Url, setPic2Url] = useState(undefined);
   const [pic3Url, setPic3Url] = useState(undefined);
   const [pic4Url, setPic4Url] = useState(undefined);
   const [aspect, setAspect] = useState(1);
-  const [rewardStatus, setReward] = useState(false);
   const cropRef = useRef(null);
   const [cropVisible, setCropVisible] = useState(false);
   const [cropSrc, setCropSrc] = useState('');
@@ -426,6 +345,7 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
   const [tagValue, setTagValue] = useState([]);
   const [treeData, setTreeData] = useState([]);
   const [tagData, setTagData] = useState([]);
+  const [content, setContent] = useState('');
 
   useEffect(async () => {
     const resData = await fetchEnumMap();
@@ -455,6 +375,10 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
     return null;
   }
 
+  useEffect(() => {
+    form.setFieldsValue({pubContent: content});
+  }, [content]);
+
   const {validateFields, getFieldsValue} = form;
 
   const onPrev = () => {
@@ -474,6 +398,11 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
   const onValidateForm = async () => {
     const values = await validateFields();
 
+    if (!values.pubContent) {
+      message.error("请描述详情！");
+      return;
+    }
+
     const {geographic = {}, ...otherValues} = values;
     const base = {
       province: geographic?.province?.key?? '',
@@ -483,7 +412,7 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
 
     if (dispatch) {
       dispatch({
-        type: 'bookInfo/submitStepFormInfo',
+        type: 'bookInfo/submitStepForm',
         payload: {...data, ...base, pubType: 'info'},
       });
 
@@ -512,7 +441,7 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
   };
 
   const beforeUp = (file, asp) => {
-    const isGt50K = file.size / 1024 / 1024 > 12;
+    const isGt50K = file.size / 1024 / 1024 > 15;
     if (isGt50K) {
       return message.error('图片大小超限').then(() => false);
     }
@@ -580,9 +509,12 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
 
   const typeProps = {
     treeData,
+    showSearch: true,
+    treeNodeFilterProp: "title",
     value: termValue,
     onChange: setTermValue,
     treeCheckable: true,
+    treeDefaultExpandAll: true,
     treeLine: true,
     treeCheckStrictly: true,
     showCheckedStrategy: SHOW_PARENT,
@@ -602,13 +534,10 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
     options: tagData,
   }
 
-  const mainCover = {xs: 24, sm: 24, md: 24, lg: 24, xl: 24,};
-  const main = {xs: 24, sm: 24, md: 12, lg: 12, xl: 12,};
-
   return (
     <>
       <div className={styles.baseView}>
-        <div className={styles.left}>
+        <div className={styles.content}>
           <Form
             {...formItemLayout}
             form={form}
@@ -617,7 +546,41 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
             hideRequiredMark
             initialValues={data}
           >
-            {formContent(privacyEnum, rewardStatus, setReward, typeProps, tagProps)}
+            <Form.Item label="封面与主图" className={styles.main}>
+              {picHandle(coverUrl, beforeUp, handleChange, pic1Url, pic2Url, pic3Url, pic4Url)}
+            </Form.Item>
+            {formContent(privacyEnum, typeProps, tagProps)}
+            <Form.Item name="pubContent" noStyle>
+              <textarea hidden
+                    value={content} onChange={(e) => setContent(e.target.value)}/>
+              <Editor
+                onInit={(evt, editor) => {
+                  editorRef.current = editor;
+                }}
+                init={{
+                  height: '250px',
+                  width: '100%',
+                  menubar: false,
+                  language: 'zh_CN',
+                  branding: false,
+                  resize: true,
+                  convert_urls: false,
+                  mobile: {
+                    width: '100%',
+                    height: '250px',
+                    resize: true,
+                    menubar: false,
+                    toolbar: ['fullscreen bold italic | alignleft aligncenter alignright alignjustify undo redo | paste'],
+                  },
+                  plugins: [
+                    'fullscreen table paste wordcount importcss hr nonbreaking toc textpattern noneditable'
+                  ],
+                  toolbar: ['fullscreen bold italic | forecolor backcolor table | alignleft aligncenter alignright alignjustify undo redo | paste'],
+                }}
+                onEditorChange={(e) => setContent(e)}
+                value={content}
+              />
+            </Form.Item>
             <Form.Item
               wrapperCol={{
                 xs: {
@@ -638,9 +601,6 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
               </Button>
             </Form.Item>
           </Form>
-        </div>
-        <div className={styles.right}>
-          {picHandle(mainCover, coverUrl, beforeUp, handleChange, main, pic1Url, pic2Url, pic3Url, pic4Url)}
         </div>
       </div>
       <Divider style={{ margin: '40px 0 24px', }} />
