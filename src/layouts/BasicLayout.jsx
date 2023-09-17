@@ -69,7 +69,6 @@ const BasicLayout = (props) => {
 
   useEffect(() => { // 获取域信息
     const homeFlag = location.pathname === getHome();
-
     if (site) {
       const {siteName, siteTitle, siteKeyword, siteDescription, siteLogo, favicon} = site;
       const pageDesc = siteTitle ? ` - ${siteName}` : '';
@@ -128,7 +127,7 @@ const BasicLayout = (props) => {
           return lgo;
         }}
         // pageTitleRender={(siteSettings) => siteSettings.site}
-        footerRender={() => isHome && <WldosFooterDom/>} // 如果组件内使用了connect，这里需要返回react组件(首字母大写)，否则直接返回组件变量
+        footerRender={() => (isHome || tdk.pubType === 'page') && <WldosFooterDom/>} // 如果组件内使用了connect，这里需要返回react组件(首字母大写)，否则直接返回组件变量
         rightContentRender={() => <RightContent />}
         postMenuData={(menu) => { // 在显示前对菜单数据进行查看，修改不会触发重新渲染
           menuDataRef.current = menu || [];

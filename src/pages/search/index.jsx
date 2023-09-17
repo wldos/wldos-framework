@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect, useState} from 'react';
 import ProList from '@ant-design/pro-list';
 import {PageContainer} from "@ant-design/pro-layout";
 import {Link} from "umi";
@@ -17,18 +17,18 @@ const getUrl = ({pubType, id}) => {
 
 const Search = (props) => {
   const {loading, ...restProps} = props;
-  const {location: {state = {wd: '',}}} = restProps;
-  let param = {wd: '',};
-  if (state?.wd && state.wd !== param.wd) {
+  const {location: {state = {wd: undefined,}}} = restProps;
+  const [kd, setWord] = useState({keyword: ''});
+  const [fs, setFang] = useState(undefined);
+  const temp = JSON.parse(sessionStorage.getItem('wo_search'))?? {};
+  if (state?.wd && fs === 1 && state.wd !== temp.keyword) {
     const { wd } = state;
-    param = { wd };
-    sessionStorage.setItem('wo_search', JSON.stringify(param));
-  } else {
-    const temp = JSON.parse(sessionStorage.getItem('wo_search'));
-    if (temp && temp.wd) {
-      param = temp;
-    }
+    sessionStorage.setItem('wo_search', JSON.stringify(kd));
+    setWord({ keyword: wd });
   }
+  useEffect(() => {
+    setFang(1);
+  }, [state?.wd]);
 
   return (
     <PageContainer
@@ -43,7 +43,7 @@ const Search = (props) => {
               },
               {
                 path: '',
-                breadcrumbName: `关键字 "${param.wd}" 的搜索结果`
+                breadcrumbName: kd.keyword ? `关键字 "${kd.keyword}" 的搜索结果` : '输入关键字查询'
               }
             ]
           }
@@ -54,11 +54,18 @@ const Search = (props) => {
       search={{}} rowKey="id"
       headerTitle="查询结果"
       loading={loading}
-      params={param}
+      params={kd}
+      onSubmit={() => setFang(2)}
       request={async (params, sorter, filter) => {
-        const {wd, ...other} = params;
+        const {wd, keyword, ...other} = params;
+        let wc = keyword;
+        if (fs === 2) {
+          sessionStorage.setItem('wo_search', JSON.stringify({keyword: wd}));
+          wc = wd;
+          setWord({ keyword: wd });
+        }
         const res = await search({
-          wd: wd?? param.wd,
+          wd: wc,
           ...other,
           sorter,
           filter});
@@ -68,7 +75,7 @@ const Search = (props) => {
           success: true,
         });
       }}
-      pagination={{pageSize: 5,}}
+      pagination={{pageSize: 15,}}
       metas={{
         title: {
           dataIndex: 'pubTitle',

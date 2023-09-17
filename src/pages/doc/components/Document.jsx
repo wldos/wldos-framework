@@ -43,7 +43,7 @@ const Document = ({currentChapter = {id: '', parentId: '', pubTitle: '', pubCont
 
   const articleBody = article.id && (
     <Typography>
-      <Title level={2} style={titleStyle}>{article.pubTitle}</Title>
+      <Title level={1} style={titleStyle}>{article.pubTitle}</Title>
       <div className={styles.pubMeta}>
         <Avatar
           key={1}

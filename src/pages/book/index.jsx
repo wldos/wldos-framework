@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import {connect, history} from 'umi';
-import {Button, message} from 'antd';
+import {Button, message, Switch} from 'antd';
 import {PlusOutlined} from '@ant-design/icons';
 import styles from './style.less';
 import HomeOutlined from "@ant-design/icons/HomeOutlined";
@@ -9,9 +9,11 @@ import BookList from "@/pages/book/components/booklist";
 import BookView from "@/pages/book/components/BookView";
 import EditBookForm from "@/pages/book/components/EditBookForm";
 import {addBook, addChapter} from "@/pages/book/service";
+import updateDarkTheme from "@/components/DarkTheme/UpdateTheme";
 
 class Book extends Component {
   main = undefined;
+  darkMode = localStorage.getItem("darkMode") === "1";
 
   constructor(props) {
     super(props);
@@ -19,6 +21,7 @@ class Book extends Component {
       mode: 'inline',
       modalVisible: false,
       url: '',
+      darkMode: false,
     };
   }
 
@@ -32,11 +35,19 @@ class Book extends Component {
     this.query();
     if (this.props.match)
       localStorage.setItem('bookUrl', this.props.match.url);
+    updateDarkTheme(this.darkMode).then();
   }
 
   componentWillUnmount() {
     window.removeEventListener('resize', this.resize);
   }
+
+  switchDarkMode = () => {
+    localStorage.setItem("darkMode", this.darkMode ? "0" : "1");
+    this.darkMode = !this.darkMode;
+    this.setState({darkMode: this.darkMode});
+    updateDarkTheme(this.darkMode).then();
+  };
 
   query = () => {
     const {dispatch, match: {path, params}} = this.props;
@@ -186,6 +197,7 @@ class Book extends Component {
         pubTitle: bookInfo.pubTitle,
         subTitle: bookInfo.subTitle,
         pubType: bookInfo.pubType,
+        pubName: bookInfo.pubName,
         province: bookInfo.province,
         city: bookInfo.city,
         ornPrice: bookInfo.ornPrice,
@@ -227,7 +239,7 @@ class Book extends Component {
       match,
     } = this.props;
 
-    const {mode, modalVisible} = this.state;
+    const {mode, modalVisible, darkMode} = this.state;
 
     if (match?.url !== localStorage?.getItem('bookUrl')) {
       this.query();
@@ -247,6 +259,7 @@ class Book extends Component {
           <div>
             <Button type="primary" shape="round" style={{ marginLeft: 2,}} href="/" target="_parent"><HomeOutlined/>返首页</Button>
             <Button type="text" style={{ marginLeft: 2,}} onClick={() => this.setModalVisible(true)}><PlusOutlined/>新建作品</Button>
+            <Switch checkedChildren="🌙" unCheckedChildren="☀" onClick={this.switchDarkMode} defaultChecked={darkMode} size={"small"} />
           </div>
           <div className={styles.itemList}>
             <BookList {...{ match, mode, history}} />

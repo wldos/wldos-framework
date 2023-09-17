@@ -170,9 +170,6 @@ class Center extends Component {
     dispatch({
       type: 'account/fetchCurrent',
     });
-    dispatch({
-      type: 'center/fetch',
-    });
 
     this.queryCategory(dispatch);
   }

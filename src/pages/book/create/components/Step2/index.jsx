@@ -593,11 +593,11 @@ const Step2 = ({data, dispatch, submitting, privacyEnum = []}) => {
                 },
               }}
             >
-              <Button type="primary" onClick={onValidateForm} loading={submitting}>
-                提交
-              </Button>
-              <Button onClick={onPrev} style={{ marginLeft: 8, }}>
+              <Button onClick={onPrev}>
                 上一步
+              </Button>
+              <Button type="primary" onClick={onValidateForm} loading={submitting}  style={{ marginLeft: 8, }}>
+                提交
               </Button>
             </Form.Item>
           </Form>

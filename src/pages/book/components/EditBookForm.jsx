@@ -14,7 +14,6 @@ import {
 } from "@/pages/book/create/components/Step2";
 import {fetchEnumPubType} from "@/services/enum";
 import {upParams} from "@/components/FileUpload";
-import Draggable from 'react-draggable';
 
 const RadioGroup = Radio.Group;
 
@@ -394,15 +393,6 @@ const UpdateForm = (props) => {
       visible={updateModalVisible}
       footer={renderFooter()}
       onCancel={() => handleUpdateModalVisible()}
-     modalRender={modal => (
-       <Draggable
-         disabled={disabled}
-         bounds={bounds}
-         onStart={(event, uiData) => onStart(event, uiData)}
-       >
-         <div ref={draggleRef}>{modal}</div>
-       </Draggable>
-     )}
     >
       {renderContent()}
     </Modal>

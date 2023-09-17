@@ -13,7 +13,7 @@ const InfoCategory = (props) => {
       pageUrl={url}
       page={page}
       pageName="product"
-      slugTerm={slugCategory}
+      slugTerm={slugCategory?? '0'}
     />
   );
 };

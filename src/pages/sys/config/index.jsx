@@ -186,8 +186,8 @@ const SysOptions = () => {
             {
               required: true,
               min: 2000,
-              max: 33031,
-              message: '单个发布内容最多33031字符，最少2000字符',
+              max: 53610,
+              message: '单个发布字符数上限最多53610，最少2000',
               validator: async (rule, value) => validateNum(rule, value),
             },
           ]}

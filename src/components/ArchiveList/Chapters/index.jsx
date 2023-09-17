@@ -5,7 +5,7 @@ import {Link} from 'umi';
 import ChapterListContent from '../ChapterListContent';
 import styles from './index.less';
 import InfiniteScroll from "react-infinite-scroller";
-import {typeEnum, typeUrl} from "@/utils/utils";
+import {typeUrl} from "@/utils/utils";
 
 const Chapters = (props) => { // isBook=product表示是作品列表，否则是章节列表，如果为空是独立文章作品列表
   const {list = [], loading, fetchMore, pageSize, total, cur, star, isBook} = props;

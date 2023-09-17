@@ -141,13 +141,13 @@ export function genCrumbs(crumbs = [], tailName='') {
  * @param titlePrefix 标题前缀
  * @param dispatch 转发
  */
-export function genTdkCrumbs(data = {seoCrumbs: {title: '', keywords: '', description: '', crumbs: []}}, dispatch, tailName = '', titlePrefix = '') {
-  const { seoCrumbs: {title = '没有内容', keywords = '', description = '', crumbs = []} } = data;
+export function genTdkCrumbs(data = {seoCrumbs: {title: '', keywords: '', description: '', pubType: '', crumbs: []}}, dispatch, tailName = '', titlePrefix = '') {
+  const { seoCrumbs: {title = '没有内容', keywords = '', description = '', pubType = '', crumbs = []} } = data;
   const bcs = genCrumbs(crumbs, tailName);
   if (dispatch) {
     dispatch({
       type: 'user/saveTdk',
-      payload: {title: `${titlePrefix}${title}`, keywords, description, crumbs: bcs}
+      payload: {title: `${titlePrefix}${title}`, keywords, description, pubType, crumbs: bcs}
     });
   }
 }
@@ -248,4 +248,12 @@ export const headerFix = {
 export const typeEnum = {'doc': '文档', 'info': '信息', 'book': '合集', 'post': '文章'};
 export const typeUrl = (item) => item.pubType === 'info' ? `/info-${item.id}.html` :
     (item.pubType === 'book' ? `/product-${item.id}.html`: (
-      item.pubType === 'doc' ? `/doc/book/${item.id}.html` : `/archives-${item.id}.html`));
+      item.pubType === 'doc' ? `/doc/book/${item.id}.html` :
+      (item.pubType === 'page' ? `/${item.pubName}` : `/archives-${item.id}.html`)));
+export function isPc () {
+  const _$=["Win", "Mac", "X11"];
+  const is_win=navigator["platform"]["indexOf"](_$[0])===0;
+  const is_mac=navigator["platform"]["indexOf"](_$[1])===0;
+  const is_x11=(navigator["platform"]===_$[2]);
+  return is_win || is_mac || is_x11;
+}

@@ -83,11 +83,6 @@ class AvatarDropdown extends React.Component {
         ) : (
             <span className={`${styles.action} ${styles.account} ${styles.hide}`}>
                 <span className={` anticon`}><a onClick={() => redirectReq('/user/login')}>登录</a></span>
-          <span className={` anticon`}
-                style={{
-                    marginLeft: 10,
-                }}
-          ><a onClick={() => redirectReq('/user/register')}>注册</a></span>
       </span>
         );
     };
