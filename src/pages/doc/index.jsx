@@ -57,7 +57,7 @@ const Doc = (props) => {
   };
 
   const callback4Chapter = (dispatch, resp) => {
-    if (resp.message === 'ok') {
+    if (resp?.message === 'ok') {
       const {id: bookId, chapter} = resp.data;
       if (chapter?.length > 0) {
         const {id: chapterId} = chapter[0];

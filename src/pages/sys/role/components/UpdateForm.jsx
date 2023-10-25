@@ -105,7 +105,7 @@ const UpdateForm = (props) => {
             {
               required: false,
               message: '最多50个字！',
-              max: 50,
+              max: 150,
             },
           ]}
         >

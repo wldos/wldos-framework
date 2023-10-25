@@ -352,6 +352,10 @@ const routes = [
             component: './home/infoCategory',
           },
           {
+            path: '/info/page/:page',
+            component: './home/infoCategory',
+          },
+          {
             path: '/info/category/:slugCategory',
             component: './home/infoCategory',
           },
@@ -380,6 +384,10 @@ const routes = [
             component: './book/create',
           },
           {
+            path: '/xiupu',
+            component: './book/create/pub',
+          },
+          {
             path: '/product-:bookId.html',
             component: './book/detail',
           },
@@ -398,22 +406,6 @@ const routes = [
           {
             path: '/archives-:id.html',
             component: './book/article',
-          },
-          {
-            path: '/product-:slug',
-            component: './book/detail/slug',
-          },
-          {
-            path: '/info-:slug',
-            component: './book/detail/info/slug',
-          },
-          {
-            path: '/archive-:slug',
-            component: './book/article/slug',
-          },
-          {
-            path: '/page-:slugPage',
-            component: './book/page',
           },
           {
             path: '/product-:bookId/:preview',
@@ -447,6 +439,10 @@ const routes = [
                 component: './account/settings',
               },
             ],
+          },
+          {
+            path: '/:slug',
+            component: './book/page',
           },
           {
             component: '404',

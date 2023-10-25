@@ -9,6 +9,15 @@ Disallow: /404
 Disallow: /*.css$
 Disallow: /*.js$
 Disallow: /api/com*
+User-agent: Googlebot
+Allow: .js
+Allow: .css
+User-agent: Bingbot
+Allow: .js
+Allow: .css
+User-agent: msnbot
+Allow: .js
+Allow: .css
 # for google
 # Sitemap: http://domain.com/sitemap.xml
 # for baidu
