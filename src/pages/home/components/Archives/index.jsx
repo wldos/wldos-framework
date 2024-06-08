@@ -26,11 +26,12 @@ const Archives = (props) => {
     pageUrl, // 带分页号的url
     pageName, // 侧边栏定位页名称: 'product'|'archive'|'tag'...
     slugTerm, // 分类别名：${match.slugCategory}|${match.slugTag}
+    termType
   } = props;
 
   let path;
   if (slugTerm) {
-    path = `/archives/category/${slugTerm}`;
+    path = `/archives/${termType === 'tag' ? 'tag' : 'category'}/${slugTerm}`;
   } else {
     path = url;
   } 
@@ -66,7 +67,7 @@ const Archives = (props) => {
       current: page || 1,
       
       listStyle: 'archive',
-      sorter: {"updateTime":"descend"},
+      sorter: {"createTime":"descend"},
       path
     });
 
@@ -92,7 +93,7 @@ const Archives = (props) => {
       pageSize: data.pageSize,
       current: num,
       listStyle: 'archive',
-      sorter: {"updateTime":"descend"},
+      sorter: {"createTime":"descend"},
       path
     });
     setLoading(false);

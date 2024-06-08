@@ -14,7 +14,7 @@ const ArchivesTag = (props) => {
       pageUrl={url}
       page={page}
       pageName="product"
-      
+      termType = "tag"
       slugTerm={slugTag}
     />
   );

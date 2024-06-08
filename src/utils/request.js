@@ -35,7 +35,7 @@ const errorHandler = (error) => {
 
   if (response && response.status) {
     const {status} = response;
-    if (response.status === 401) {
+    if (status === 401) {
       // 刷新token失败则重新登录
       clearAuthority();
       const {redirect} = getPageQuery();
@@ -48,22 +48,14 @@ const errorHandler = (error) => {
         });
       }
     } else if (status === 403) {
-      notification.error({
+      notification.warn({
         message: '未授权操作',
-        description: '您当前未取得此操作权限',
-      });
-    } else {
-      const errorText = codeMessage[response.status] || response.statusText;
-      const { /* url, */ message} = response;
-      notification.error({
-        message: `请求异常${status}: ${message} `,
-        description: errorText,
+        //description: '您当前未取得此操作权限',
       });
     }
   } else if (!response) {
-    notification.error({
-      description: '您的网络发生异常，无法连接服务器',
-      message: '网络异常',
+    notification.warn({
+      message: 'hold on! 您的请求未及响应！',
     });
   }
   return response;
@@ -75,11 +67,12 @@ const errorHandler = (error) => {
 const req = extend({errorHandler});
 // 拦截请求后响应
 req.interceptors.response.use((res, ) => {
-  if (res.headers.get("token") && res.headers.get("refresh")) {
+  const { headers } = res;
+  if (headers.get("token") && headers.get("refresh")) {
     setAuthority(
       {token: {
-      accessToken: res.headers.get('token'),
-      refresh: res.headers.get('refresh')
+      accessToken: headers.get('token'),
+      refresh: headers.get('refresh')
       },
     });
   }

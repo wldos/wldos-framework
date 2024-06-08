@@ -45,7 +45,7 @@ const Article = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={listSide}
-      renderItem={({cover, id, members, pubTitle, pubType, subTitle, updateTime}, index) => (
+      renderItem={({cover, id, members, pubTitle, pubType, subTitle, createTime}, index) => (
         <List.Item key={`${id}-prod-${index}`}>
             <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                   cover={<img alt={pubTitle} src={cover}/>}>
@@ -53,7 +53,7 @@ const Article = (props) => {
                 title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
               />
               <div className={styles.cardItemContent}>
-                <span>{moment(updateTime).fromNow()}</span>
+                <span>{moment(createTime).fromNow()}</span>
                 <div className={styles.avatarList}>
                   <AvatarList size="small">
                     {
@@ -97,7 +97,7 @@ const Article = (props) => {
           tips={article.member.nickname}
         />{' '}
         <Link to={`/archives-author/${article.member.id}.html`} target="_blank" rel="noopener">{article.member.nickname}</Link>
-        <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
+        <em>{moment(article.createTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
       <div className={styles.entry} dangerouslySetInnerHTML={{ __html: article.pubContent}}>

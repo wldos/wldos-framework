@@ -13,7 +13,7 @@ const SideCar = ({listSide}) => listSide && (
       gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
     }}
     dataSource={listSide}
-    renderItem={({cover, pubType, id, members, pubTitle, subTitle, updateTime}) => (
+    renderItem={({cover, pubType, id, members, pubTitle, subTitle, createTime}) => (
       <List.Item>
           <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                 cover={<img alt={pubTitle} src={cover}/>}>
@@ -21,7 +21,7 @@ const SideCar = ({listSide}) => listSide && (
               title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
             />
             <div className={styles.cardItemContent}>
-              <span>{moment(updateTime).fromNow()}</span>
+              <span>{moment(createTime).fromNow()}</span>
               <div className={styles.avatarList}>
                 <AvatarList size="small">
                   {members.map((member, i) => (

@@ -148,7 +148,7 @@ const BookList = () => {
     },
     {
       title: '日期',
-      dataIndex: 'updateTime',
+      dataIndex: 'createTime',
       sorter: true,
       valueType: 'dateTime',
     },

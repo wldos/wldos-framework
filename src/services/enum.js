@@ -12,6 +12,9 @@ export async function queryEnumResource() {
 export async function fetchEnumPubStatus() {
   return request(`${prefix}/enum/select/pubStatus`);
 }
+export async function fetchEnumIsCollect() {
+  return request(`${prefix}/admin/collector/info/enum/select/collect`);
+}
 export async function fetchEnumPubType() {
   return request(`${prefix}/enum/select/pubType`);
 }

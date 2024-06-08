@@ -41,7 +41,7 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: 1,
-      sorter: {"updateTime":"descend"},
+      sorter: {"createTime":"descend"},
       path
     });
 
@@ -62,7 +62,7 @@ const Articles = (props) => {
     const res = await queryBookList({
       pageSize: data.pageSize,
       current: num,
-      sorter: {"updateTime":"descend"},
+      sorter: {"createTime":"descend"},
       path
     });
     setLoading(false);

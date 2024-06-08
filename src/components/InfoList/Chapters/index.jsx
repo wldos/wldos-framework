@@ -115,7 +115,7 @@ const Chapters = (props) => {
             pageSize: data.pageSize,
             current: cur,
             filter,
-            sorter: {...sorter, "updateTime":"descend"},
+            sorter: {...sorter, "createTime":"descend"},
           });
 
           if (res?.data) {
@@ -164,7 +164,7 @@ const Chapters = (props) => {
                 <div>
                   <Space split={<Divider type="vertical" />}>
                     <span>{item.city?? '火星'}</span>
-                    <span>{moment(item.updateTime).fromNow()}</span>
+                    <span>{moment(item.createTime).fromNow()}</span>
                     <span style={{color: 'red'}}>{`￥${item.ornPrice?? '面议'}元`}</span>
                   </Space>
                 </div>

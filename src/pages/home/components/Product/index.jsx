@@ -29,7 +29,7 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: 1,
-        sorter: {"updateTime":"descend"},
+        sorter: {"createTime":"descend"},
         path: url
       },
     });
@@ -42,7 +42,7 @@ const Products = (props) => {
       payload: {
         pageSize,
         current: num,
-        sorter: {"updateTime":"descend"},
+        sorter: {"createTime":"descend"},
         path: url
       },
     });
@@ -68,7 +68,7 @@ const Products = (props) => {
         loading={loading}
         grid={{gutter: 24,xs: 1,sm: 2,md: 3,lg: 3,xl: 4,xxl: 4,}}
         dataSource={list}
-        renderItem={({pubType, id, pubTitle, cover, updateTime, members}) => (
+        renderItem={({pubType, id, pubTitle, cover, createTime, members}) => (
           <List.Item>
               <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                     cover={<img alt={pubTitle} src={cover}/>}>
@@ -76,7 +76,7 @@ const Products = (props) => {
                   title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
                 />
                 <div className={styles.cardItemContent}>
-                  <span>{moment(updateTime).fromNow()}</span>
+                  <span>{moment(createTime).fromNow()}</span>
                   <div className={styles.avatarList}>
                     {members && <AvatarList size="small">
                       {genAvatars(`${id}-product-`, members)}

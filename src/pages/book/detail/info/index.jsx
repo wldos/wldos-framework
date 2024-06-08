@@ -152,9 +152,9 @@ const Info = (props) => {
             span: 4,
           },
           {
-            title: '更新时间',
-            key: 'updateTime',
-            dataIndex: 'updateTime',
+            title: '发布时间',
+            key: 'createTime',
+            dataIndex: 'createTime',
             valueType: 'dateTime',
             span: 4,
           },
@@ -173,7 +173,7 @@ const Info = (props) => {
         gutter: 24, xs: 1, sm: 1, md: 1, lg: 1, xl: 1, xxl: 1,
       }}
       dataSource={list}
-      renderItem={({cover, id, pubType, members, pubTitle, subTitle, updateTime}) => (
+      renderItem={({cover, id, pubType, members, pubTitle, subTitle, createTime}) => (
         <List.Item>
             <Card className={styles.card} hoverable onClick={() => window.open(typeUrl({pubType, id}), '_blank')}
                   cover={<img alt={pubTitle} src={cover}/>}>
@@ -181,7 +181,7 @@ const Info = (props) => {
                 title={<Link to={typeUrl({pubType, id})} target="_blank" rel="noopener">{pubTitle}</Link>}
               />
               <div className={styles.cardItemContent}>
-                <span>{moment(updateTime).fromNow()}</span>
+                <span>{moment(createTime).fromNow()}</span>
                 <div className={styles.avatarList}>
                   <AvatarList size="small">
                     {genAvatars(id, members)}

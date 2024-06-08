@@ -14,6 +14,7 @@ const ArchivesCategory = (props) => {
       page={page}
       pageName="all"
       slugTerm={slugCategory}
+      termType = "category"
     />
   );
 };

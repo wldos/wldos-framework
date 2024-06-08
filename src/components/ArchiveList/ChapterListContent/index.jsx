@@ -4,7 +4,7 @@ import moment from 'moment';
 import styles from './index.less';
 import {Avatar} from "antd";
 
-const ChapterListContent = ({ data: { id, pubExcerpt, pubType, createBy, updateTime, member } }) => (
+const ChapterListContent = ({ data: { id, pubExcerpt, pubType, createBy, createTime, member } }) => (
   <div className={styles.listContent}>
     {/* eslint-disable-next-line no-nested-ternary */}
     <div className={styles.description} dangerouslySetInnerHTML={{__html: pubType === 'book' ?
@@ -19,7 +19,7 @@ const ChapterListContent = ({ data: { id, pubExcerpt, pubType, createBy, updateT
         tips={member.nickname}
       />
       <Link to={`/archives-author/${createBy}.html`} target="_blank" rel="noopener">{member.nickname.length > 2 ? `${member.nickname.substring(0, 2)}...` : `${member.nickname}`}</Link>{' 发布于'}
-      <em>{moment(updateTime).format('YYYY-MM-DD HH:mm')}</em>
+      <em>{moment(createTime).format('YYYY-MM-DD HH:mm')}</em>
     </div>)}
   </div>
 );

@@ -51,7 +51,7 @@ const Document = ({currentChapter = {id: '', parentId: '', pubTitle: '', pubCont
           tips={article.member.nickname}
         />{' '}
         <Link to={`/archives-author/${article.member.id}.html`} target="_blank" rel="noopener">{article.member.nickname}</Link>
-        <em>{moment(article.updateTime).format('YYYY-MM-DD HH:mm')}</em>
+        <em>{moment(article.createTime).format('YYYY-MM-DD HH:mm')}</em>
         {' '}阅读 {article.views}
       </div>
       <div className={styles.entry}>

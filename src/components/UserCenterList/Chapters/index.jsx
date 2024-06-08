@@ -113,7 +113,7 @@ const Chapters = (props) => {
             path,
             ...params,
             filter,
-            sorter: {...sorter, "updateTime":"descend"},
+            sorter: {...sorter, "createTime":"descend"},
           });
           return Promise.resolve({
             total: res?.data?.total || 0,
@@ -162,7 +162,7 @@ const Chapters = (props) => {
                 <div>
                   <Space split={<Divider type="vertical" />}>
                     <span>{item.city?? '火星'}</span>
-                    <span>{moment(item.updateTime).fromNow()}</span>
+                    <span>{moment(item.createTime).fromNow()}</span>
                     <span style={{color: 'red'}}>{item.ornPrice ? `￥${item.ornPrice}元` : '面议'}</span>
                   </Space>
                 </div>
