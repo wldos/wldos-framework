@@ -5,7 +5,7 @@ const Monitor = () => {
   return (
     <>
       <div className={styles.tabsCard}  >
-        <div className={styles.flow}><img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" /></div>
+        <div className={styles.flow}><img alt="WLDOS" src="http://www.wldos.com/store/wldos.svg" /></div>
       </div>
     </>
   );

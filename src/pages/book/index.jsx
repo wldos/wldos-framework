@@ -279,7 +279,7 @@ class Book extends Component {
                 </div>
                 <div className={styles.right}>
                   {currentBook?.chapter?.length > 0 ? <BookView {...{dispatch, currentChapter}} />
-                    : <div className={styles.flow}><img alt="WLDOS" src="https://www.wldos.com/store/wldos.svg" /></div>}
+                    : <div className={styles.flow}><img alt="WLDOS" src="http://www.wldos.com/store/wldos.svg" /></div>}
                 </div>
               </div>)
               : <BookView {...{dispatch, currentChapter, isSingle: true}} />

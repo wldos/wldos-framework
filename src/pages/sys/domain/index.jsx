@@ -244,14 +244,14 @@ const DomainList = () => {
   const foot = "<div>\n" +
     "<h3>关于本站</h3>\n" +
     "<div>\n" +
-    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\n" +
-    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\n" +
+    "<p><a href=\"http://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">关于我们</a></p>\n" +
+    "<p><a href=\"http://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">联系我们</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\n" +
+    "<p><a href=\"http://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">加入我们</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\n" +
+    "<p><a href=\"http://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">隐私协议</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\n" +
+    "<p><a href=\"http://www.wldos.com/#\" target=\"_blank\" rel=\"noopener noreferrer\">售后服务</a>\n" +
     "</p>\n" +
     "</div>\n" +
     "</div>\n" +
@@ -259,33 +259,33 @@ const DomainList = () => {
     "<h3>会员通道</h3>\n" +
     "<div>\n" +
     "<p>\n" +
-    "<a href=\"https://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\n" +
+    "<a href=\"http://www.wldos.com/user/login\" rel=\"nofollow\">登录</a>/<a href=\"https://www.wldos.com/register-2\" rel=\"nofollow\">注册</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\n" +
-    "<p><a href=\"https://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\n" +
+    "<p><a href=\"http://www.wldos.com/account\" rel=\"nofollow\">个人中心</a></p>\n" +
+    "<p><a href=\"http://www.wldos.com/ucenter?pd=ref\" rel=\"nofollow\">代理推广</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\n" +
+    "<p><a href=\"http://www.wldos.com/ucenter?pd=money\" rel=\"nofollow\">在线充值</a>\n" +
     "</p>\n" +
-    "<p><a href=\"https://www.wldos.com/archives-category/blog\">技术博客</a></p>\n" +
-    "<p><a href=\"https://www.wldos.com/help\">会员帮助</a></p>\n" +
+    "<p><a href=\"http://www.wldos.com/archives-category/blog\">技术博客</a></p>\n" +
+    "<p><a href=\"http://www.wldos.com/help\">会员帮助</a></p>\n" +
     "</div>\n" +
     "</div>\n" +
     "<div><h3>服务领域</h3>\n" +
     "<div>\n" +
     "<p>\n" +
-    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\n" +
+    "  <a href=\"http://www.wldos.com/archives-category/shopproduct/prosite\">网站建设</a>\n" +
     "</p>\n" +
     "<p>\n" +
-    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\n" +
+    "  <a href=\"http://www.wldos.com/archives-category/shopproduct/protools\">软件工具</a>\n" +
     "</p>\n" +
     "<p>\n" +
-    "  <a href=\"https://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\n" +
+    "  <a href=\"http://www.wldos.com/archives-category/shopproduct/prodev\">开发框架</a>\n" +
     "</p>\n" +
     "<p><a\n" +
-    "  href=\"https://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\n" +
+    "  href=\"http://www.wldos.com/archives-category/shopproduct/proengine\">应用引擎</a>\n" +
     "</p>\n" +
     "<p><a\n" +
-    "  href=\"https://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\n" +
+    "  href=\"http://www.wldos.com/archives-category/shopproduct/resolution\">解决方案</a>\n" +
     "</p>\n" +
     "</div>\n" +
     "</div>\n" +
@@ -334,10 +334,10 @@ const DomainList = () => {
 
   const copy = "<p>\n" +
     "<a href=\"http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37xxxx20xxxxx\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">\n" +
-    "<img src=\"https://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> X公网安备 3701xxx20xxxxx号</a>&nbsp;\n" +
+    "<img src=\"http://www.wldos.com/store/ba.png\" alt=\"beiAn\" width=\"18\" height=\"18\"/> X公网安备 3701xxx20xxxxx号</a>&nbsp;\n" +
     "<a href=\"https://beian.miit.gov.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">XICP备2xx1xxxx号</a>\n" +
-    "<a href=\"https://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n" +
-    "<a href=\"https://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n" +
+    "<a href=\"http://www.wldos.com/privacy\">法律声明</a> | <a href=\"https://www.wldos.com/privacy\">隐私协议</a> | Copyright © 2022\n" +
+    "<a href=\"http://www.wldos.com/\" rel=\"nofollow\">WLDOS</a> 版权所有\n" +
     "</p>";
 
   const columns = [

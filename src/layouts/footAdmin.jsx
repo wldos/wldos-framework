@@ -9,7 +9,7 @@ const wldosFooterDom = (version) => (
       {
         key: 'wldos',
         title: 'WLDOS平台',
-        href: 'https://www.wldos.com',
+        href: 'http://www.wldos.com',
         blankTarget: true,
       },
       {
@@ -21,7 +21,7 @@ const wldosFooterDom = (version) => (
       {
         key: 'xiupu',
         title: '嗅谱网',
-        href: 'https://www.xiupu.cc',
+        href: 'http://www.xiupu.cc',
         blankTarget: true,
       },
     ]}

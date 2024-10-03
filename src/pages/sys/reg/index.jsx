@@ -42,7 +42,7 @@ const License = () => {
           <li><label>授权组织</label>：{licInfo.orgName}</li>
           <li><label>版 本</label>：{editionLabel(licEnum, licInfo.edition)}</li>
           <li><label>版 本 号</label>：{licInfo.version}</li>
-          <li><label>到期时间</label>：{licInfo.expiryTime}</li>
+          {licInfo.edition && licInfo.edition !== 'Free' && (<li><label>到期时间</label>：{licInfo.expiryTime}</li>)}
         </ul>
       </div>
     </div>
