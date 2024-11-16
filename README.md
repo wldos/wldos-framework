@@ -4,7 +4,7 @@
 <h3 align="center" style="margin:30px 0 30px;font-weight:bold;font-size:30px;">云应用支撑平台 - 云物互联驱动</h3>
 <h5 align="center" style="margin:30px 0 30px;font-size:20px;">让专业更有价值，聚焦、开放、管控你的应用生态</h5>
 <p align="center">
- <a href="http://wldos.com/" target="__blank"><img alt="WLDOS-V1.9" src="https://img.shields.io/badge/WLDOS-V1.9-deepskyblue.svg"></a>
+ <a href="http://wldos.com/" target="__blank"><img alt="WLDOS-V2.0" src="https://img.shields.io/badge/WLDOS-V2.0-deepskyblue.svg"></a>
  <a href="https://spring.io/projects/spring-boot#learn" target="__blank"><img alt="SpringBoot-2.7" src="https://img.shields.io/badge/SpringBoot-2.7-bluegreen.svg"></a>
  <a href="https://gitee.com/wldos/wldos/stargazers" target="__blank"><img alt="star" src="https://gitee.com/wldos/wldos/badge/star.svg?theme=dark"></a>
  <a href="https://gitee.com/wldos/wldos/members" target="__blank"><img alt="fork" src="https://gitee.com/wldos/wldos/badge/fork.svg?theme=dark"></a>
@@ -24,10 +24,10 @@ WLDOS®寓意：面向世界的系统，面向未来的系统，我的系统。<
 
 #### 技术交流
 
-QQ 群：830355512   
-公众号：wldos
+QQ群：群一：792559964(已满) 群二：830355512   
+作者公众号：元悉世界 （id:yuanxiyuzhou）
 
-![公众号：wldos](https://gitee.com/wldos/wldos/raw/master/wldos.jpg)
+![作者公众号：元悉世界](元悉世界公众号.jpg)
 
 演示地址：<a href="http://www.wldos.com/user/login?redirect=http%3A%2F%2Fwldos.com%2Fadmin%2Fres%2Fapp">点击前往</a>（官网即演示环境）
 
