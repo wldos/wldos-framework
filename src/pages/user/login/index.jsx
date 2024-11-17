@@ -216,7 +216,6 @@ const Login = (props) => {
                 id: 'pages.login.phoneNumber.placeholder',
                 defaultMessage: '手机号',
               })}
-              onChange={(e) => setMobileStatus(!e.target.value)}
               rules={[
                 {
                   required: true,

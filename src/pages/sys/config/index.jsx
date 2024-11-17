@@ -16,6 +16,9 @@ import {queryLayerCategory} from "@/pages/sys/category/service";
 
 const SysOptions = () => {
   const [form] = Form.useForm();
+  const [tenantStatus, setTenantStatus] = useState(false);
+  const [domainStatus, setDomainStatus] = useState(false);
+  const [commentStatus, setCommentStatus] = useState(false);
   const [emailStatus, setEmailStatus] = useState(false);
   const [treeData, setTreeData] = useState([]);
 
@@ -24,8 +27,10 @@ const SysOptions = () => {
     if (res?.data) {
       form.setFieldsValue(res.data);
       // eslint-disable-next-line camelcase
-      const {wldos_platform_user_register_emailaction = false} = res.data;
-      setEmailStatus(wldos_platform_user_register_emailaction);
+      const {wldos_system_multitenancy_switch = 'false', wldos_system_multidomain_switch = 'false', wldos_platform_user_register_emailaction = 'false'} = res.data;
+      setTenantStatus(wldos_system_multitenancy_switch === 'true');
+      setDomainStatus(wldos_system_multidomain_switch === 'true');
+      setEmailStatus(wldos_platform_user_register_emailaction === 'true');
     }
   }
 
@@ -128,11 +133,11 @@ const SysOptions = () => {
             <Select.Option value="https">https</Select.Option>
           </Select>
         </Form.Item>
-        <Form.Item name="wldos_system_multitenancy_switch" label="多租户模式" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+        <Form.Item name="wldos_system_multitenancy_switch" label="多租户模式">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" checked={tenantStatus} onChange={(e) => setTenantStatus(e)}/>
         </Form.Item>
-        <Form.Item name="wldos_system_multidomain_switch" label="多站点模式" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+        <Form.Item name="wldos_system_multidomain_switch" label="多站点模式">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" checked={domainStatus} onChange={(e) => setDomainStatus(e)}/>
         </Form.Item>
         <Form.Item name="wldos_file_store_path" label="文件存储路径">
           <Input placeholder="默认留空对应根目录下store目录" />
@@ -154,8 +159,8 @@ const SysOptions = () => {
         >
           <Input placeholder="请输入管理员邮箱"/>
         </Form.Item>
-        <Form.Item name="wldos_cms_comment_audit" label="评论审核" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" />
+        <Form.Item name="wldos_cms_comment_audit" label="评论审核">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" checked={commentStatus} onChange={(e) => setCommentStatus(e)}/>
         </Form.Item>
         <Form.Item
           name="wldos_cms_defaultTermTypeId"
@@ -232,8 +237,8 @@ const SysOptions = () => {
         >
           <InputNumber />
         </Form.Item>
-        <Form.Item name="wldos_platform_user_register_emailaction" label="注册是否开启邮箱激活" valuePropName="checked">
-          <Switch checkedChildren="开启" unCheckedChildren="关闭" onChange={(e) => setEmailStatus(e)}/>
+        <Form.Item name="wldos_platform_user_register_emailaction" label="注册是否开启邮箱激活">
+          <Switch checkedChildren="开启" unCheckedChildren="关闭" checked={emailStatus} onChange={(e) => setEmailStatus(e)}/>
         </Form.Item>
         {emailStatus && (<><Form.Item
           name="spring_mail_host"

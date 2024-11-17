@@ -37,7 +37,7 @@ const RegisterResult = ({location}) => {
                     <FormattedMessage
                         id="userRegister-result.register-result.msg"
                         values={{
-                            email: location.state?.account?? 'support@zhiletu.com',
+                            email: location.state?.account?? 'support@xiupu.net',
                         }}
                     />
                 </div>

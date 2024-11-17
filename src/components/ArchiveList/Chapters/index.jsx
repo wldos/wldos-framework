@@ -26,7 +26,6 @@ const Chapters = (props) => { // isBook=product表示是作品列表，否则是
     }
     return temp;
   };
-
   return (
     <InfiniteScroll
       initialLoad={false}

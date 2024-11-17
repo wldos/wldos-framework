@@ -1,9 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {Card, message} from 'antd';
 import styles from './style.less';
-import style from "@/pages/sys/oauth/index.less";
 import {queryIssueVersion, queryLicense} from "@/pages/sys/reg/service";
-import {GridContent} from "@ant-design/pro-layout";
 
 const License = () => {
   const [licInfo, setLicInfo] = useState({orgName: '', prodName: '', edition: '', version: ''});

@@ -318,10 +318,10 @@ const DomainList = () => {
     "  <a href=\"https://user.qzone.qq.com/583716365\" target=\"_blank\" rel=\"noopener nofollow noreferrer\">\n" +
     "    <img src=\"http://localhost:8088/store/qqzone.svg\" style=\"margin-right: 4px\" alt=\"QQ空间\"/>\n" +
     "  </a>\n" +
-    "  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=zhiletu.com&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\n" +
+    "  <a href=\"https://wpa.qq.com/msgrd?v=3&amp;uin=583716365&amp;site=xiupu.net&amp;menu=yes\" rel=\"noopener nofollow noreferrer\">\n" +
     "    <img src=\"http://localhost:8088/store/qq.svg\" style=\"margin-right: 4px\" alt=\"联系QQ\"/>\n" +
     "  </a>\n" +
-    "  <a href=\"mailto:support@zhiletu.com\" rel=\"noopener nofollow noreferrer\">\n" +
+    "  <a href=\"mailto:support@xiupu.net\" rel=\"noopener nofollow noreferrer\">\n" +
     "    <img src=\"http://localhost:8088/store/mail.svg\" style=\"margin-right: 4px\" alt=\"电子邮箱\"/>\n" +
     "  </a>\n" +
     "</p>\n" +

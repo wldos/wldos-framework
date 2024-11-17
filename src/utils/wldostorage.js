@@ -12,16 +12,10 @@ class wldostorage {
     }
 
     init(){
-        /**
-        * @desc 初始化localstorage
-        * @param {String} key 键
-        * @param {String} value 值，若存储数组、对象，需要通过JSON.stringify转换为json字符串
-        * @param {String} expired 过期时间，以分钟为单位
-        */
         const reg = new RegExp(expirefix);
         const data = this.source;
         const list = Object.keys(data);
-        for (let i = 0, len = list.length; i < len; i += 1) { // 据说，js用优化的for循环性能最高
+        for (let i = 0, len = list.length; i < len; i += 1) {
           const item = list[i];
           const { key } = item;
           if( !reg.test(key)){
@@ -43,11 +37,6 @@ class wldostorage {
     }
 
     get(key) {
-        /**
-        * @desc 从localstorage获取项
-        * @param {String} key 键
-        * @param {String} expired 存储时为非必须字段，所以有可能取不到，默认为 Date.now+1
-        */
         const { source } = this;
 
         const now = Date.now();
@@ -64,12 +53,6 @@ class wldostorage {
 
 
     set(key, value, expired) {
-        /**
-        * @desc 设置localStorage项
-        * @param {String} key 键
-        * @param {String} value 值
-        * @param {Number} expired 过期时间，以分钟为单位，非必填
-        */
         const { source } = this;
         source[key] = JSON.stringify(value);
         if (expired){

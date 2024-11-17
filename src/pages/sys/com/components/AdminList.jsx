@@ -58,7 +58,7 @@ const AdminList = (props) => {
     {
       title: '账号',
       dataIndex: 'loginName',
-      tip: '登录用户名，建议使用邮箱',
+      tip: '登录用户名，请使用邮箱',
       formItemProps: {
         rules: [
           {

@@ -21,5 +21,5 @@ const mailist={
     '21cn.com': 'http://mail.21cn.com/',
     '188.com': 'http://www.188.com/',
     'foxmail.com': 'http://www.foxmail.com',
-    'zhiletu.com': 'http://mail.zhiletu.com'
+    'xiupu.net': 'http://mail.xiupu.net'
 };
