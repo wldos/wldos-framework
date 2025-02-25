@@ -51,3 +51,9 @@ export async function updateEntity(params) {
     data: params,
   });
 }
+export async function installPlugin(params) {
+  return request(`${prefix}/admin/plugin/install`, {
+    method: 'POST',
+    data: params,
+  });
+}

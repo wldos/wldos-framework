@@ -6,7 +6,17 @@ import ProTable from '@ant-design/pro-table';
 import ProDescriptions from '@ant-design/pro-descriptions';
 import CreateForm from './components/CreateForm';
 import UpdateForm from './components/UpdateForm';
-import {addEntity, fetchAppType, queryPage, queryDomainPage, removeEntity, removeEntities, removeDomainApp, updateEntity} from './service';
+import {
+  addEntity,
+  fetchAppType,
+  queryPage,
+  queryDomainPage,
+  removeEntity,
+  removeEntities,
+  removeDomainApp,
+  updateEntity,
+  installPlugin
+} from './service';
 import AddAppList from "@/pages/sys/app/components/AddApp";
 import {getComSelectOption} from "@/pages/sys/com/service";
 import {selectToEnum} from "@/utils/utils";
@@ -53,6 +63,33 @@ const handleUpdate = async (fields) => {
   } catch (error) {
     hide();
     message.error('配置失败请重试！');
+    return false;
+  }
+};
+
+/**
+ * 安装插件
+ * @param fields
+ */
+const handlePluginInstall = async (fields) => {
+  const hide = message.loading('正在安装');
+
+  try {
+    await installPlugin({
+      appName: fields.appName,
+      appDesc: fields.appDesc,
+      appType: fields.appType,
+      appCode: fields.appCode,
+      appSecret: fields.appSecret,
+      isValid: fields.isValid,
+      id: fields.id, // 两个来源：1.本地上传插件包；2.远程下载插件安装（需要应用商店或者开源社区的支持）。
+    });
+    hide();
+    message.success('安装成功');
+    return true;
+  } catch (error) {
+    hide();
+    message.error('安装失败请重试！');
     return false;
   }
 };
@@ -266,6 +303,14 @@ const AppList = (props) => {
           >
             配置
           </a>
+          <Divider type="vertical"/>
+          <Popconfirm title="您确定要安装？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
+                      onConfirm={async () => {
+                        await handlePluginInstall(record);
+                        actionRef.current?.reloadAndRest?.();
+                      }}>
+            <a>安装</a>
+          </Popconfirm>
           <Divider type="vertical"/>
           <Popconfirm title="您确定要删除？" icon={<QuestionCircleOutlined style={{ color: 'red' }} />}
                       onConfirm={async () => {
