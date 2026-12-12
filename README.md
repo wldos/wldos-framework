@@ -1,23 +1,25 @@
+
+
 # wldos-framework
 
-WLDOS 开发框架（`com.wldos:wldos-framework`）。
+WLDOS development framework (`com.wldos:wldos-framework`).
 
-## 重要说明
+## Important
 
-**本仓库为社区占位与文档入口，不包含框架业务源码。**
+**This repository is a community placeholder and documentation hub. It does not ship framework source code.**
 
-框架实现已发布至 **[Maven 中央仓库](https://central.sonatype.com/)**，请通过 Maven/Gradle 依赖使用，版本与 [wldos 主仓库](https://gitee.com/wldos/wldos) 父 POM 中的 `${wldos.version}` 保持一致（当前系列示例：`3.0.6.0`）。
+The implementation is published to **[Maven Central](https://central.sonatype.com/)**. Add it as a Maven/Gradle dependency. Align the version with `${wldos.version}` in the [main wldos project](https://github.com/wldos/wldos) parent POM (current line example: `3.0.6.0`).
 
-| 用途 | 仓库 / 渠道 |
-|------|-------------|
-| 框架 API 与运行时 | Maven Central：`com.wldos:wldos-framework` |
-| 社区支撑平台 | [wldos `master`](https://gitee.com/wldos/wldos)（不含随仓 framework 源码） |
-| 社区 CMS 生态 | [wldos-cms `master`](https://gitee.com/wldos/wldos-cms) |
-| 本页 | 说明、版本公告、Issue 讨论入口 |
+| Purpose | Repository / channel |
+|---------|----------------------|
+| Framework API & runtime | Maven Central: `com.wldos:wldos-framework` |
+| Community support platform | [wldos `master`](https://gitee.com/wldos/wldos) (no in-repo framework module) |
+| Community CMS ecosystem | [wldos-cms `master`](https://gitee.com/wldos/wldos-cms) |
+| This repo | Docs, release notes, issues |
 
-请勿将本仓库中的内容与中央仓库制品混为「两套官方实现」；**以中央仓库已签名发布的 JAR 为唯一运行时来源**。
+Do not treat this git tree as a second source of truth for the library. **Use the JARs published on Maven Central.**
 
-## Maven 依赖
+## Maven
 
 ```xml
 <dependency>
